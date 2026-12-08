@@ -153,6 +153,18 @@
     .theme-python .theme-hero-bg { background: linear-gradient(135deg, #171009 0%, #1c1610 60%, #0b0a09 100%); }
     .theme-python .theme-card { background: #14100c; border: 1px solid rgba(251, 146, 60, 0.25); }
 
+    /* THEME 7: BINARY, ENCODING & ALGORITHMS (Deep Mint & Teal) */
+    .theme-algo {
+      --accent: #2dd4bf;
+      --accent-sec: #34d399;
+    }
+    .theme-algo .theme-accent-text { color: #2dd4bf; }
+    .theme-algo .theme-accent-bg { background-color: rgba(45, 212, 191, 0.12); }
+    .theme-algo .theme-accent-border { border-color: rgba(45, 212, 191, 0.35); }
+    .theme-algo .theme-pill { background: rgba(45, 212, 191, 0.12); color: #5eead4; border: 1px solid rgba(45, 212, 191, 0.35); }
+    .theme-algo .theme-hero-bg { background: linear-gradient(135deg, #071514 0%, #0d1d1c 60%, #080d0d 100%); }
+    .theme-algo .theme-card { background: #0b1616; border: 1px solid rgba(45, 212, 191, 0.25); }
+
     @media (prefers-reduced-motion: reduce) {
       [data-enter], .card-lift { animation: none !important; transition: none !important; }
     }
@@ -195,7 +207,7 @@
         <!-- Trophy Room / Badges Button -->
         <button onclick="openTrophyRoom()" id="trophy-btn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/15 text-amber-400 border border-amber-500/40 hover:bg-amber-500/25 text-xs font-mono font-bold transition" title="Otwórz Pokój Trofeów &amp; Odznak">
           <span>🏆</span>
-          <span id="trophy-badge-count">0/11 Odznak</span>
+          <span id="trophy-badge-count">0/12 Odznak</span>
         </button>
 
         <!-- Sound SFX Toggle -->
@@ -251,9 +263,12 @@
       <button onclick="openLesson('mod-python')" id="nav-btn-python" class="nav-btn px-3 py-1.5 rounded-md transition-all flex items-center gap-1.5 whitespace-nowrap text-slate-400 hover:text-white">
         <span>06. Python od zera</span>
       </button>
+      <button onclick="openLesson('mod-algo')" id="nav-btn-algo" class="nav-btn px-3 py-1.5 rounded-md transition-all flex items-center gap-1.5 whitespace-nowrap text-slate-400 hover:text-white">
+        <span>07. Bity &amp; Algorytmy</span>
+      </button>
       <div class="h-5 w-px bg-slate-800 shrink-0 mx-1"></div>
       <button onclick="openTrophyRoom()" id="nav-btn-trophy" class="nav-btn px-3 py-1.5 rounded-md transition-all flex items-center gap-1.5 whitespace-nowrap text-amber-400 hover:bg-amber-500/10">
-        <span>Odznaki (<span id="nav-badge-count">0/11</span>)</span>
+        <span>Odznaki (<span id="nav-badge-count">0/12</span>)</span>
       </button>
       <button onclick="switchView('games')" id="nav-btn-games" class="nav-btn px-3 py-1.5 rounded-md transition-all flex items-center gap-1.5 whitespace-nowrap text-slate-400 hover:text-white">
         <span>Gra Incydent</span>
@@ -606,6 +621,41 @@
             </div>
           </div>
 
+          <!-- CARD 7: BINARY, ASCII/UTF-8 & ALGORITHMS (SEMESTER BRIDGE) -->
+          <div class="card-lift md:col-span-2 rounded-xl border border-teal-500/35 bg-[#0b1514] p-6 hover:border-teal-400 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-3 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-teal-500/15 text-teal-300 border border-teal-500/35 font-bold uppercase tracking-wider">
+                  MODUŁ 07 &bull; DO KOŃCA SEMESTRU ZIMOWEGO (LUTY)
+                </span>
+                <span class="text-[11px] font-mono text-slate-400">Rozdział 07 &bull; +50 XP</span>
+              </div>
+              <h3 class="text-xl font-bold font-mono text-white">
+                System binarny, kodowanie znaków (ASCII/UTF-8) i algorytmika
+              </h3>
+              <p id="hub-card7-sub" class="text-xs text-slate-300">
+                Reprezentacja danych w maszynie (BIN/HEX), kodowanie UTF-8, dekompozycja, wyszukiwanie i sortowanie
+              </p>
+              <p id="hub-card7-desc" class="text-xs text-slate-400 leading-relaxed max-w-3xl">
+                Jak komputer zamienia liczby i polskie znaki na ciągi bitów oraz jak działa wyszukiwanie binarne i porządkowanie danych krok po kroku przed pisaniem większych programów.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs font-mono text-slate-300 pt-2 border-t border-slate-800/80">
+                <div class="flex items-center gap-2"><span class="text-teal-400">✓</span> <span id="hub-card7-p1">System binarny, HEX i operacje bitowe</span></div>
+                <div class="flex items-center gap-2"><span class="text-teal-400">✓</span> <span id="hub-card7-p2">Kalkulator kodowania ASCII i UTF-8 na żywo</span></div>
+                <div class="flex items-center gap-2"><span class="text-teal-400">✓</span> <span id="hub-card7-p3">Symulator wyszukiwania binarnego i sortowania</span></div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap lg:flex-col items-stretch sm:items-center lg:items-end gap-2 shrink-0">
+              <button onclick="openLesson('mod-algo', 'slides')" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-xs font-mono font-bold transition">
+                Podręcznik
+              </button>
+              <button onclick="openLesson('mod-algo', 'lab')" class="px-4 py-2.5 rounded-lg bg-teal-500/20 hover:bg-teal-500/30 text-teal-200 border border-teal-400/50 text-xs font-mono font-bold transition">
+                Konwerter &amp; Symulator &rarr;
+              </button>
+            </div>
+          </div>
+
         </div>
       </div>
 
@@ -619,7 +669,7 @@
           <div onclick="openTrophyRoom()" class="card-lift p-4 rounded-xl border border-amber-500/35 bg-[#14110b] hover:border-amber-400 transition cursor-pointer">
             <span class="text-2xl block mb-2">🏆</span>
             <h4 class="text-xs font-bold font-mono text-white">Pokój Trofeów (Odznaki)</h4>
-            <p class="text-[11px] text-slate-400 mt-1">11 odznak do odblokowania. Zobacz instrukcję jak je zdobyć.</p>
+            <p class="text-[11px] text-slate-400 mt-1">12 odznak do odblokowania. Zobacz instrukcję jak je zdobyć.</p>
           </div>
 
           <div onclick="switchView('games')" class="card-lift p-4 rounded-xl border border-cyber-border bg-cyber-card hover:border-sky-400 transition cursor-pointer">
@@ -1352,7 +1402,7 @@
           <div>
             <div class="flex items-center gap-2">
               <h3 class="text-xl font-bold font-mono text-white">Pokój Trofeów & Odznak INFOTECH</h3>
-              <span id="trophy-modal-badge-count" class="text-xs font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold">0 / 11 ZDOBYTYCH</span>
+              <span id="trophy-modal-badge-count" class="text-xs font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold">0 / 12 ZDOBYTYCH</span>
             </div>
             <p class="text-xs text-slate-400 mt-0.5">Wykonuj misje i zadania praktyczne w modułach, aby odblokować wszystkie odznaki!</p>
           </div>
@@ -1423,7 +1473,7 @@
           "id": "cyber-lo-1",
           "kicker": "Rozdział 01",
           "title": "Wycieki haseł i ataki Credential Stuffing",
-          "lead": "Większość włamań na prywatne konta w internecie nie polega na zgadywaniu hasła z Twojej głowy. Przestępcy pobierają bazy wykradzione przed laty ze słabych forów lub sklepów i automatycznie sprawdzają każdą parę e-mail plus hasło na poczcie, w bankach oraz mediach społecznościowych.",
+          "lead": "Na pierwszych lekcjach w pracowni zawsze zaczynam od tego tematu, bo nawet najlepszy sprzęt i chmura szkolna nie ochronią konta ze słabym hasłem. Większość włamań na prywatne konta w internecie polega na tym, że przestępcy pobierają bazy wykradzione przed laty ze słabych forów lub sklepów i automatycznie sprawdzają każdą parę e-mail plus hasło na poczcie, Dysku Google oraz mediach społecznościowych. Pamiętaj też o higienie pracy przy komputerze: zawsze blokuj ekran skrótem Win + L, zanim odejdziesz od stanowiska.",
           "body": [
             "Ten masowy atak automatyczny nazywa się Credential Stuffing (wypychanie poświadczeń). Jeśli pięć lat temu założyłeś konto w grze przeglądarkowej i wpisałeś takie samo hasło jak na główną pocztę Gmail, wyciek bazy z tamtej gry otwiera złodziejowi drogę do całej Twojej aktywności w sieci. Program testuje tysiące adresów na minutę przy użyciu listy serwerów proxy, więc z punktu widzenia portalu logowanie wygląda na poprawne wejście właściciela.",
             "Skrzynka e-mail pełni rolę klucza głównego do reszty kont. Niemal każda usługa (e-dziennik, Instagram, sklep, platforma gier) posiada przycisk Przypomnij hasło wysyłający link resetujący właśnie na adres pocztowy. Z tego powodu przejęcie samej poczty daje intruzowi kontrolę nad wszystkimi powiązanymi kontami w kilka minut.",
@@ -1465,7 +1515,7 @@
           "id": "cyber-lo-2",
           "kicker": "Rozdział 02",
           "title": "Menedżer haseł Bitwarden i metoda czterech słów XKCD",
-          "lead": "Człowiek bez pomocy programu potrafi zapamiętać bezpiecznie dwa lub trzy hasła, a w szkole i w domu zakładamy kilkadziesiąt kont. Menedżer haseł trzyma wszystkie dane w jednym szyfrowanym sejfie, więc w głowie zachowujesz wyłącznie jedno hasło główne.",
+          "lead": "Sam korzystam z menedżera haseł na co dzień i na zajęciach namawiam Was do tego samego, zamiast zapisywać loginy w samej przeglądarce. Człowiek bez pomocy programu potrafi zapamiętać bezpiecznie dwa lub trzy hasła, a w szkole i w domu zakładamy kilkadziesiąt kont. Menedżer haseł trzyma wszystkie dane w jednym szyfrowanym sejfie, więc w głowie zachowujesz wyłącznie jedno hasło główne.",
           "body": [
             "Dobry menedżer (np. otwartoźródłowy Bitwarden, Proton Pass albo lokalny KeePassXC) działa w architekturze Zero-Knowledge. Gdy zapisujesz nowy login, program szyfruje cały sejf na Twoim własnym telefonie lub laptopie algorytmem AES-256 i dopiero gotowy szyfrogram wysyła do chmury. Pracownicy firmy utrzymującej serwer nie znają Twojego hasła głównego i podczas ewentualnego włamania na chmurę napastnik dostaje nieczytelny blok bajtów.",
             "Aby sejf był naprawdę bezpieczny, hasło główne (Master Passphrase) musi być długie i wolne od prostych skojarzeń. Metoda XKCD polega na wylosowaniu czterech niezwiązanych ze sobą polskich lub angielskich słów ze słownika. Daje to kilkadziesiąt znaków długości, co bije na głowę krótkie hasło ze znakami specjalnymi (np. Kasia99!), a nadal łatwo je zapamiętać i wpisać na klawiaturze telefonu.",
@@ -1989,7 +2039,7 @@
           "id": "docs-lo-1",
           "kicker": "Rozdział 01",
           "title": "Zasady edycji tekstu: zaznaczanie, akapity i znaki niewidoczne",
-          "lead": "Procesor tekstu (Microsoft Word, LibreOffice Writer, Google Docs) traktuje dokument jako ciąg logicznych akapitów, a nie zbiór pojedynczych linijek jak w maszynie do pisania. Zanim zmienisz krój pisma albo wyśrodkujesz nagłówek, musisz zaznaczyć dokładny obszar docelowy.",
+          "lead": "Gdy sprawdzam prace szkolne, od razu widzę, kto formatował tekst jak na starej maszynie do pisania, naciskając wielokrotnie spację i Enter. Dlatego zawsze proszę Was o włączenie przycisku znaków niewidocznych na samym początku pracy. Procesor tekstu (Microsoft Word, LibreOffice Writer, Google Docs) traktuje dokument jako ciąg logicznych akapitów, a przed zmianą kroju pisma albo wyrównaniem nagłówka musisz zaznaczyć dokładny obszar docelowy.",
           "body": [
             "Najczęstszy błąd przy pisaniu dłuższych wypracowań polega na wciskaniu klawisza Enter na końcu każdego wiersza widocznego na ekranie. Edytor sam zawija tekst na prawym marginesie. Klawisz Enter tworzy nowy akapit logiczny. Gdy później zmienisz rozmiar czcionki, szerokość marginesów albo wydrukujesz pracę w innym programie, ręczne Entery rozerwą zdania w połowie ekranu.",
             "Drugim powszechnym problemem jest wstawianie serii pięciu albo ośmiu spacji w celu odsunięcia tekstu od lewego marginesu. W zależności od szerokości liter w czcionce proporcjonalnej kolumny krzywią się przy pierwszej zmianie formatu. Zamiast spacji używaj tabulatorów albo wcięć akapitowych na linijce u góry ekranu.",
@@ -2306,7 +2356,7 @@
           "id": "calc-lo-2",
           "kicker": "Rozdział 02",
           "title": "Adresowanie względne vs blokowanie dolarem ($C$1)",
-          "lead": "Jedna napisana formuła potrafi w dwie sekundy policzyć ceny dla stu wierszy tabeli po przeciągnięciu małego kwadracika w prawym dolnym rogu komórki. Zrozumienie, które adresy mają się wtedy przesuwać, a które stać w miejscu, jest sercem pracy z arkuszem.",
+          "lead": "Na sprawdzianach z arkusza połowa błędów, jakie widzę przy poprawianiu prac, bierze się z jednego zapomnianego znaku dolara. Jedna napisana formuła potrafi w dwie sekundy policzyć ceny dla stu wierszy tabeli po przeciągnięciu małego kwadracika w prawym dolnym rogu komórki. Zrozumienie, które adresy mają się wtedy przesuwać, a które stać w miejscu, jest podstawą sprawnej pracy z arkuszem.",
           "body": [
             "Zwykły adres B2 nazywamy adresowaniem względnym. Gdy przeciągasz formułę =B2*C2 z wiersza drugiego w dół do wiersza trzeciego i czwartego, arkusz automatycznie aktualizuje numerację na =B3*C3 oraz =B4*C4. To dokładnie to, czego potrzebujesz przy mnożeniu ceny przez liczbę sztuk w każdym wierszu z osobna.",
             "Sytuacja zmienia się w chwili, gdy wszystkie produkty w tabeli mnożysz przez jedną wspólną stawkę podatku VAT 23% umieszczoną w komórce C1. Przy formule =B2*(1+C1) skopiowanej w dół następny wiersz wyliczy =B3*(1+C2), gdzie w komórce C2 leży zupełnie inna wartość lub puste pole. Dodanie znaku dolara przed literą kolumny i przed numerem wiersza ($C$1) tworzy adres bezwzględny, zamrażający tę komórkę podczas kopiowania w dowolną stronę."
@@ -2647,7 +2697,7 @@
           "body": [
             "Przed wysłaniem tekstu do publicznego asystenta usuń z niego swoje imię i nazwisko, numer PESEL, hasła, adres zamieszkania, oceny z dziennika oraz zdjęcia znajomych. Gdy chcesz poprawić styl napisanego dokumentu lub maila, podmień prawdziwe dane na fikcyjne placeholdery. Raz wysłanego do darmowej chmury dokumentu nie da się później cofnąć z zestawów treningowych.",
             "Rozwój generatorów głosu (Vishing) i wideo mocno obniżył koszt tworzenia materiałów Deepfake. Kilkunastosekundowa próbka głosu z filmiku w mediach społecznościowych wystarcza do wygenerowania fałszywej wiadomości głosowej znajomego proszącego o szybki kod BLIK. Każde nietypowe wezwanie do przelewu lub podania hasła potwierdzaj drugim kanałem, na przykład oddzwaniając bezpośrednio na zapisany numer telefonu.",
-            "Przygotowując szkolną prezentację z projektu AI Radar 2026 na portalu ai.zarnecki.org, zawsze dokumentuj użyty prompt, zrób zrzut ekranu z rozmowy i skonfrontuj odpowiedź modelu z co najmniej dwoma niezależnymi źródłami w internecie."
+            "Przygotowując szkolną prezentację z projektu AI Radar 2026 na portalu ai.zarnecki.org, trzymaj się zasad tworzenia slajdów, których wymagam przy oddaniu pracy: jedna myśl na slajd, font co najmniej 24 pt oraz zero długich akapitów kopiowanych z czatu. Zawsze dokumentuj użyty prompt, zrób zrzut ekranu z rozmowy i skonfrontuj odpowiedź modelu z co najmniej dwoma niezależnymi źródłami w internecie."
           ],
           "steps": [
             {
@@ -2929,7 +2979,7 @@
           "title": "Listy danych, własne funkcje def i Google Colab",
           "lead": "Gdy pracujesz z całym zestawem wyników (np. dwudziestoma ocenami z klasy lub listą produktów), zamiast dwudziestu osobnych zmiennych trzymasz je w jednej liście w nawiasach kwadratowych. Powtarzające się fragmenty logiki zamykasz we własnych funkcjach def.",
           "body": [
-            "W liście oceny = [5, 4, 6, 3] pozycje liczymy od zera. Pierwszy element kryje się pod zapisem oceny[0] (daje 5), a drugi pod oceny[1] (daje 4). Nową wartość dopisujesz na koniec metodą oceny.append(5). Liczbę elementów sprawdzasz wbudowaną funkcją len(oceny), a łączną sumę wyliczasz w sekundę przez sum(oceny).",
+            "W liście oceny = [5, 4, 6, 3] pozycje liczymy od zera. Na lekcjach często widzę pomyłki przy pierwszym indeksie, więc zapamiętaj ten prosty schemat: pierwszy element kryje się pod zapisem oceny[0] (daje 5), a drugi pod oceny[1] (daje 4). Wycinki list (tak zwany slicing) zapisujesz przez dwukropek, na przykład oceny[1:3] zwraca elementy o indeksach 1 oraz 2. Nową wartość dopisujesz na koniec metodą oceny.append(5). Liczbę elementów sprawdzasz wbudowaną funkcją len(oceny), a łączną sumę wyliczasz w sekundę przez sum(oceny).",
             "Własną funkcję otwierasz słowem def, nazwą funkcji, nawiasami z parametrami i dwukropkiem. Instrukcja return kończy działanie funkcji i oddaje obliczony wynik do miejsca wywołania, dzięki czemu możesz go zapisać w nowej zmiennej albo wyświetlić w f-stringu.",
             "Wszystkie ćwiczenia z tego rozdziału przetestujesz od razu w Piaskownicy Pythona w zakładce 2. Gdy napiszesz dłuższy projekt (np. wykresy matplotlib), skopiuj kod jednym przyciskiem do darmowego notatnika Google Colab działającego w chmurze."
           ],
@@ -3061,6 +3111,240 @@
           "explanation": "Do porównania dwóch wartości używamy podwójnego znaku == oraz kończymy linię warunku dwukropkiem ':'."
         }
       ]
+    },
+    "mod-algo": {
+      "num": "07",
+      "icon": "🧮",
+      "theme": "theme-algo",
+      "brand": "BIT & ALGO LAB",
+      "title": "Systemy Liczbowe (BIN/HEX), Kodowanie (ASCII/UTF-8) i Algorytmika",
+      "subtitle": "System Dwójkowy, Kody Znaków ASCII i Unicode, Dekompozycja, Wyszukiwanie oraz Sortowanie",
+      "tag": "PROFIL: LICEUM • MODUŁ 07",
+      "duration": "Podręcznik & Symulator",
+      "xp": 50,
+      "desc": "Zrozum, w jaki sposób komputer zapisuje liczby i polskie litery przy użyciu zer i jedynek oraz jak projektować szybkie algorytmy wyszukiwania i porządkowania danych przed pisaniem programów w Pythonie.",
+      "blackboard": "1. Bit to najmniejsza jednostka informacji (0 albo 1); 1 bajt to ciąg 8 bitów (wartości od 0 do 255).\n2. Kolejne pozycje w systemie binarnym to potęgi dwójki od prawej: 1, 2, 4, 8, 16, 32, 64, 128.\n3. ASCII koduje podstawowe znaki angielskie na 1 bajcie (np. 'A' = 65); polskie litery i emoji wymagają UTF-8 (2 do 4 bajtów).\n4. Dekompozycja oznacza podział dużego problemu na małe, testowalne etapy: dane wejściowe, przetwarzanie, wynik.\n5. Wyszukiwanie binarne dzieli posortowaną listę na pół i znajduje element wśród 1000 liczb najwyżej w 10 krokach.",
+      "textbook": [
+        {
+          "id": "algo-lo-1",
+          "kicker": "Rozdział 01",
+          "title": "System binarny, czyli jak komputer liczy zerami i jedynkami",
+          "lead": "Na naszych pierwszych lekcjach o działaniu procesora często pytam, dlaczego komputer nie liczy po prostu dziesiątkami tak jak my. Powód jest czysto fizyczny: w układzie elektronicznym najłatwiej i najpewniej rozróżnić dwa stany napięcia (brak prądu 0 oraz sygnał 1).",
+          "body": [
+            "Pojedynczą cyfrę dwójkową nazywamy bitem, a paczkę ośmiu bitów tworzącą jedną komórkę podstawową nazywamy bajtem. W bajcie mieści się dokładnie 256 różnych kombinacji (liczby całkowite od 0 do 255). Każda pozycja w zapisie binarnym ma swoją wagę będącą kolejną potęgą liczby 2, czytając od prawej strony: 1, 2, 4, 8, 16, 32, 64, 128.",
+            "Kiedy sam tłumaczę zamianę liczby dziesiętnej na dwójkową na tablicy, dzielę liczbę przez 2 i spisuję reszty od dołu do góry. Przy zamianie w drugą stronę (z binarnego na dziesiętny) wystarczy zsumować wagi tych pozycji, na których stoi jedynka. Dla przykładu ciąg 00101010 ma jedynki na wagach 32, 8 oraz 2, co po dodaniu daje dokładnie 42."
+          ],
+          "steps": [
+            {
+              "title": "Zamień liczbę 42 na zapis binarny metodą odejmowania potęg dwójki",
+              "desc": "Szukaj największej potęgi dwójki mieszczącej się w liczbie (32), wpisz 1 i odejmij ją (zostaje 10). Potem 8 (zostaje 2), a na końcu 2.",
+              "cmd": "42 = 32 + 8 + 2  ->  wagi (128,64,32,16,8,4,2,1)  ->  00101010"
+            },
+            {
+              "title": "Sprawdź swoje obliczenia w konwerterze w zakładce 2",
+              "desc": "Wpisz 42, 255 oraz swój rok urodzenia do kalkulatora binarnego w Laboratorium i obserwuj układ bitów."
+            }
+          ],
+          "table": {
+            "title": "Ściągawka wag pierwszego bajtu (8 bitów)",
+            "headers": ["Potęga dwójki", "2^7", "2^6", "2^5", "2^4", "2^3", "2^2", "2^1", "2^0"],
+            "rows": [
+              ["Waga dziesiętna", "128", "64", "32", "16", "8", "4", "2", "1"],
+              ["Przykład: liczba 42", "0", "0", "1", "0", "1", "0", "1", "0"]
+            ]
+          }
+        },
+        {
+          "id": "algo-lo-2",
+          "kicker": "Rozdział 02",
+          "title": "Kodowanie tekstu: od 7-bitowego ASCII po Unicode i UTF-8",
+          "lead": "Skoro pamięć komputera przechowuje wyłącznie liczby, każda litera na ekranie musi mieć swój umowny numer. Gdy otwieracie stary plik tekstowy i widzicie dziwne krzaczki zamiast polskich ogonków, oznacza to właśnie konflikt dwóch różnych tablic kodowania.",
+          "body": [
+            "W latach 60. powstał amerykański standard ASCII przypisujący cyfry, litery bez ogonków i znaki przestankowe do kodów od 0 do 127 (np. wielka litera 'A' ma kod 65, 'a' ma 97, a spacja 32). Ponieważ brakowało tam miejsca na polskie znaki ą, ć, ż ani na inne alfabety świata, przez lata każdy kraj tworzył własne lokalne strony kodowe, takie jak Windows-1250.",
+            "Współczesnym rozwiązaniem dla całego internetu jest standard Unicode oraz jego najpopularniejszy zapis UTF-8. Zachowuje on pełną zgodność ze starym ASCII dla znaków angielskich (każdy zajmuje dokładnie 1 bajt), a polskie litery diakrytyczne koduje elastycznie na 2 bajtach, zaś emoji na 4 bajtach. Zawsze uczulam na zajęciach, żeby w każdym nowym edytorze i formularzu sprawdzać ustawienie UTF-8."
+          ],
+          "steps": [
+            {
+              "title": "Przetestuj bajty polskich liter w Konwerterze Tekstu (zakładka 2)",
+              "desc": "Wpisz słowo Żółć albo swoje imię z polskimi znakami i porównaj liczbę znaków z liczbą zajętych bajtów UTF-8."
+            },
+            {
+              "title": "Sprawdź kody ASCII w Pythonie funkcją ord() i chr()",
+              "desc": "Funkcja ord('A') zwraca numer znaku w tabeli, a chr(65) zamienia numer z powrotem na literę."
+            }
+          ]
+        },
+        {
+          "id": "algo-lo-3",
+          "kicker": "Rozdział 03",
+          "title": "Dekompozycja problemu, czyli jak myśleć przed otwarciem edytora",
+          "lead": "Widzę na sprawdzianach i ćwiczeniach w klasie, że największą trudnością w programowaniu bywa sama pusta kartka na początku, a wcale nie składnia Pythona. Dekompozycja to sztuka rozbicia dużego zadania na trzy albo cztery małe, proste do sprawdzenia etapy.",
+          "body": [
+            "Zanim napiszesz choćby pierwszą linijkę kodu, odpowiedz na trzy pytania: jakie dane wchodzą do programu (wejście), jakie reguły lub warunki brzegowe muszą zostać spełnione po drodze (przetwarzanie) oraz co dokładnie ma wyświetlić się na końcu (wyjście).",
+            "Dobrym nawykiem jest spisanie kroków zwykłym językiem polskim (pseudokodem), jak w przepisie kulinarnym. Kiedy budujemy kalkulator średniej ocen albo zniżki biletowej, osobno sprawdzamy wczytanie liczby, osobno warunek wieku czy pustej listy, a osobno formatowanie wyniku."
+          ],
+          "steps": [
+            {
+              "title": "Wypisz dane wejściowe, wynik i warunki brzegowe na brudnopisie",
+              "desc": "Zastanów się od razu, co ma zrobić algorytm przy liczbie równej zero lub ujemnej."
+            },
+            {
+              "title": "Zapisz algorytm w punktach po polsku przed pisaniem kodu Pythona",
+              "desc": "Każdy punkt listy zamień później na jeden spójny blok kodu (input, warunek if albo pętlę)."
+            }
+          ]
+        },
+        {
+          "id": "algo-lo-4",
+          "kicker": "Rozdział 04",
+          "title": "Wyszukiwanie liniowe i binarne: dlaczego porządek daje prędkość",
+          "lead": "Wyobraź sobie gruby słownik papierowy z tysiącem haseł. Nikt przy zdrowych zmysłach nie szuka słowa od pierwszej strony kartka po kartce. Otwierasz książkę mniej więcej na środku i od razu odrzucasz połowę stron.",
+          "body": [
+            "Przeglądanie elementów jeden po drugim od początku do końca nazywamy wyszukiwaniem liniowym. Działa na dowolnej, nawet całkiem pomieszanej liście, ale w najgorszym razie (gdy szukanej liczby nie ma albo stoi na końcu) wymaga sprawdzenia każdego elementu po kolei.",
+            "Wyszukiwanie binarne wymaga warunku wstępnego: lista musi być wcześniej posortowana. Algorytm sprawdza środkowy element przedziału. Jeśli szukana wartość jest większa, odrzuca całą lewą połowę jednym ruchem. Dla tysiąca liczb wyszukiwanie liniowe potrzebuje do 1000 porównań, podczas gdy wyszukiwanie binarne kończy zadanie najwyżej w 10 krokach."
+          ],
+          "steps": [
+            {
+              "title": "Porównaj oba algorytmy w Symulatorze Wyszukiwania (zakładka 2)",
+              "desc": "Wybierz liczbę 99 (koniec listy) lub 50 (brak na liście) i policz kroki wyszukiwania liniowego oraz binarnego."
+            }
+          ],
+          "troubleshoot": [
+            {
+              "symptom": "Wyszukiwanie binarne nie znajduje liczby, mimo że widać ją na liście",
+              "cause": "Lista wejściowa nie była posortowana rosnąco przed uruchomieniem algorytmu.",
+              "fix": "Zawsze posortuj zbiór danych przed użyciem wyszukiwania binarnego albo przejdź na wyszukiwanie liniowe przy nieuporządkowanych danych."
+            }
+          ]
+        },
+        {
+          "id": "algo-lo-5",
+          "kicker": "Rozdział 05",
+          "title": "Porządkowanie danych: sortowanie bąbelkowe i przez wstawianie",
+          "lead": "Skoro wyszukiwanie binarne działa dopiero na uporządkowanych danych, potrzebujemy sposobów na ułożenie rozrzuconych liczb od najmniejszej do największej. Poznamy dwie klasyczne metody, które najczęściej pokazuję w pierwszej klasie.",
+          "body": [
+            "Sortowanie bąbelkowe (Bubble Sort) idzie od lewej do prawej, porównując kolejne sąsiednie pary liczb. Jeśli lewa liczba jest większa od prawej, zamienia je miejscami. Po jednym pełnym przejściu przez listę największy element wypływa jak bąbelek powietrza na sam koniec. Całość powtarza się aż do momentu, gdy żadna para nie wymaga zamiany.",
+            "Sortowanie przez wstawianie (Insertion Sort) przypomina układanie kart w ręce podczas gry. Pierwszą kartę uznajesz za ułożoną, bierzesz następną ze stołu i wsuwasz ją we właściwe miejsce wśród już ułożonych kart po lewej stronie. Dla niemal uporządkowanych list działa zauważalnie szybciej niż metoda bąbelkowa."
+          ],
+          "steps": [
+            {
+              "title": "Prześledź ręcznie jedno przejście sortowania bąbelkowego na 5 liczbach",
+              "desc": "Sprawdź po kolei pary w ciągu [5, 1, 4, 2, 8] i zapisz stan listy po pierwszym przebiegu.",
+              "cmd": "Start: [5, 1, 4, 2, 8] -> [1, 5, 4, 2, 8] -> [1, 4, 5, 2, 8] -> [1, 4, 2, 5, 8]"
+            }
+          ]
+        }
+      ],
+      "slides": [
+        {
+          "title": "System Binarny: Bity, Bajty & Potęgi Dwójki",
+          "points": [
+            "Komputer rozróżnia dwa stany napięcia (0 i 1 = bit), a osiem bitów tworzy 1 bajt (wartości 0..255).",
+            "Wagi pozycji od prawej strony to potęgi dwójki: 1, 2, 4, 8, 16, 32, 64, 128.",
+            "Przykład: zapis 00101010 oznacza 32 + 8 + 2 = 42 w systemie dziesiętnym.",
+            "Zamiana z dziesiętnego na dwójkowy polega na kolejnym dzieleniu przez 2 i czytaniu reszt od dołu."
+          ],
+          "notes": "Wskazówka: Przetestuj wpisanie liczb 42, 128 oraz 255 w kalkulatorze binarnym w zakładce 2, aby zobaczyć układ zer i jedynek na własne oczy."
+        },
+        {
+          "title": "Kodowanie Znaków: ASCII, Windows-1250 vs Unicode (UTF-8)",
+          "points": [
+            "Standard ASCII przypisał podstawowe znaki angielskie liczbom 0..127 (np. 'A' = 65, 'a' = 97).",
+            "Rozbieżne strony kodowe (np. polskie Windows-1250 i ISO-8859-2) powodowały dawniej krzaczki zamiast liter.",
+            "Unicode i kodowanie UTF-8 ujednoliciło wszystkie alfabety świata i emoji w jednym systemie.",
+            "Znak ASCII zajmuje w UTF-8 dokładnie 1 bajt, natomiast polskie litery (ą, ż, ć) zajmują po 2 bajty."
+          ],
+          "notes": "Ciekawostka: Słowo 'INFOTECH' (8 liter) ma dokładnie 8 bajtów, ale słowo 'Żółć' (4 litery) zajmuje w UTF-8 aż 7 bajtów, bo trzy polskie znaki potrzebują po 2 bajty!"
+        },
+        {
+          "title": "Dekompozycja Problemu Przed Pisaniem Kodu",
+          "points": [
+            "Dekompozycja to podzielenie dużego zadania na mniejsze kroki: Wejście -> Przetwarzanie -> Wyjście.",
+            "Warto najpierw zapisać rozwiązanie zwykłym językiem lub listą kroków (pseudokod).",
+            "Zawsze przewiduj przypadki brzegowe: pustą listę, dzielenie przez zero lub liczbę ujemną.",
+            "Uporządkowany plan skraca pisanie kodu w Pythonie i ogranicza błędy logiczne."
+          ],
+          "notes": "Podpowiedź nauczyciela: Na sprawdzianie nigdy nie zaczynaj od wpisywania losowego kodu — rozpisz najpierw 3 kroki logiki na kartce!"
+        },
+        {
+          "title": "Wyszukiwanie Liniowe vs Binarne (Podział na Pół)",
+          "points": [
+            "Wyszukiwanie liniowe przegląda listę od początku do końca (działa nawet na nieposortowanych danych).",
+            "Wyszukiwanie binarne sprawdza środkowy element i odrzuca połowę zbioru w każdym kroku.",
+            "Warunek obowiązkowy wyszukiwania binarnego: lista wejściowa MUSI być posortowana.",
+            "W książce o 1000 stron wyszukiwanie liniowe robi nawet 1000 sprawdzeń, a binarne maksymalnie 10!"
+          ],
+          "notes": "Wskazówka: Otwórz zakładkę 2 i porównaj w symulatorze liczbę kroków potrzebną na znalezienie liczby 99!"
+        },
+        {
+          "title": "Sortowanie Danych: Bąbelkowe & Przez Wstawianie",
+          "points": [
+            "Sortowanie bąbelkowe porównuje sąsiednie pary i zamienia je, aż największa wartość wypłynie na koniec.",
+            "Sortowanie przez wstawianie układa elementy po lewej stronie tak jak karty w ręce podczas gry.",
+            "Dobre uporządkowanie danych w tabeli pozwala później użyć błyskawicznego wyszukiwania binarnego.",
+            "Wszystkie operacje krok po kroku przetestujesz w Konwerterze & Symulatorze w zakładce 2."
+          ],
+          "notes": "Ciekawostka: W prawdziwym Pythonie gotowa funkcja sorted(lista) korzysta z hybrydowego algorytmu Timsort zaprojektowanego specjalnie do szybkiej pracy na danych z życia."
+        }
+      ],
+      "classroom": {
+        "title": "Misja LO-07: Reprezentacja Binarna, Kody UTF-8 & Symulacja Wyszukiwania",
+        "goal": "Potrafisz przeliczać liczby między systemem dziesiętnym a binarnym, wyjaśnić różnicę w rozmiarze tekstu ASCII i UTF-8 oraz porównać liczbę kroków wyszukiwania liniowego i binarnego.",
+        "steps": [
+          "Krok 1 (Konwerter liczb): W zakładce 2 przelicz liczby 19, 42 oraz 255 na system dwójkowy (BIN) i sprawdź sumę wag potęg dwójki.",
+          "Krok 2 (Kody UTF-8): Wpisz swoje imię i nazwisko do konwertera tekstu i policz, które litery zajmują 1 bajt, a które 2 bajty.",
+          "Krok 3 (Symulator wyszukiwania): Przeprowadź test dla wartości 99 i 50 (brak na liście) oraz zapisz liczbę kroków obu algorytmów.",
+          "Krok 4 (Classroom): Wypełnij formularz odpowiedzi ucznia i wyślij w Google Classroom."
+        ],
+        "rubric": {
+          "3": "Prawidłowe przeliczenie dwóch liczb dziesiętnych na system binarny i odczytanie kodów w konwerterze.",
+          "4": "Wyjaśnienie różnicy między 1-bajtowym ASCII a wielobajtowym UTF-8 na przykładzie polskiego wyrazu.",
+          "5": "Poprawne porównanie wyszukiwania liniowego z binarnym wraz ze wskazaniem warunku koniecznego (posortowania listy).",
+          "6": "Wyzwanie z gwiazdką: Samodzielne rozpisanie kroków sortowania bąbelkowego dla 5 liczb oraz rozwiązanie przykładu dekompozycji w Pythonie."
+        },
+        "student_copy": "--- ZADANIE BITY I ALGORYTMY (LO-07) ---\nImię i Nazwisko: [WPISZ TUTAJ]\nKlasa: [WPISZ KLASĘ]\n1. Zapis binarny liczby 42 (w 8 bitach) oraz suma jej wag: [ODPOWIEDŹ]\n2. Dlaczego słowo 'Żółć' zajmuje w UTF-8 więcej bajtów niż 4-literowe słowo angielskie?: [ODPOWIEDŹ]\n3. Ile kroków zajęło wyszukiwanie liniowe, a ile binarne dla liczby 99 w symulatorze?: [ODPOWIEDŹ]\n-----------------------------------------"
+      },
+      "checklist": [
+        "Przeczytaj wszystkie 5 rozdziałów samouczka (BIN, ASCII/UTF-8, dekompozycja, wyszukiwanie, sortowanie)",
+        "Przelicz 3 liczby i polskie słowo w Konwerterze w zakładce 2",
+        "Uruchom porównanie wyszukiwania liniowego z binarnym w Symulatorze i odblokuj odznakę",
+        "Prześlij formularz odpowiedzi do Google Classroom"
+      ],
+      "checkpoint": [
+        {
+          "q": "Jaką wartość dziesiętną reprezentuje 8-bitowa liczba binarna 00001010?",
+          "options": [
+            "5",
+            "10",
+            "12",
+            "1010"
+          ],
+          "correct": 1,
+          "explanation": "Jedynki stoją na pozycjach o wagach 8 oraz 2 (od prawej: 1, 2, 4, 8...). Suma 8 + 2 daje 10."
+        },
+        {
+          "q": "Dlaczego polskie znaki (ą, ę, ź) wymagają w kodowaniu UTF-8 po 2 bajty zamiast 1 bajtu jak litery z ASCII?",
+          "options": [
+            "Ponieważ standard 7-bitowego ASCII mieści wyłącznie 128 podstawowych znaków bez polskich znaków diakrytycznych",
+            "Ponieważ polskie litery są pisane większą czcionką na ekranie",
+            "Ponieważ każda samogłoska w komputerze wymaga 2 bajtów",
+            "Ponieważ system Windows nie obsługuje cyfry zero"
+          ],
+          "correct": 0,
+          "explanation": "UTF-8 zachowuje zgodność z 1-bajtowym ASCII (0..127), a dla wszystkich znaków spoza podstawowego alfabetu angielskiego używa zapisów 2, 3 lub 4 bajtów."
+        },
+        {
+          "q": "Który warunek musi spełniać tablica, aby zadziałało na niej wyszukiwanie binarne?",
+          "options": [
+            "Musi zawierać wyłącznie liczby parzyste",
+            "Musi mieć nieparzystą liczbę elementów",
+            "Elementy w tablicy muszą być posortowane",
+            "Tablica musi być pusta"
+          ],
+          "correct": 2,
+          "explanation": "Odrzucenie lewej lub prawej połowy po sprawdzeniu elementu środkowego ma sens tylko wtedy, gdy wszystkie elementy leżą w ustalonym porządku."
+        }
+      ]
     }
   },
   "tech": {
@@ -3081,7 +3365,7 @@
           "id": "cyber-tech-1",
           "kicker": "Rozdział 01",
           "title": "Funkcje skrótu SHA-256 i efekt lawinowy w Pythonie",
-          "lead": "Szyfrowanie symetryczne lub asymetryczne pozwala odzyskać oryginalny tekst jawny za pomocą klucza. Funkcja skrótu (kryptograficzny hash) działa jednokierunkowo: przekształca wejście dowolnej długości (nawet pojedyncze słowo albo obraz ISO płyty o rozmiarze 4 GB) w ciąg o stałym rozmiarze 256 bitów, zapisywany jako 64 znaki szesnastkowe.",
+          "lead": "Zaczynam kurs w technikum od połączenia pracy w chmurze z kryptografią, bo w projektach inżynierskich codziennie przechodzisz między trzema modelami usług: SaaS (gotowe aplikacje w przeglądarce jak Dysk Google), PaaS (platformy uruchomieniowe takie jak Google Colab) oraz IaaS (wirtualne serwery, gdzie samodzielnie konfigurujesz system i sieć). Szyfrowanie symetryczne lub asymetryczne pozwala odzyskać oryginalny tekst jawny za pomocą klucza. Funkcja skrótu (kryptograficzny hash) działa jednokierunkowo: przekształca wejście dowolnej długości (nawet pojedyncze słowo albo obraz ISO płyty o rozmiarze 4 GB) w ciąg o stałym rozmiarze 256 bitów, zapisywany jako 64 znaki szesnastkowe.",
           "body": [
             "W bezpiecznych systemach logowania tabela użytkowników w bazie danych nigdy nie trzyma haseł otwartym tekstem. Podczas rejestracji serwer oblicza skrót wejścia, a podczas kolejnego logowania przelicza podane przez użytkownika hasło tym samym algorytmem i porównuje otrzymane ciągi hex. Jednokierunkowość oznacza brak operacji odwrotnej: z samego skrótu nie da się matematycznie odtworzyć słowa wyjściowego.",
             "Drugą właściwością funkcji SHA-256 jest efekt lawinowy (Avalanche Effect). Zmiana zaledwie jednego bitu w danych wejściowych, na przykład podmiana ostatniej cyfry w napisie Informatyk2026 na Informatyk2027, zmienia średnio połowę z 256 bitów wyjścia. Dzięki temu atakujący analizujący same skróty nie potrafi ocenić, czy jego próba była blisko poprawnego hasła.",
@@ -3429,7 +3713,7 @@
           "lead": "Narzędzia GenAI piszące kod (GitHub Copilot, Claude, Cursor) zostały wytrenowane na miliardach linijek publicznych repozytoriów, w tym na projektach chronionych silnym copyleftem GPL oraz ścisłym prawem autorskim.",
           "body": [
             "Zjawisko Model Memorization występuje wtedy, gdy model odtwarza z pamięci treningowej kilkadziesiąt identycznych linijek istniejącej funkcji bez podania autora ani pliku licencji. Wklejenie takiego fragmentu do komercyjnego produktu stawia zespół przed ryzykiem sporu licencyjnego.",
-            "W pracy programisty (zarówno na umowie B2B, jak i umowie o pracę) trzeba pilnować dwóch zapisów prawnych: po pierwsze, w umowie przeniesienia autorskich praw majątkowych klient często wymaga oświadczenia, jakie narzędzia AI zostały użyte i czy nie naruszają praw osób trzecich. Po drugie, wklejanie firmowego kodu źródłowego z sekretami albo algorytmami klienta do prywatnego czatu bez planu Enterprise (Zero Data Retention) narusza umowę o poufności (NDA)."
+            "Z mojego doświadczenia w projektach programistycznych wynika, że najdroższe błędy prawne biorą się z pośpiechu przy wklejaniu kodu do czatu. W pracy programisty (zarówno na umowie B2B, jak i umowie o pracę) pilnuj trzech zasad: po pierwsze, w umowie przeniesienia autorskich praw majątkowych klient często wymaga oświadczenia, jakie narzędzia AI zostały użyte i czy nie naruszają praw osób trzecich. Po drugie, wklejanie firmowego kodu źródłowego z sekretami albo algorytmami klienta do prywatnego czatu bez planu Enterprise (Zero Data Retention) narusza umowę o poufności (NDA). Po trzecie, unijny akt EU AI Act nakazuje jawne oznaczanie treści wygenerowanych syntetycznie i wymaga nadzoru człowieka nad systemami wysokiego ryzyka."
           ],
           "steps": [
             {
@@ -3889,7 +4173,7 @@
           "id": "calc-tech-2",
           "kicker": "Rozdział 02",
           "title": "Łączenie tabel bez pułapek: =XLOOKUP() zamiast VLOOKUP",
-          "lead": "Przez wiele lat podstawowym narzędziem łączenia tabel w Excelu była funkcja =WYSZUKAJ.PIONOWO() (VLOOKUP). W praktyce projektowej łatwo wprowadzić przez nią ciche błędy w kosztorysie lub raporcie: wyszukuje wyłącznie od lewej do prawej, wymaga podania sztywnego numeru kolumny i domyślnie dopuszcza dopasowanie przybliżone przy pominięciu czwartego argumentu.",
+          "lead": "Przez wiele lat podstawowym narzędziem łączenia tabel w Excelu była funkcja =WYSZUKAJ.PIONOWO() (VLOOKUP). W pracowni pokazuję Wam nowocześniejszy i bezpieczniejszy zapis, bo przez VLOOKUP łatwo wprowadzić ciche błędy w kosztorysie lub raporcie: wyszukuje wyłącznie od lewej do prawej, wymaga podania sztywnego numeru kolumny i domyślnie dopuszcza dopasowanie przybliżone przy pominięciu czwartego argumentu. Jeśli pracujesz w starszym arkuszu bez XLOOKUP, zamiast VLOOKUP połącz funkcje =INDEKS() i =PODAJ.POZYCJĘ() (INDEX/MATCH), które działają w dowolnym kierunku i nie psują się po dodaniu nowej kolumny.",
           "body": [
             "Nowoczesna funkcja =XLOOKUP() (dostępna również w Google Sheets i nowszym Excelu) eliminuje wszystkie trzy ograniczenia naraz. Zamiast wskazywać cały blok tabeli i liczyć kolumny na palcach, przekazujesz dwie niezależne tablice: kolumnę przeszukiwaną oraz kolumnę wynikową. Wyszukiwanie działa zarówno w prawo, jak i w lewo.",
             "Dodatkowym atutem =XLOOKUP() jest odporność na rozbudowę arkusza. Jeśli po miesiącu wstawisz nową kolumnę w środku słownika serwerów, adres zakresu wynikowego przesuwa się automatycznie. Domyślny tryb dopasowania jest dokładny, a czwarty argument definiuje własny tekst awaryjny zamiast surowego błędu #N/D."
@@ -4231,7 +4515,7 @@
           "id": "ai-tech-5",
           "kicker": "Rozdział 05",
           "title": "Metodyka testów na ai.zarnecki.org i przegląd kodu z AI w Colabie",
-          "lead": "W projekcie inżynierskim AI Tech Lab 2026 sprawdzasz działanie modeli w trzech konkretnych scenariuszach: audycie Red/Blue Team, pisaniu i poprawianiu parsera logów w Google Colab oraz porównaniu benchmarkowym dwóch modeli na zadaniach z SQL, Basha, sieci i bezpieczeństwa.",
+          "lead": "W projekcie inżynierskim AI Tech Lab 2026 sprawdzasz działanie modeli w trzech konkretnych scenariuszach: audycie Red/Blue Team, pisaniu i poprawianiu parsera logów w Google Colab oraz porównaniu benchmarkowym dwóch modeli na zadaniach z SQL, Basha, sieci i bezpieczeństwa. Kiedy oddajesz raport końcowy jako Pitch Deck (maksymalnie 7 slajdów), oceniam przede wszystkim konkret: jeden wykres albo fragment kodu na slajd, mierzalne wyniki testu i wskazany błąd modelu, który poprawiłeś ręcznie.",
           "body": [
             "Gdy skrypt wygenerowany przez model wyrzuci w Google Colab wyjątek, zamiast pisać ogólne Nie działa, wklej pełny ślad błędu (Traceback), wersję biblioteki i trzy przykładowe wiersze danych wejściowych. Model trafia wtedy od razu w konkretną linijkę usterki bez zgadywania.",
             "Zanim wykonasz jakikolwiek kod otrzymany z czatu na firmowych lub szkolnych danych, przeprowadź obowiązkowy przegląd (Code Review): sprawdź nazwy importowanych bibliotek pod kątem Slopsquattingu, zamknij operacje plikowe w with open, zamień sklejanie SQL f-stringiem na zapytania parametryzowane oraz wyprowadź hasła do zmiennych środowiskowych."
@@ -4385,7 +4669,7 @@
           "id": "py-tech-1",
           "kicker": "Rozdział 01",
           "title": "Słowniki (dict), krotki, zbiory i pułapka wyjątku KeyError",
-          "lead": "W skryptach administracyjnych, parserach logów i integracjach z API REST proste listy liczb przestają wystarczać. Dane opisujemy za pomocą słowników (pary klucz: wartość), niemutowalnych krotek (tuple) oraz zbiorów unikalnych wartości (set).",
+          "lead": "Na co dzień pracuję głównie z logami i plikami JSON, gdzie od razu przydaje się wycinanie fragmentów list (tzw. slicing), na przykład logi[:5] dla pierwszych pięciu wpisów albo logi[-1] dla ostatniego komunikatu. W skryptach administracyjnych, parserach logów i integracjach z API REST proste listy liczb przestają wystarczać. Dane opisujemy za pomocą słowników (pary klucz: wartość), niemutowalnych krotek (tuple) oraz zbiorów unikalnych wartości (set).",
           "body": [
             "Słownik zapisujesz w nawiasach klamrowych, np. host = {\"ip\": \"10.0.0.5\", \"port\": 443}. Pod spodem opiera się na tablicy mieszającej (Hash Table), dzięki czemu odczyt po kluczu ma złożoność czasową O(1) zarówno dla dziesięciu, jak i miliona rekordów. Kiedy przechowujesz stałą parę parametrów (np. dozwolone kody HTTP (200, 201)), wybierasz krotkę w nawiasach okrągłych chroniącą przed przypadkową modyfikacją. Do szybkiego odsiania duplikatów (np. unikalnych adresów IP z tysiąca logów) służy zbiór set().",
             "Najczęstszym powodem wykrzaczenia skryptów parsujących JSON z sieci jest bezpośrednie indeksowanie host[\"timeout\"], kiedy dany rekord akurat nie zawiera tego pola. Skrypt rzuca natychmiast wyjątek KeyError. Bezpieczna metoda host.get(\"timeout\", 30) zwraca wartość domyślną 30 bez zatrzymywania programu."
@@ -4447,7 +4731,7 @@
           "title": "Odporne skrypty: konkretna obsługa wyjątków try / except",
           "lead": "Skrypt parsujący kilkanaście tysięcy wierszy logów lub dane wpisane przez użytkownika w formularzu musi zakładać pojawienie się uszkodzonego wiersza albo pustego pola. Zamiast wyłączać cały proces przy pierwszym błędzie, program przechwytuje konkretny wyjątek i loguje usterkę.",
           "body": [
-            "Blokiem try otaczaj wyłącznie krótką operację ryzykowną (konwersję int(kolumna), dzielenie a / b albo otwarcie pliku), a w sekcjach except wymieniaj dokładnie oczekiwane klasy wyjątków: ValueError przy złym formacie liczby, ZeroDivisionError przy pustym liczniku prób, FileNotFoundError przy brakującym pliku wejściowym.",
+            "W trakcie testowania parsera przed oddaniem skryptu zawsze dorzucam prostą instrukcję assert, na przykład assert len(wynik) > 0, która natychmiast zatrzymuje program, jeśli funkcja zwróci pusty wynik. Blokiem try otaczaj wyłącznie krótką operację ryzykowną (konwersję int(kolumna), dzielenie a / b albo otwarcie pliku), a w sekcjach except wymieniaj dokładnie oczekiwane klasy wyjątków: ValueError przy złym formacie liczby, ZeroDivisionError przy pustym liczniku prób, FileNotFoundError przy brakującym pliku wejściowym.",
             "Pisanie gołego bloku except: (bez nazwy klasy wyjątku) należy do najgorszych nawyków w Pythonie. Przechwytuje ono w ciszy również literówki w nazwach zmiennych (NameError), błędy składniowe oraz przerwanie skryptu z klawiatury (KeyboardInterrupt po Ctrl+C), ukrywając prawdziwą przyczynę awarii. Dodatkowo klauzula else po try wykonuje się wyłącznie przy braku błędu, a finally zamyka zasoby w każdym scenariuszu."
           ],
           "steps": [
@@ -4635,6 +4919,246 @@
           "explanation": "Menedżer kontekstu with odpowiada za bezpieczne zwolnienie uchwytu pliku bez potrzeby ręcznego wywołania f.close() w każdym wariancie wykonania."
         }
       ]
+    },
+    "mod-algo": {
+      "num": "07",
+      "icon": "🧮",
+      "theme": "theme-algo",
+      "brand": "BIT & ALGO LAB",
+      "title": "Systemy BIN/HEX, Kodowanie UTF-8, Operacje Bitowe & Złożoność Big-O",
+      "subtitle": "Konwersja Czwórkami Bitów HEX, Logika Bitowa w Pythonie, Analiza Złożoności O(n) & Algorytmy Sortowania",
+      "tag": "PROFIL: TECHNIKUM • MODUŁ 07",
+      "duration": "Lab Inżynierski",
+      "xp": 75,
+      "desc": "Zejdź na poziom bajtów i wydajności algorytmów: przeliczaj szybko BIN na HEX czwórkami bitów, poznaj operatory bitowe w Pythonie, zrozum kodowanie UTF-8 w pamięci oraz oceniaj czas działania kodu notacją Big-O.",
+      "blackboard": "1. Jedna cyfra szesnastkowa HEX (0..F) odpowiada dokładnie 4 bitom (nibble): 1 bajt = 2 znaki HEX (00..FF).\n2. Operatory bitowe w Pythonie: & (AND maska), | (OR ustaw bit), ^ (XOR przełącz), << / >> (przesunięcie = *2 / //2).\n3. UTF-8 koduje znaki zmienną liczbą 1–4 bajtów z prefiksami bitowymi (0xxxxxxx dla ASCII, 110xxxxx dla 2 bajtów).\n4. Notacja Big-O mierzy wzrost liczby kroków względem rozmiaru danych n: O(1) < O(log n) < O(n) < O(n log n) < O(n^2).\n5. Wbudowane sort() / sorted() w Pythonie wykorzystuje algorytm Timsort O(n log n).",
+      "textbook": [
+        {
+          "id": "algo-tech-1",
+          "kicker": "Rozdział 01",
+          "title": "Systemy BIN, OCT, HEX i błyskawiczne przeliczanie czwórkami bitów",
+          "lead": "Na przedmiotach zawodowych spotykacie zapis szesnastkowy (HEX) niemal codziennie: w adresach fizycznych kart sieciowych MAC, w kolorach CSS takich jak #38bdf8, w adresacji IPv6 oraz w skrótach SHA-256. Sam używam systemu HEX do szybkiego czytania bajtów właśnie dlatego, że pozwala zapisać osiem długich zer i jedynek dwoma krótkimi znakami.",
+          "body": [
+            "W systemie szesnastkowym (podstawa 16) po cyfrach od 0 do 9 używamy liter od A (wartość 10) do F (wartość 15). Ponieważ 2 do potęgi 4 równa się 16, dokładnie cztery bity (zwane półbajtem lub nibble) tworzą zawsze jedną cyfrę HEX bez żadnej reszty.",
+            "Dzięki tej własności nie musisz przeliczać dużych liczb przez system dziesiętny. Wystarczy pociąć ciąg binarny od prawej strony na grupy po cztery bity i zamienić każdą czwórkę osobno. Na przykład bajt 11110101 dzielisz na 1111 (czyli 15 = F) oraz 0101 (czyli 5), otrzymując od razu 0xF5. W Pythonie konwersję w obie strony wykonujesz funkcjami bin(), hex() oraz int(\"F5\", 16)."
+          ],
+          "steps": [
+            {
+              "title": "Przelicz bajt binarny na HEX w pamięci grupami po 4 bity",
+              "desc": "Dodaj wiodące zera z lewej strony, jeśli długość zapisu nie dzieli się przez 4, a potem odczytaj wagi 8-4-2-1 dla każdej czwórki.",
+              "cmd": "1010 1111  ->  (8+2=10=A) oraz (8+4+2+1=15=F)  ->  0xAF"
+            },
+            {
+              "title": "Sprawdź konwersje systemów w Pythonie",
+              "desc": "Użyj wbudowanego drugiego argumentu funkcji int(), który określa podstawę systemu liczbowego.",
+              "cmd": "print(int(\"AF\", 16), bin(175), hex(255))"
+            }
+          ],
+          "table": {
+            "title": "Konwersja czwórki bitów (nibble) na HEX",
+            "headers": ["BIN (4 bity)", "DEC", "HEX", "BIN (4 bity)", "DEC", "HEX"],
+            "rows": [
+              ["0000", "0", "0", "1000", "8", "8"],
+              ["0101", "5", "5", "1010", "10", "A"],
+              ["1001", "9", "9", "1111", "15", "F"]
+            ]
+          }
+        },
+        {
+          "id": "algo-tech-2",
+          "kicker": "Rozdział 02",
+          "title": "Operacje bitowe w Pythonie i budowa bajtów UTF-8",
+          "lead": "Kiedy na sieciach liczycie maski podsieci (AND między adresem IP a maską) albo w programach piszecie flagi uprawnień (jak chmod w Linuksie), pracujecie bezpośrednio na pojedynczych bitach za pomocą operatorów bitowych.",
+          "body": [
+            "Operator & (AND) przepuszcza jedynkę tylko tam, gdzie oba bity wynoszą 1 (używany do masek sieciowych oraz błyskawicznego sprawdzania parzystości przez n & 1). Operator | (OR) zapala bit bez gaszenia pozostałych. Operator ^ (XOR) daje 1 przy różnych bitach i jest podstawą prostego maskowania kryptograficznego (zastosowanie XOR dwukrotnie z tym samym kluczem zwraca oryginał). Przesunięcia << oraz >> przesuwają bity w lewo lub w prawo, co odpowiada mnożeniu lub dzieleniu całkowitemu przez potęgi dwójki.",
+            "Równie przejrzyście zbudowane jest kodowanie UTF-8 w pamięci. Jeśli najstarszy bit bajtu to 0 (0xxxxxxx), bajt oznacza zwykły znak ASCII. Gdy zaczyna się od prefiksu 110xxxxx, komputer wie od razu, że znak zajmuje 2 bajty (jak polskie litery), a kolejny bajt kontynuacji zaczyna się zawsze od 10xxxxxx."
+          ],
+          "steps": [
+            {
+              "title": "Przetestuj maskę AND i przełączanie XOR w Google Colab",
+              "desc": "Wykonaj operacje bitowe na liczbach i podejrzyj ich wynik w postaci binarnej.",
+              "cmd": "ip = 0b11000000\nmaska = 0b11100000\nprint(bin(ip & maska), bin(1 << 4))"
+            },
+            {
+              "title": "Podejrzyj rzeczywiste bajty UTF-8 w Laboratorium (zakładka 2)",
+              "desc": "Wpisz tekst z polskimi znakami do konwertera i zauważ prefiksy bitowe 110... oraz 10... przy polskich literach."
+            }
+          ]
+        },
+        {
+          "id": "algo-tech-3",
+          "kicker": "Rozdział 03",
+          "title": "Analiza złożoności algorytmów: notacja Big-O w praktyce",
+          "lead": "Na dziesięciu rekordach testowych w klasie każdy program działa błyskawicznie. Dopiero gdy w bazie pojawi się milion rekordów, okazuje się, który algorytm zużyje ułamek sekundy, a który zablokuje serwer na kilkanaście godzin.",
+          "body": [
+            "Notacja dużego O (Big-O) opisuje, jak rośnie liczba operacji w najgorszym scenariuszu wraz ze wzrostem rozmiaru danych wejściowych n. Odczyt z tablicy po indeksie albo ze słownika dict po kluczu ma czas stały O(1). Wyszukiwanie binarne dzieli zbiór na pół i ma złożoność logarytmiczną O(log n): nawet przy milionie elementów robi najwyżej 20 kroków.",
+            "Zwykła pętla for przeglądająca listę raz ma złożoność liniową O(n). Najczęstszą pułapką wydajnościową początkujących programistów jest wkładanie pętli for w drugą pętlę for (np. szukanie duplikatów przez porównanie każdego z każdym), co daje złożoność kwadratową O(n^2): dla 100 tysięcy wierszy to aż 10 miliardów operacji. Zamiana drugiej pętli na zbiór set() zbija czas wykonania do O(n)."
+          ],
+          "steps": [
+            {
+              "title": "Zastąp zagnieżdżoną pętlę O(n^2) słownikiem lub zbiorem O(n)",
+              "desc": "Przy sprawdzaniu duplikatów w tysiącach rekordów sprawdzaj przynależność w zbiorze seen zamiast w liście.",
+              "cmd": "seen = set()\nduplikaty = []\nfor x in dane:\n    if x in seen:\n        duplikaty.append(x)\n    seen.add(x)"
+            }
+          ],
+          "table": {
+            "title": "Skalowanie czasu wykonania dla n = 1 000 000 elementów",
+            "headers": ["Złożoność Big-O", "Liczba operacji przy n = 1 mln", "Typowy przykład w Pythonie"],
+            "rows": [
+              ["O(1)", "1", "slownik.get(klucz), lista[5]"],
+              ["O(log n)", "~20", "Wyszukiwanie binarne (moduł bisect)"],
+              ["O(n)", "1 000 000", "Pojedyncza pętla for, szukanie x in lista"],
+              ["O(n log n)", "~20 000 000", "lista.sort() / sorted(lista) (Timsort)"],
+              ["O(n^2)", "1 000 000 000 000", "Sortowanie bąbelkowe, pętla for w pętli for"]
+            ]
+          }
+        },
+        {
+          "id": "algo-tech-4",
+          "kicker": "Rozdział 04",
+          "title": "Wyszukiwanie binarne, NWD Euklidesa i sprawdzanie warunków brzegowych",
+          "lead": "Pisząc algorytmy od zera w języku Python trzeba dbać o poprawne warunki zakończenia pętli oraz przypadki brzegowe (Edge Cases), na których wykładają się z pozoru dobrze wyglądające rozwiązania.",
+          "body": [
+            "W iteracyjnej wersji wyszukiwania binarnego trzymamy dwa wskaźniki: low = 0 oraz high = len(arr) - 1. Warunek pętli brzmi while low <= high:. Jeśli element środkowy jest mniejszy od szukanego, przesuwamy low = mid + 1 (z dodanym +1, żeby pętla nie zakleszczyła się przy dwóch elementach).",
+            "Drugim klasycznym algorytmem, o który pytam na sprawdzianach, jest algorytm Euklidesa do wyznaczania największego wspólnego dzielnika (NWD) przez resztę z dzielenia: while b != 0: a, b = b, a % b. W Pythonie równoległe przypisanie krotek a, b = b, a % b oszczędza zmienną tymczasową i liczy wynik w mikrosekundach nawet dla ogromnych liczb kryptograficznych."
+          ],
+          "steps": [
+            {
+              "title": "Zaimplementuj wyszukiwanie binarne w Pythonie z obsługą braku elementu",
+              "desc": "Przetestuj funkcję dla listy pustej [], jednego elementu oraz wartości spoza zakresu.",
+              "cmd": "def binary_search(arr, target):\n    low, high = 0, len(arr) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return -1"
+            }
+          ]
+        },
+        {
+          "id": "algo-tech-5",
+          "kicker": "Rozdział 05",
+          "title": "Sortowanie O(n^2) vs QuickSort i Timsort O(n log n)",
+          "lead": "Sortowanie bąbelkowe lub przez wstawianie świetnie uczy podstaw pętel i zamiany elementów, lecz na produkcji przy stu tysiącach rekordów nie ma racji bytu z powodu złożoności kwadratowej O(n^2).",
+          "body": [
+            "Algorytmy klasy Dziel i Zwyciężaj (QuickSort oraz MergeSort) osiągają średnią złożoność O(n log n). QuickSort wybiera element osiowy (pivot), dzieli zbiór na elementy mniejsze oraz większe od osi i wywołuje się rekurencyjnie dla obu części. MergeSort dzieli tablicę na połowy aż do pojedynczych elementów, po czym scala posortowane fragmenty.",
+            "Wbudowana funkcja sorted() i metoda .sort() w Pythonie używają hybrydowego algorytmu Timsort łączącego zalety MergeSort i Insertion Sort: w gotowych danych z życia wyszukuje już uporządkowane fragmenty i sortuje je w czasie O(n log n), zachowując stabilność kolejności równych elementów."
+          ],
+          "steps": [
+            {
+              "title": "Sortuj listy słowników z użyciem parametru key",
+              "desc": "Posortuj listę logów malejąco według liczby zapytań bez pisania własnych pętli sortujących.",
+              "cmd": "top_hosty = sorted(hosty, key=lambda h: h[\"requests\"], reverse=True)"
+            }
+          ],
+          "diffNote": "Porównanie profili: Liceum poznaje system dwójkowy, ASCII/UTF-8, dekompozycję i podstawy wyszukiwania/sortowania, natomiast Technikum dokłada konwersję czwórkami na HEX, operacje bitowe, budowę bajtów UTF-8, Big-O oraz kod w Pythonie."
+        }
+      ],
+      "slides": [
+        {
+          "title": "Systemy BIN, OCT, HEX & Grupowanie Czwórkami Bitów",
+          "points": [
+            "Jedna cyfra HEX (0..F) odpowiada dokładnie 4 bitom (nibble); 1 bajt to zawsze 2 znaki HEX (np. 11110101 = 0xF5).",
+            "HEX służy do zwięzłego zapisu adresów MAC, IPv6, kolorów CSS (#38bdf8) i skrótów SHA-256.",
+            "Konwersja w Pythonie: bin(n), hex(n), oct(n) oraz odwrotnie int(\"AF\", 16).",
+            "Aby zamienić BIN na HEX, tniemy bity od prawej na grupy po 4 i stosujemy wagi 8-4-2-1."
+          ],
+          "notes": "Wskazówka: Przetestuj wpisanie liczb 255, 175 i 42 w kalkulatorze w zakładce 2, zwracając uwagę na zapis 0xFF oraz 0xAF."
+        },
+        {
+          "title": "Operacje Bitowe (&, |, ^, <<) & Prefiksy Bajtów UTF-8",
+          "points": [
+            "Maska bitowa AND (&): wylicza adres sieci (IP & maska) oraz testuje parzystość (n & 1 == 0).",
+            "XOR (^): daje 1 przy różnych bitach; podwójny XOR z tym samym kluczem zwraca oryginalną liczbę.",
+            "Przesunięcia bitowe: x << 1 mnoży przez 2, a x >> 1 dzieli całkowicie przez 2.",
+            "UTF-8 rozpoznaje długość znaku po najstarszych bitach: 0xxxxxxx (1B ASCII), 110xxxxx (2B), 11110xxx (4B emoji)."
+          ],
+          "notes": "Ciekawostka: W konwerterze tekstu w zakładce 2 zobaczysz na własne oczy, że polskie znaki zaczynają się zawsze od bitów 110xxxxx 10xxxxxx!"
+        },
+        {
+          "title": "Analiza Złożoności Big-O: Od O(1) do O(n^2)",
+          "points": [
+            "O(1): stały czas niezależny od rozmiaru danych (odczyt lista[i], dict.get(k), set in).",
+            "O(log n): wyszukiwanie binarne (1 000 000 rekordów = max 20 porównań).",
+            "O(n): pojedyncza pętla liniowa; O(n log n): szybkie sortowanie Timsort / QuickSort.",
+            "O(n^2): zagnieżdżona pętla for w for lub Bubble Sort — przy 100k rekordów grozi zawieszeniem usługi."
+          ],
+          "notes": "Porada inżynierska: Gdy piszecie drugą pętlę for sprawdzającą czy element już istnieje, zamieńcie listę na set() — zyskujecie przyspieszenie z O(n^2) do O(n)!"
+        },
+        {
+          "title": "Algorytmy Klasyczne: Binary Search & NWD Euklidesa",
+          "points": [
+            "Iteracyjne wyszukiwanie binarne wymaga wskaźników low, high i warunku pętli while low <= high:.",
+            "Środek wyliczamy dzieleniem całkowitym mid = (low + high) // 2.",
+            "Algorytm Euklidesa w Pythonie: while b != 0: a, b = b, a % b liczy NWD błyskawicznie.",
+            "Zawsze testuj warunki brzegowe: pusta lista [], jeden element oraz wartość spoza zakresu."
+          ],
+          "notes": "Wskazówka: W Symulatorze w zakładce 2 wybierz z listy wartość 50 (brak na liście) i zobacz, kiedy kończy się pętla binarna."
+        },
+        {
+          "title": "Sortowanie w Produkcji: Bubble Sort vs QuickSort / Timsort",
+          "points": [
+            "Bubble Sort oraz Insertion Sort mają złożoność O(n^2) i służą głównie do nauki mechanizmu.",
+            "QuickSort i MergeSort (Dziel i Zwyciężaj) schodzą do złożoności O(n log n).",
+            "Wbudowana funkcja Pythona sorted() używa stabilnego algorytmu Timsort (O(n log n)).",
+            "Parametr key=lambda pozwala sortować listy słowników i rekordów logów jedną linijką."
+          ],
+          "notes": "Ciekawostka: Tim Peters stworzył Timsort specjalnie dla Pythona w 2002 roku — dziś używa go też Java (Arrays.sort dla obiektów) oraz silnik V8!"
+        }
+      ],
+      "classroom": {
+        "title": "Misja TECH-07: Systemy HEX/BIN, Bajty UTF-8 & Analiza Big-O w Pythonie",
+        "goal": "Potrafisz szybko konwertować bajty między BIN a HEX czwórkami bitów, stosować operacje bitowe i zbiory set() w celu uniknięcia złożoności O(n^2) oraz zaimplementować wyszukiwanie binarne.",
+        "steps": [
+          "Krok 1 (Konwerter BIN/HEX/UTF-8): W zakładce 2 przelicz liczby 42, 175 i 255 oraz sprawdź prefiksy bitowe w UTF-8 dla słowa zawierającego polskie znaki.",
+          "Krok 2 (Analiza Big-O w Symulatorze): Porównaj liczbę kroków wyszukiwania liniowego vs binarnego dla 99 i 50 oraz wylicz ile kroków zrobi binary search dla 1 000 000 rekordów.",
+          "Krok 3 (Kod w Colab): Napisz w Google Colab funkcję binary_search oraz funkcję wykrywającą duplikaty w czasie O(n) z użyciem set().",
+          "Krok 4 (Classroom): Prześlij kod oraz odpowiedzi do Google Classroom."
+        ],
+        "rubric": {
+          "3": "Poprawna konwersja bajtów BIN na HEX oraz opis rozmiaru znaków w UTF-8.",
+          "4": "Wyjaśnienie różnicy między O(n) a O(log n) na podstawie wyników z Symulatora.",
+          "5": "Działający skrypt binary_search w Google Colab obsługujący warunki brzegowe (pusta lista, brak elementu).",
+          "6": "Wyzwanie z gwiazdką: Zmierzony za pomocą time.perf_counter() czas wykrywania duplikatów w 10 000 elementów metodą O(n^2) vs zbiorem set() O(n)."
+        },
+        "student_copy": "--- ZADANIE INŻYNIERSKIE: BITY & BIG-O (TECH-07) ---\nImię i Nazwisko: [WPISZ TUTAJ]\nKlasa: [WPISZ KLASĘ]\n1. Przelicz bajt 10101111 na HEX metodą czwórek bitów: [ODPOWIEDŹ]\n2. Ile maksymalnie kroków wykona wyszukiwanie binarne dla 1 048 576 (2^20) elementów?: [ODPOWIEDŹ]\n3. Link do Google Colab lub kod binary_search / deduplikacji O(n):\n```python\n[WKLEJ KOD]\n```\n--------------------------------------------------------"
+      },
+      "checklist": [
+        "Przeczytaj wszystkie 5 rozdziałów samouczka (BIN/HEX, operacje bitowe, Big-O, binary search, Timsort)",
+        "Przetestuj konwerter DEC/BIN/HEX/UTF-8 i symulator wyszukiwania w zakładce 2",
+        "Przetestuj kod wyszukiwania binarnego i zbioru set() w Google Colab",
+        "Oddaj rozwiązanie zadania TECH-07 w Google Classroom"
+      ],
+      "checkpoint": [
+        {
+          "q": "Jak zapisać ciąg binarny 11110101 w systemie szesnastkowym (HEX)?",
+          "options": [
+            "0xE4",
+            "0xF5",
+            "0xA5",
+            "0x15"
+          ],
+          "correct": 1,
+          "explanation": "Dzieląc od prawej po 4 bity dostajemy 1111 (= 15 = F) oraz 0101 (= 5), więc wynik to 0xF5."
+        },
+        {
+          "q": "Jaką złożoność czasową ma zastąpienie zagnieżdżonej pętli wyszukującej duplikaty sprawdzeniem przynależności w zbiorze set() w Pythonie?",
+          "options": [
+            "Z O(n^2) spada do O(n)",
+            "Rośnie z O(n) do O(n^2)",
+            "Zawsze wynosi O(1) dla całej listy",
+            "Zależy od nazwy zmiennej"
+          ],
+          "correct": 0,
+          "explanation": "Sprawdzenie x in set zajmuje średnio czas stały O(1), dzięki czemu pojedyncze przejście przez n elementów daje złożoność liniową O(n)."
+        },
+        {
+          "q": "Który operator bitowy w Pythonie pozwala sprawdzić, czy liczba n jest nieparzysta (test najmłodszego bitu)?",
+          "options": [
+            "n | 1",
+            "n & 1",
+            "n << 1",
+            "n == 0xFF"
+          ],
+          "correct": 1,
+          "explanation": "Bitowa koniunkcja n & 1 zeruje wszystkie starsze bity i zwraca 1 wyłącznie wtedy, gdy ostatni bit liczby (waga 1) jest zapalony."
+        }
+      ]
     }
   }
 };
@@ -4739,6 +5263,16 @@
         desc: 'Uruchomiono własny skrypt w Piaskownicy Pythona oraz rozwiązano wyzwania z szukania błędów w kodzie.',
         howTo: 'Przejdź do Modułu 06 (Python Lab), uruchom skrypt w Piaskownicy i ukończ wszystkie zagadki debugowania kodu.',
         targetModule: 'mod-python',
+        targetTab: 'lab'
+      },
+      {
+        id: 'badge-algo',
+        icon: '🧮',
+        title: 'Architekt Bitów & Algorytmów',
+        module: 'Bity & Algorytmy',
+        desc: 'Przetestowano konwersję BIN/HEX/UTF-8 oraz porównano wyszukiwanie liniowe z binarnym w symulatorze.',
+        howTo: 'Przejdź do Modułu 07, przetestuj konwerter systemów liczbowych oraz wykonaj symulację wyszukiwania binarnego.',
+        targetModule: 'mod-algo',
         targetTab: 'lab'
       },
       {
@@ -5106,6 +5640,23 @@
         if (c6p2) c6p2.textContent = 'Obsługa wyjątków try/except i parsowanie logów';
         if (c6p3) c6p3.textContent = 'Code Review w Piaskownicy oraz zadania do Google Colab';
       }
+      // Card 7: Binary & Algorithms
+      const c7Sub = document.getElementById('hub-card7-sub');
+      const c7Desc = document.getElementById('hub-card7-desc');
+      const c7p1 = document.getElementById('hub-card7-p1');
+      const c7p2 = document.getElementById('hub-card7-p2');
+      const c7p3 = document.getElementById('hub-card7-p3');
+      if (c7Sub && d['mod-algo']) c7Sub.textContent = d['mod-algo'].subtitle;
+      if (c7Desc && d['mod-algo']) c7Desc.textContent = d['mod-algo'].desc;
+      if (state.track === 'lo') {
+        if (c7p1) c7p1.textContent = 'System dwójkowy (BIN), kody ASCII i Unicode krok po kroku';
+        if (c7p2) c7p2.textContent = 'Dekompozycja, wyszukiwanie liniowe vs binarne i sortowanie';
+        if (c7p3) c7p3.textContent = 'Interaktywny konwerter i symulator krokowy w przeglądarce';
+      } else {
+        if (c7p1) c7p1.textContent = 'BIN/HEX, operacje bitowe (AND/XOR/<<) i kodowanie UTF-8';
+        if (c7p2) c7p2.textContent = 'Notacja Big-O (O(1), O(log n), O(n^2)) i QuickSort vs Bubble';
+        if (c7p3) c7p3.textContent = 'Symulator bajtów UTF-8, kroków wyszukiwania i zadania Colab';
+      }
     }
 
     /* ================= VIEW NAVIGATION & BRANDING ================= */
@@ -5118,6 +5669,7 @@
       'mod-calc': 'nav-btn-calc',
       'mod-ai': 'nav-btn-ai',
       'mod-python': 'nav-btn-python',
+      'mod-algo': 'nav-btn-algo',
       'games': 'nav-btn-games',
       'quiz': 'nav-btn-quiz',
       'toolbox': 'nav-btn-toolbox',
@@ -5165,6 +5717,11 @@
         title.innerHTML = `PYTHON<span class="text-orange-400">.LAB</span>`;
         tag.textContent = 'MODUŁ 06 • KOD';
         sub.textContent = 'Programowanie w Języku Python i Piaskownica Kodu';
+      } else if (viewOrModule === 'mod-algo') {
+        icon.textContent = '🧮';
+        title.innerHTML = `BIT&amp;ALGO<span class="text-teal-400">.LAB</span>`;
+        tag.textContent = 'MODUŁ 07 • BITY & ALGORYTMY';
+        sub.textContent = 'Systemy Liczbowe, Kodowanie Znaków i Algorytmika';
       } else if (viewOrModule === 'games') {
         icon.textContent = '🎮';
         title.innerHTML = `GRA<span class="text-amber-400">.INCYDENT</span>`;
@@ -5239,7 +5796,7 @@
       }
     }
 
-    const moduleOrder = ['mod-cyber', 'mod-law', 'mod-docs', 'mod-calc', 'mod-ai', 'mod-python'];
+    const moduleOrder = ['mod-cyber', 'mod-law', 'mod-docs', 'mod-calc', 'mod-ai', 'mod-python', 'mod-algo'];
 
     function prevLesson() {
       const idx = moduleOrder.indexOf(state.currentModule);
@@ -5300,6 +5857,8 @@
           labLabel.textContent = '2. Projekty & Ćwiczenia AI';
         } else if (state.currentModule === 'mod-python') {
           labLabel.textContent = '2. Piaskownica & Ćwiczenia';
+        } else if (state.currentModule === 'mod-algo') {
+          labLabel.textContent = '2. Konwerter & Symulator';
         } else {
           labLabel.textContent = '2. Laboratorium Live';
         }
@@ -6429,6 +6988,215 @@ print(hashlib.sha256(haslo.encode('utf-8')).hexdigest())</code></pre>
         loadPythonPreset(0);
         renderPythonBugHunt();
       }
+
+      else if (moduleId === 'mod-algo') {
+        const isTech = state.track === 'tech';
+        wrap.innerHTML = `
+          <!-- ALGO LAB 1: KONWERTER SYSTEMÓW LICZBOWYCH & KODOWANIA UTF-8 -->
+          <div class="rounded-xl border border-teal-500/35 bg-cyber-card p-6 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[10px] font-mono px-2.5 py-0.5 rounded bg-teal-500/15 text-teal-300 border border-teal-500/35 font-bold uppercase">
+                    ${isTech ? 'LABORATORIUM BIN / HEX / UTF-8' : 'KALKULATOR BINARNY I KODÓW ZNAKÓW'}
+                  </span>
+                  <span class="text-xs font-mono text-amber-300 font-bold">+50 XP &amp; Odznaka Architekt Bitów</span>
+                </div>
+                <h3 class="text-lg font-bold font-mono text-white mt-2">
+                  Konwerter Systemów Liczbowych (DEC / BIN / HEX) i Kodów Tekstowych (ASCII / UTF-8)
+                </h3>
+                <p class="text-xs text-slate-400">
+                  Wpisz dowolną liczbę całkowitą lub krótkie słowo z polskimi znakami, aby zobaczyć, jak komputer zapisuje je w pamięci.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 font-mono text-xs">
+              <!-- Number Converter -->
+              <div class="p-4 rounded-xl bg-cyber-dark border border-slate-800 space-y-3">
+                <div class="text-teal-300 font-bold uppercase text-[11px]">1. Liczba dziesiętna (0 – 65535)</div>
+                <div class="flex gap-2">
+                  <input type="number" id="algo-dec-input" min="0" max="65535" value="42" oninput="updateAlgoNumConverter()" class="flex-1 px-3 py-2 rounded-lg bg-black/70 border border-slate-700 text-white focus:outline-none focus:border-teal-400">
+                  <button onclick="document.getElementById('algo-dec-input').value=255;updateAlgoNumConverter()" class="px-2.5 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">255</button>
+                  <button onclick="document.getElementById('algo-dec-input').value=42;updateAlgoNumConverter()" class="px-2.5 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">42</button>
+                </div>
+                <div class="space-y-2 pt-1">
+                  <div class="p-2.5 rounded bg-black/60 border border-slate-800 flex justify-between items-center gap-2">
+                    <span class="text-slate-400">System binarny (BIN):</span>
+                    <span id="algo-out-bin" class="text-teal-300 font-bold break-all"></span>
+                  </div>
+                  <div class="p-2.5 rounded bg-black/60 border border-slate-800 flex justify-between items-center gap-2">
+                    <span class="text-slate-400">System szesnastkowy (HEX):</span>
+                    <span id="algo-out-hex" class="text-amber-300 font-bold"></span>
+                  </div>
+                  <div class="p-2.5 rounded bg-black/60 border border-slate-800 flex justify-between items-center gap-2">
+                    <span class="text-slate-400">System ósemkowy (OCT):</span>
+                    <span id="algo-out-oct" class="text-sky-300 font-bold"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Text Encoding Converter -->
+              <div class="p-4 rounded-xl bg-cyber-dark border border-slate-800 space-y-3">
+                <div class="text-teal-300 font-bold uppercase text-[11px]">2. Kodowanie tekstu (ASCII vs UTF-8)</div>
+                <div class="flex gap-2">
+                  <input type="text" id="algo-text-input" maxlength="20" value="Żółć 26" oninput="updateAlgoTextConverter()" class="flex-1 px-3 py-2 rounded-lg bg-black/70 border border-slate-700 text-white focus:outline-none focus:border-teal-400">
+                  <button onclick="document.getElementById('algo-text-input').value='INFOTECH';updateAlgoTextConverter()" class="px-2.5 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">ASCII</button>
+                  <button onclick="document.getElementById('algo-text-input').value='Żółć!';updateAlgoTextConverter()" class="px-2.5 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">Polskie</button>
+                </div>
+                <div id="algo-text-bytes" class="max-h-40 overflow-y-auto p-3 rounded bg-black/60 border border-slate-800 text-[11px] space-y-1.5 leading-relaxed">
+                  <!-- Rendered dynamically -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ALGO LAB 2: SYMULATOR WYSZUKIWANIA BINARNEGO & SORTOWANIA -->
+          <div class="rounded-xl border border-sky-500/35 bg-cyber-card p-6 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-4">
+              <div>
+                <h3 class="text-base font-bold font-mono text-white">
+                  Symulator Wyszukiwania Liniowego vs Binarnego (O(n) vs O(log n))
+                </h3>
+                <p class="text-xs text-slate-400">
+                  Posortowana lista ma 15 liczb. Sprawdź ile pytań zada pętla liniowa, a ile algorytm dzielący przedział na pół!
+                </p>
+              </div>
+              <span id="algo-sim-badge" class="text-xs font-mono px-2.5 py-1 rounded bg-sky-500/15 text-sky-300 border border-sky-500/35 font-bold">
+                Porównanie algorytmów
+              </span>
+            </div>
+
+            <div class="space-y-4 font-mono text-xs">
+              <div class="flex flex-wrap items-center gap-3">
+                <label class="text-slate-300">Szukana liczba ze zbioru:</label>
+                <select id="algo-search-target" class="px-3 py-1.5 rounded-lg bg-cyber-dark border border-slate-700 text-white">
+                  <option value="3">3 (początek listy)</option>
+                  <option value="42">42 (środek listy)</option>
+                  <option value="88" selected>88 (prawa połowa listy)</option>
+                  <option value="99">99 (ostatni element)</option>
+                  <option value="50">50 (brak na liście)</option>
+                </select>
+                <button onclick="runAlgoSearchSim()" class="px-4 py-2 rounded-lg bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold transition shadow">
+                  Porównaj Liniowe vs Binarne &rarr;
+                </button>
+              </div>
+
+              <div class="p-3 rounded-lg bg-black/50 border border-slate-800 flex flex-wrap gap-1.5 text-[11px]" id="algo-array-strip">
+                ${[3, 7, 12, 18, 24, 31, 42, 55, 61, 68, 74, 81, 88, 93, 99].map((n, i) => `<span class="px-2 py-1 rounded bg-slate-900 border border-slate-700 text-slate-200">[${i}]: <strong>${n}</strong></span>`).join('')}
+              </div>
+
+              <div id="algo-search-result" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 rounded-xl bg-cyber-dark border border-slate-800 text-slate-400">
+                  Kliknij „Porównaj Liniowe vs Binarne”, aby uruchomić oba algorytmy krok po kroku.
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        updateAlgoNumConverter();
+        updateAlgoTextConverter();
+      }
+    }
+
+    let algoConverterTested = false;
+    let algoSearchTested = false;
+
+    function checkAlgoBadgeUnlock() {
+      if (algoConverterTested && algoSearchTested) {
+        unlockBadge('badge-algo');
+      }
+    }
+
+    function updateAlgoNumConverter() {
+      const inp = document.getElementById('algo-dec-input');
+      const outBin = document.getElementById('algo-out-bin');
+      const outHex = document.getElementById('algo-out-hex');
+      const outOct = document.getElementById('algo-out-oct');
+      if (!inp || !outBin) return;
+      let val = parseInt(inp.value, 10);
+      if (Number.isNaN(val) || val < 0) val = 0;
+      if (val > 65535) val = 65535;
+      const binRaw = val.toString(2);
+      const padLen = Math.max(8, Math.ceil(binRaw.length / 4) * 4);
+      const binPadded = binRaw.padStart(padLen, '0').replace(/(.{4})/g, '$1 ').trim();
+      outBin.textContent = binPadded;
+      outHex.textContent = '0x' + val.toString(16).toUpperCase().padStart(2, '0');
+      outOct.textContent = '0o' + val.toString(8);
+      algoConverterTested = true;
+      checkAlgoBadgeUnlock();
+    }
+
+    function updateAlgoTextConverter() {
+      const inp = document.getElementById('algo-text-input');
+      const box = document.getElementById('algo-text-bytes');
+      if (!inp || !box) return;
+      const text = inp.value || '';
+      if (!text) {
+        box.innerHTML = '<span class="text-slate-500">Wpisz przynajmniej jeden znak...</span>';
+        return;
+      }
+      const enc = new TextEncoder();
+      const rows = Array.from(text).map(ch => {
+        const bytes = Array.from(enc.encode(ch));
+        const isAscii = bytes.length === 1 && bytes[0] < 128;
+        const binStr = bytes.map(b => b.toString(2).padStart(8, '0')).join(' ');
+        const hexStr = bytes.map(b => b.toString(16).toUpperCase().padStart(2, '0')).join(' ');
+        return `<div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/70 pb-1">
+          <span class="text-white font-bold">'${escapeHtml(ch)}' <span class="text-[10px] ${isAscii ? 'text-emerald-400' : 'text-amber-300'}">(${isAscii ? 'ASCII 1B' : `UTF-8 ${bytes.length}B`})</span></span>
+          <span class="text-slate-300">HEX: <strong class="text-amber-200">${hexStr}</strong> | BIN: <span class="text-teal-300">${binStr}</span></span>
+        </div>`;
+      }).join('');
+      const totalBytes = enc.encode(text).length;
+      box.innerHTML = `<div class="text-[11px] text-slate-400 mb-2">Znaków: <strong class="text-white">${Array.from(text).length}</strong> | Bajtów w UTF-8: <strong class="text-teal-300">${totalBytes}</strong></div>` + rows;
+    }
+
+    function runAlgoSearchSim() {
+      const target = parseInt(document.getElementById('algo-search-target')?.value || '88', 10);
+      const arr = [3, 7, 12, 18, 24, 31, 42, 55, 61, 68, 74, 81, 88, 93, 99];
+      const linSteps = [];
+      let linFound = -1;
+      for (let i = 0; i < arr.length; i++) {
+        linSteps.push(`Krok ${i + 1}: sprawdzam indeks [${i}] = ${arr[i]}`);
+        if (arr[i] === target) { linFound = i; break; }
+      }
+      let low = 0, high = arr.length - 1, binFound = -1;
+      const binSteps = [];
+      let bCount = 0;
+      while (low <= high) {
+        bCount++;
+        const mid = Math.floor((low + high) / 2);
+        const val = arr[mid];
+        binSteps.push(`Krok ${bCount}: przedział [${low}..${high}], środek [${mid}] = ${val}`);
+        if (val === target) { binFound = mid; break; }
+        if (val < target) low = mid + 1;
+        else high = mid - 1;
+      }
+
+      const resBox = document.getElementById('algo-search-result');
+      if (resBox) {
+        resBox.innerHTML = `
+          <div class="p-4 rounded-xl bg-cyber-dark border border-amber-500/35 space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="text-amber-300 font-bold">Wyszukiwanie liniowe O(n)</span>
+              <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-200 font-bold">${linSteps.length} kroków</span>
+            </div>
+            <div class="text-[11px] text-slate-300 space-y-1 max-h-44 overflow-y-auto">${linSteps.map(s => `<div>${s}</div>`).join('')}</div>
+            <div class="text-[11px] pt-1 border-t border-slate-800 text-slate-400">${linFound >= 0 ? `Znaleziono na indeksie ${linFound}.` : 'Brak liczby na liście.'}</div>
+          </div>
+          <div class="p-4 rounded-xl bg-cyber-dark border border-teal-500/40 space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="text-teal-300 font-bold">Wyszukiwanie binarne O(log n)</span>
+              <span class="px-2 py-0.5 rounded bg-teal-500/20 text-teal-200 font-bold">${binSteps.length} kroków</span>
+            </div>
+            <div class="text-[11px] text-slate-300 space-y-1 max-h-44 overflow-y-auto">${binSteps.map(s => `<div>${s}</div>`).join('')}</div>
+            <div class="text-[11px] pt-1 border-t border-slate-800 text-emerald-300">${binFound >= 0 ? `Znaleziono na indeksie ${binFound} znacznie szybciej.` : 'Brak liczby — przedział wyczerpany w 4 krokach.'}</div>
+          </div>
+        `;
+      }
+      sound.success();
+      algoSearchTested = true;
+      checkAlgoBadgeUnlock();
     }
 
     /* ================= LAB SUB-ENGINES ================= */
@@ -8027,6 +8795,26 @@ Wszystkie zaplanowane zakupy zostały zrealizowane zgodnie z założonym budżet
           "Działa tylko przy liczbach całkowitych"
         ],
         correct: 0
+      },
+      {
+        q: "Ile bajtów zajmuje pojedyncza polska litera 'ż' lub 'ą' w standardowym kodowaniu UTF-8 w odróżnieniu od zwykłej litery ASCII 'a'?",
+        options: [
+          "1 bit",
+          "2 bajty (podczas gdy podstawowy znak ASCII zajmuje 1 bajt)",
+          "Dokładnie 64 bajty",
+          "W UTF-8 nie da się zapisać polskich liter"
+        ],
+        correct: 1
+      },
+      {
+        q: "Jaki warunek musi spełniać lista liczb, aby zadziałało na niej szybkie wyszukiwanie binarne (O(log n))?",
+        options: [
+          "Musi mieć dokładnie 100 elementów",
+          "Wszystkie elementy muszą być zapisane w systemie szesnastkowym",
+          "Lista musi być wcześniej posortowana (rosnąco lub malejąco)",
+          "Nie może zawierać liczb parzystych"
+        ],
+        correct: 2
       }
     ];
 
