@@ -201,6 +201,30 @@
     .theme-sql .theme-hero-bg { background: linear-gradient(135deg, #0d1607 0%, #14210b 60%, #090d07 100%); }
     .theme-sql .theme-card { background: #10170a; border: 1px solid rgba(132, 204, 22, 0.25); }
 
+    /* THEME 11: TEAM PROJECT, GIT & KANBAN (Warm Gold) */
+    .theme-proj {
+      --accent: #eab308;
+      --accent-sec: #fde047;
+    }
+    .theme-proj .theme-accent-text { color: #facc15; }
+    .theme-proj .theme-accent-bg { background-color: rgba(234, 179, 8, 0.12); }
+    .theme-proj .theme-accent-border { border-color: rgba(234, 179, 8, 0.35); }
+    .theme-proj .theme-pill { background: rgba(234, 179, 8, 0.12); color: #fde047; border: 1px solid rgba(234, 179, 8, 0.35); }
+    .theme-proj .theme-hero-bg { background: linear-gradient(135deg, #171306 0%, #211c09 60%, #0d0c07 100%); }
+    .theme-proj .theme-card { background: #151208; border: 1px solid rgba(234, 179, 8, 0.25); }
+
+    /* THEME 12: WEB DEV HTML5 / CSS3 / JS (Crisp Silver & Sky) */
+    .theme-web {
+      --accent: #e2e8f0;
+      --accent-sec: #38bdf8;
+    }
+    .theme-web .theme-accent-text { color: #e2e8f0; }
+    .theme-web .theme-accent-bg { background-color: rgba(226, 232, 240, 0.12); }
+    .theme-web .theme-accent-border { border-color: rgba(148, 163, 184, 0.4); }
+    .theme-web .theme-pill { background: rgba(226, 232, 240, 0.12); color: #f1f5f9; border: 1px solid rgba(148, 163, 184, 0.4); }
+    .theme-web .theme-hero-bg { background: linear-gradient(135deg, #0d1117 0%, #161d26 60%, #090b0f 100%); }
+    .theme-web .theme-card { background: #0f141c; border: 1px solid rgba(148, 163, 184, 0.25); }
+
     @media (prefers-reduced-motion: reduce) {
       [data-enter], .card-lift { animation: none !important; transition: none !important; }
     }
@@ -243,7 +267,7 @@
         <!-- Trophy Room / Badges Button -->
         <button onclick="openTrophyRoom()" id="trophy-btn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/15 text-amber-400 border border-amber-500/40 hover:bg-amber-500/25 text-xs font-mono font-bold transition" title="Otwórz Pokój Trofeów &amp; Odznak">
           <span>🏆</span>
-          <span id="trophy-badge-count">0/15 Odznak</span>
+          <span id="trophy-badge-count">0/17 Odznak</span>
         </button>
 
         <!-- Sound SFX Toggle -->
@@ -311,9 +335,15 @@
       <button onclick="openLesson('mod-sql')" id="nav-btn-sql" class="nav-btn px-3 py-1.5 rounded-md transition-all flex items-center gap-1.5 whitespace-nowrap text-slate-400 hover:text-white">
         <span>10. Bazy SQL</span>
       </button>
+      <button onclick="openLesson('mod-proj')" id="nav-btn-proj" class="nav-btn px-3 py-1.5 rounded-md transition-all flex items-center gap-1.5 whitespace-nowrap text-slate-400 hover:text-white">
+        <span>11. Git &amp; Kanban</span>
+      </button>
+      <button onclick="openLesson('mod-web')" id="nav-btn-web" class="nav-btn px-3 py-1.5 rounded-md transition-all flex items-center gap-1.5 whitespace-nowrap text-slate-400 hover:text-white">
+        <span>12. HTML/CSS/JS</span>
+      </button>
       <div class="h-5 w-px bg-slate-800 shrink-0 mx-1"></div>
       <button onclick="openTrophyRoom()" id="nav-btn-trophy" class="nav-btn px-3 py-1.5 rounded-md transition-all flex items-center gap-1.5 whitespace-nowrap text-amber-400 hover:bg-amber-500/10">
-        <span>Odznaki (<span id="nav-badge-count">0/15</span>)</span>
+        <span>Odznaki (<span id="nav-badge-count">0/17</span>)</span>
       </button>
       <button onclick="switchView('games')" id="nav-btn-games" class="nav-btn px-3 py-1.5 rounded-md transition-all flex items-center gap-1.5 whitespace-nowrap text-slate-400 hover:text-white">
         <span>Gra Incydent</span>
@@ -804,6 +834,78 @@
               <button onclick="openLesson('mod-sql', 'lab')" class="px-4 py-2.5 rounded-lg bg-lime-500/20 hover:bg-lime-500/30 text-lime-200 border border-lime-400/50 text-xs font-mono font-bold transition">
                 Piaskownica SQL &rarr;
               </button>
+            </div>
+          </div>
+
+          <!-- CARD 11: AGILE TEAM PROJECT, GIT & KANBAN -->
+          <div class="card-lift rounded-xl border border-yellow-500/35 bg-[#151208] p-6 hover:border-yellow-400 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-yellow-500/15 text-yellow-300 border border-yellow-500/35 font-bold uppercase tracking-wider">
+                  MODUŁ 11 &bull; TEAM.GIT
+                </span>
+                <span class="text-[11px] font-mono text-slate-400">Rozdział 11 &bull; +60 XP</span>
+              </div>
+              <h3 class="text-lg font-bold font-mono text-white">
+                Projekt zespołowy, tablica Kanban i kontrola wersji Git
+              </h3>
+              <p id="hub-card11-sub" class="text-xs text-slate-300">
+                Specyfikacja MVP, limity WIP na tablicy Kanban, gałęzie Git i przygotowanie Demo Day
+              </p>
+              <p id="hub-card11-desc" class="text-xs text-slate-400 leading-relaxed">
+                Jak podzielić pracę w zespole bez wysyłania plików nazwa_final_v4.zip, pilnować terminów i bezpiecznie scalać kod na GitHubie.
+              </p>
+              <div class="space-y-1.5 text-xs font-mono text-slate-300 pt-2 border-t border-slate-800/80">
+                <div class="flex items-center gap-2"><span class="text-yellow-400">✓</span> <span id="hub-card11-p1">Interaktywna tablica Kanban z kontrolą limitu WIP</span></div>
+                <div class="flex items-center gap-2"><span class="text-yellow-400">✓</span> <span id="hub-card11-p2">Symulator komend Git: branch, commit i merge</span></div>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-cyber-border flex flex-wrap justify-between items-center gap-2">
+              <span class="text-[11px] font-mono text-slate-400">LO 26–30 &bull; Tech Bloki 26–30</span>
+              <div class="flex items-center gap-1.5">
+                <button onclick="openLesson('mod-proj', 'slides')" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-xs font-mono font-bold transition">
+                  Podręcznik
+                </button>
+                <button onclick="openLesson('mod-proj', 'lab')" class="px-3.5 py-2 rounded-lg bg-yellow-500/20 hover:bg-yellow-500/30 text-yellow-200 border border-yellow-400/50 text-xs font-mono font-bold transition">
+                  Kanban &amp; Git &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 12: WEB DEV HTML5, CSS3 & JAVASCRIPT DOM -->
+          <div class="card-lift rounded-xl border border-slate-400/35 bg-[#0f141c] p-6 hover:border-slate-300 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-200/15 text-slate-200 border border-slate-400/35 font-bold uppercase tracking-wider">
+                  MODUŁ 12 &bull; WEB.CORE
+                </span>
+                <span class="text-[11px] font-mono text-slate-400">Rozdział 12 &bull; +60 XP</span>
+              </div>
+              <h3 class="text-lg font-bold font-mono text-white">
+                Strony WWW: HTML5, CSS3 (Flex/Grid) i JavaScript DOM
+              </h3>
+              <p id="hub-card12-sub" class="text-xs text-slate-300">
+                Semantyka HTML5 i dostępność WCAG, układ Flexbox, zdarzenia JS oraz ochrona przed XSS
+              </p>
+              <p id="hub-card12-desc" class="text-xs text-slate-400 leading-relaxed">
+                Pierwsza kompletna aplikacja w przeglądarce: od czystej struktury dokumentu i responsywnego CSS po bezpieczną manipulację DOM.
+              </p>
+              <div class="space-y-1.5 text-xs font-mono text-slate-300 pt-2 border-t border-slate-800/80">
+                <div class="flex items-center gap-2"><span class="text-sky-300">✓</span> <span id="hub-card12-p1">Edytor Live HTML + CSS z natychmiastowym podglądem UI</span></div>
+                <div class="flex items-center gap-2"><span class="text-sky-300">✓</span> <span id="hub-card12-p2">Tester ochrony XSS: textContent vs innerHTML</span></div>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-cyber-border flex flex-wrap justify-between items-center gap-2">
+              <span class="text-[11px] font-mono text-slate-400">Klasa 2 LO/Tech 3–13, 19</span>
+              <div class="flex items-center gap-1.5">
+                <button onclick="openLesson('mod-web', 'slides')" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-xs font-mono font-bold transition">
+                  Podręcznik
+                </button>
+                <button onclick="openLesson('mod-web', 'lab')" class="px-3.5 py-2 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 border border-sky-400/50 text-xs font-mono font-bold transition">
+                  Edytor Web Live &rarr;
+                </button>
+              </div>
             </div>
           </div>
 
@@ -1553,7 +1655,7 @@
           <div>
             <div class="flex items-center gap-2">
               <h3 class="text-xl font-bold font-mono text-white">Pokój Trofeów & Odznak INFOTECH</h3>
-              <span id="trophy-modal-badge-count" class="text-xs font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold">0 / 15 ZDOBYTYCH</span>
+              <span id="trophy-modal-badge-count" class="text-xs font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold">0 / 17 ZDOBYTYCH</span>
             </div>
             <p class="text-xs text-slate-400 mt-0.5">Wykonuj misje i zadania praktyczne w modułach, aby odblokować wszystkie odznaki!</p>
           </div>
@@ -4189,6 +4291,444 @@
           "explanation": "Jeden rekord ucznia może być powiązany z wieloma rekordami w tabeli Oceny poprzez klucz obcy uczen_id (relacja 1:N)."
         }
       ]
+    },
+    "mod-proj": {
+      "num": "11",
+      "icon": "🗂️",
+      "theme": "theme-proj",
+      "brand": "TEAM.GIT",
+      "tag": "KANBAN, GIT & PROJEKT",
+      "title": "Projekt zespołowy, tablica Kanban i podstawy kontroli wersji",
+      "subtitle": "Od pomysłu i podziału zadań na tablicy Kanban do bezpiecznych kopii na GitHubie i prezentacji Demo Day",
+      "desc": "Jak zorganizować pracę grupy bez chaosu plików nazwa_final_v4.zip, pilnować limitów na tablicy Kanban oraz dobrze zaprezentować gotowe dzieło.",
+      "duration": "3h lekcyjne (Tematy 26–30 LO i K3 18–20)",
+      "xp": 60,
+      "blackboard": "Zaczynaj od małego działającego minimum (MVP). Tablica Kanban ogranicza liczbę zadań naraz, a Git chroni historię każdej poprawki.",
+      "textbook": [
+        {
+          "id": "proj-lo-1",
+          "kicker": "Rozdział 01",
+          "title": "Planowanie przed kodem: jak napisać prostą specyfikację projektu",
+          "lead": "Kiedy grupy w pierwszej klasie dostają temat projektu, większość od razu otwiera edytor albo prezentację i po tygodniu okazuje się, że dwie osoby robią to samo, a nikt nie przygotował głównej strony.",
+          "body": [
+            "Dlatego zawsze proszę Was o spisanie jednostronicowej specyfikacji przed startem. Wystarczą trzy krótkie odpowiedzi: jaki problem rozwiązujemy, kto z tego skorzysta i co musi działać w pierwszej działającej wersji (MVP, Minimum Viable Product).",
+            "Dobrze określone MVP ma konkretny zakres, na przykład działający formularz i podsumowanie z trzech pytań, zamiast wielkiej listy obietnic, których nie zdążycie dowieźć przed końcem semestru."
+          ],
+          "steps": [
+            {
+              "title": "Zapisz trzy punkty MVP przed pierwszym plikiem",
+              "desc": "Każdy członek grupy musi dokładnie wiedzieć, za jaki element odpowiada i co oznacza, że zadanie jest skończone."
+            }
+          ],
+          "table": {
+            "title": "Przykładowy podział ról w 3-osobowym zespole szkolnym",
+            "headers": ["Rola", "Główne zadania", "Czego pilnuje"],
+            "rows": [
+              ["Koordynator / Kanban", "Rozbija temat na małe karty i pilnuje terminów", "Aby nikt nie utknął sam z blokadą"],
+              ["Autor treści / Badań", "Zbiera materiały, weryfikuje źródła, pisze opisy", "Zgodność z prawem autorskim i brak halucynacji"],
+              ["Technik / Kod / Strona", "Łączy skrypty, konfiguruje CMS lub repozytorium", "Porządek plików i działanie wersji na żywo"]
+            ]
+          }
+        },
+        {
+          "id": "proj-lo-2",
+          "kicker": "Rozdział 02",
+          "title": "Tablica Kanban i dlaczego limit zadań w trakcie ratuje termin",
+          "lead": "Tablica Kanban dzieli pracę na trzy proste kolumny: Do zrobienia, W trakcie oraz Gotowe. Cały sekret jej skuteczności kryje się w środkowej kolumnie.",
+          "body": [
+            "Uczniowie często wrzucają do kolumny W trakcie po pięć zadań na osobę i pod koniec miesiąca wszystkie są zaczęte w 30 procentach, a żadne gotowe. Zasada limitu WIP (Work In Progress) mówi jasno: w kolumnie W trakcie mogą leżeć maksymalnie dwa zadania na zespół.",
+            "Dopiero gdy dokończysz jedną kartę i przesuniesz ją do Gotowe, bierzesz z lewej kolejną. Dzięki temu zawsze macie działający projekt, nawet jeśli zabraknie czasu na dodatki."
+          ],
+          "steps": [
+            {
+              "title": "Przetestuj przesuwanie kart na tablicy Kanban w zakładce 2",
+              "desc": "Spróbuj przenieść więcej niż 2 zadania do kolumny W trakcie i zobacz ostrzeżenie limitu WIP na żywo."
+            }
+          ]
+        },
+        {
+          "id": "proj-lo-3",
+          "kicker": "Rozdział 03",
+          "title": "Koniec z projekt_final_ostateczny2.zip: po co jest Git i GitHub",
+          "lead": "Każdy z nas miał na pulpicie folder pełen plików prezentacja_v1, prezentacja_poprawiona i prezentacja_na_pewno_ostatnia. Przy pracy w trzy osoby ten system wysypuje się już pierwszego wieczoru.",
+          "body": [
+            "System kontroli wersji Git zapamiętuje historię zmian w jednym wspólnym folderze zwanym repozytorium. Zamiast kopiować cały projekt po każdej literówce, robisz mały zapis (commit) z krótkim opisem, co dokładnie zmieniłeś i dlaczego.",
+            "Serwis GitHub przechowuje kopię tego repozytorium w chmurze, więc gdy zepsujesz plik przed samą lekcją, w dwie sekundy wracasz do ostatniej działającej wersji z poprzedniego dnia."
+          ],
+          "steps": [
+            {
+              "title": "Przeklikaj podstawowy przepływ Git w symulatorze (zakładka 2)",
+              "desc": "Wykonaj po kolei utworzenie gałęzi roboczej, zapis commit oraz scalenie zmian z głównym projektem."
+            }
+          ],
+          "callout": "Nawet prosty plik README.md w głównym katalogu z nazwiskami autorów, tematem projektu i instrukcją uruchomienia od razu podnosi czytelność całej pracy."
+        },
+        {
+          "id": "proj-lo-4",
+          "kicker": "Rozdział 04",
+          "title": "Komunikacja w zespole i bezpieczne dzielenie zadań",
+          "lead": "Najczęstszą przyczyną słabej oceny grupowej jest brak wiedzy o tym, co robi reszta zespołu, aż do wieczora przed oddaniem pracy.",
+          "body": [
+            "Ustalcie w grupie krótkie 5-minutowe spotkanie raz na kilka dni albo stały wątek z trzema zdaniami: co skończyłem, czym zajmuję się teraz i na czym utknąłem. Kiedy ktoś choruje albo ma kłopot z kodem, grupa wie o tym w środę, a dopiero w piątek rano na lekcji nie ma zaskoczenia.",
+            "Warto też wcześniej sprawdzić na wspólnym koncie lub dysku, czy wszyscy mają uprawnienia edycji do prezentacji, dokumentu i repozytorium."
+          ],
+          "steps": [
+            {
+              "title": "Rozbij duże zadanie na małe klocki do 60 minut pracy",
+              "desc": "Zamiast jednej karty „Zrobić stronę projektu” utwórz osobne karty: nagłówek, sekcja z wykresem, formularz kontaktowy i testy."
+            }
+          ]
+        },
+        {
+          "id": "proj-lo-5",
+          "kicker": "Rozdział 05",
+          "title": "Demo Day i ocena koleżeńska: jak dobrze pokazać projekt",
+          "lead": "Świetny program albo analiza potrafią stracić połowę wrażenia na obronie, gdy zespół przez 4 minuty przeprasza za drobne błędy i pokazuje ścianę kodu zamiast efektu.",
+          "body": [
+            "Na szkolnym Demo Day najlepiej działa prosty układ 3 minut: najpierw w dwóch zdaniach mówisz, jaki problem rozwiązaliście, potem pokazujesz działający program lub stronę na żywo, a na końcu omawiasz jedno najtrudniejsze wyzwanie i jak je pokonaliście.",
+            "Zawsze miej też przygotowane zrzuty ekranu albo nagrane krótkie wideo na wypadek, gdyby szkolne Wi-Fi zacięło się dokładnie w chwili Twojej prezentacji."
+          ],
+          "steps": [
+            {
+              "title": "Sprawdź listę kontrolną przed oddaniem projektu",
+              "desc": "Przetestuj projekt na czystym komputerze lub w trybie prywatnym przeglądarki, zanim wyjdziesz na środek klasy."
+            }
+          ]
+        }
+      ],
+      "slides": [
+        {
+          "badge": "SLAJD 1 • SPECYFIKACJA MVP",
+          "title": "Zanim napiszesz pierwszą linijkę",
+          "lead": "Krótka specyfikacja określa problem, odbiorcę i minimalną działającą wersję projektu.",
+          "points": [
+            "MVP to najmniejszy działający zestaw funkcji na pierwszy odbiór.",
+            "Jasny podział ról chroni przed dublowaniem pracy.",
+            "Małe zadania do 1 godziny łatwiej odhaczać na czas."
+          ],
+          "notes": "Na starcie grupy często obiecują za dużo funkcji naraz. Zawsze zacznij od MVP."
+        },
+        {
+          "badge": "SLAJD 2 • TABLICA KANBAN",
+          "title": "Kolumny i limit WIP (Work In Progress)",
+          "lead": "Mniejsza liczba zaczętych rzeczy naraz oznacza szybsze kończenie kolejnych etapów.",
+          "points": [
+            "Trzy kolumny: Do zrobienia, W trakcie, Gotowe.",
+            "Limit WIP blokuje rozgrzebywanie pięciu zadań równocześnie.",
+            "Każda przesunięta karta daje widoczny postęp dla całego zespołu."
+          ],
+          "notes": "Przetestuj limit WIP bezpośrednio na interaktywnej tablicy w zakładce 2."
+        },
+        {
+          "badge": "SLAJD 3 • GIT I GITHUB",
+          "title": "Historia wersji zamiast folderów v2_ostatni",
+          "lead": "Repozytorium przechowuje kolejne migawki projektu (commity) z opisem kto i co zmienił.",
+          "points": [
+            "Commit to bezpieczny punkt zapisu w historii.",
+            "GitHub umożliwia współpracę wielu osób bez wysyłania paczek ZIP.",
+            "Plik README.md opisuje temat, autorów i sposób uruchomienia."
+          ],
+          "notes": "Przeklikaj symulator Git w zakładce Laboratorium modułu 11."
+        },
+        {
+          "badge": "SLAJD 4 • WSPÓŁPRACA",
+          "title": "Krótkie sprawdzanie postępów w grupie",
+          "lead": "Szybka informacja o blokadzie w połowie tygodnia ratuje oddanie projektu w piątek.",
+          "points": [
+            "Trzy pytania: co zrobione, co teraz robię, czy mam blokadę.",
+            "Wspólny dostęp do plików i repozytorium od pierwszego dnia.",
+            "Testujcie projekt razem na dzień przed prezentacją."
+          ],
+          "notes": "W projektach zespołowych oceniana jest zarówno technologia, jak i podział ról."
+        },
+        {
+          "badge": "SLAJD 5 • DEMO DAY",
+          "title": "Prezentacja końcowa i plan awaryjny",
+          "lead": "Pokaż działający efekt, powiedz kto z niego korzysta i opowiedz o jednym rozwiązanym błędzie.",
+          "points": [
+            "Krótkie 3 minuty: problem, pokaz na żywo, wnioski.",
+            "Zawsze miej zrzut ekranu jako kopię zapasową przy awarii sieci.",
+            "Ocena koleżeńska uczy dawania konstruktywnych uwag o projekcie."
+          ],
+          "notes": "Przed wystąpieniem wyczyść zbędne karty przeglądarki i powiększ czcionkę w pokazie."
+        }
+      ],
+      "classroom": {
+        "title": "Misja Praktyczna LO-11: Organizacja zespołu w Kanban i Git",
+        "goal": "Zaplanuj mini-projekt zespołowy, przetestuj limity WIP na tablicy Kanban oraz przejdź przez cykl gałęzi i commita w symulatorze Git.",
+        "steps": [
+          "W zakładce 2 dodaj własną kartę zadania do tablicy Kanban i przesuń karty przez kolumny z zachowaniem limitu WIP.",
+          "W symulatorze Git wykonaj utworzenie nowej gałęzi, zapis commita oraz scalenie zmian do gałęzi głównej main.",
+          "Uzupełnij kartę projektu poniżej (cel MVP, podział ról) i prześlij do Google Classroom."
+        ],
+        "rubric": {
+          "3": "Wykonanie ćwiczenia w tablicy Kanban i podanie trzech głównych kolumn.",
+          "4": "Poprawne wyjaśnienie roli limitu WIP oraz wykonanie przepływu commit/merge w symulatorze Git.",
+          "5": "Określenie jasnego MVP i konkretnego podziału zadań dla zespołu 3-osobowego.",
+          "6": "Kompletny plan projektu wraz z opisem pliku README.md i planu awaryjnego na Demo Day."
+        },
+        "student_copy": "--- PLAN PROJEKTU LO-11 (KANBAN & GIT) ---\nImię i Nazwisko: [WPISZ TUTAJ]\nKlasa: [WPISZ KLASĘ]\n1. Temat i minimalny działający zakres (MVP) Waszego projektu: [ODPOWIEDŹ]\n2. Po co na tablicy Kanban wprowadzamy limit WIP w kolumnie 'W trakcie'?: [ODPOWIEDŹ]\n3. Dlaczego praca przez commity w Git jest bezpieczniejsza niż wysyłanie plików ZIP?: [ODPOWIEDŹ]\n------------------------------------------"
+      },
+      "checklist": [
+        "Przeczytaj wszystkie 5 rozdziałów samouczka (MVP, Kanban WIP, Git/GitHub, komunikacja, Demo Day)",
+        "Dodaj i przesuń kartę na tablicy Kanban w zakładce 2 oraz ukończ cykl Git",
+        "Odblokuj odznakę TEAM.GIT",
+        "Wyślij plan projektu do Google Classroom"
+      ],
+      "checkpoint": [
+        {
+          "q": "Dlaczego na tablicy Kanban ogranicza się liczbę zadań leżących równocześnie w kolumnie \"W trakcie\" (limit WIP)?",
+          "options": [
+            "Aby serwer GitHub nie zużywał zbyt dużo prądu",
+            "Aby zespół najpierw kończył zaczęte zadania, zamiast mieć wiele niedokończonych prac naraz",
+            "Aby ukryć zadania przed nauczycielem",
+            "Ponieważ w tabeli HTML mieści się tylko jeden wiersz"
+          ],
+          "correct": 1,
+          "explanation": "Ograniczenie pracy w toku (WIP limit) wymusza domykanie rozpoczętych zadań, szybciej uwidacznia zatory i skraca czas oddania gotowej funkcji."
+        },
+        {
+          "q": "Co oznacza skrót MVP podczas planowania pierwszego projektu informatycznego?",
+          "options": [
+            "Najdroższa wersja aplikacji ze wszystkimi możliwymi efektami 3D",
+            "Minimalny Produkt Gotowy do działania, zawierający tylko kluczowe funkcje potrzebne użytkownikowi na start",
+            "Nazwa specjalnego formatu plików graficznych",
+            "Automatyczny program piszący prezentacje"
+          ],
+          "correct": 1,
+          "explanation": "MVP (Minimum Viable Product) pozwala szybko dowieźć działającą całość zamiast utknąć w nieskończonych poprawkach dodatków."
+        },
+        {
+          "q": "Do czego służy plik README.md w głównym katalogu repozytorium projektu?",
+          "options": [
+            "Przechowuje prywatne hasła do bazy danych zespołu",
+            "Służy jako wizytówka i krótka instrukcja projektu: co robi program, kto go stworzył i jak go uruchomić",
+            "Usuwa stare wersje kodu z historii Git",
+            "Szyfruje zdjęcia na stronie"
+          ],
+          "correct": 1,
+          "explanation": "README.md to pierwszy dokument widziany na stronie projektu w GitHubie, ułatwiający uruchomienie i ocenę pracy."
+        }
+      ]
+    },
+    "mod-web": {
+      "num": "12",
+      "icon": "🖥️",
+      "theme": "theme-web",
+      "brand": "WEB.CORE",
+      "tag": "HTML5, CSS3 & JAVASCRIPT",
+      "title": "Tworzenie stron WWW: HTML5, CSS3 i interaktywny JavaScript",
+      "subtitle": "Semantyczne znaczniki i dostępność WCAG, podstawy Box Model i Flexbox oraz zdarzenia DOM",
+      "desc": "Przejście od pierwszego dokumentu HTML5 przez responsywny styl CSS3 aż do bezpiecznej interakcji w przeglądarce i danych JSON.",
+      "duration": "4h lekcyjne (Klasa 2 LO tematy 3–13)",
+      "xp": 60,
+      "blackboard": "HTML5 odpowiada za strukturę, CSS3 za wygląd i układ na ekranie, a JavaScript za zachowanie po kliknięciu użytkownika.",
+      "textbook": [
+        {
+          "id": "web-lo-1",
+          "kicker": "Rozdział 01",
+          "title": "HTML5: szkielet strony i znaczniki semantyczne",
+          "lead": "Kiedy otwieramy kod dobrze zrobionej strony w szkole, przeglądarka i wyszukiwarka czytają treść tekstu razem z rolami poszczególnych klocków. Do tego właśnie służą znaczniki semantyczne HTML5.",
+          "body": [
+            "Dawniej całe witryny budowano ze zwykłych pudełek <div>, przez co czytniki ekranu dla osób niewidomych i roboty Google musiały zgadywać, gdzie jest menu, a gdzie główny artykuł. Nowoczesny HTML5 daje jasne znaczniki: <header> (górny pasek), <nav> (nawigacja), <main> (główna treść), <article> (samodzielny wpis) i <footer> (stopka).",
+            "Pamiętaj też o poprawnej hierarchii nagłówków: na stronie powinien być jeden główny <h1> opisujący temat, a pod nim kolejne podsekcje <h2> oraz <h3>."
+          ],
+          "steps": [
+            {
+              "title": "Zbuduj szkielet strony semantycznej",
+              "desc": "Oddzielaj nagłówek, treść główną i stopkę odpowiednimi znacznikami zamiast samych divów.",
+              "cmd": "<main>\n  <article>\n    <h1>Cyber Higiena w Szkole</h1>\n    <p>Zawsze sprawdzaj domenę przed logowaniem.</p>\n  </article>\n</main>"
+            }
+          ],
+          "table": {
+            "title": "Podział warstw nowoczesnej strony WWW",
+            "headers": ["Technologia", "Rola na stronie", "Przykład"],
+            "rows": [
+              ["HTML5", "Szkielet, znaczenie treści, dostępność", "<main>, <button>, <img alt=\"...\">"],
+              ["CSS3", "Kolory, fonty, odstępy, układ na smartfonie", "display: flex; padding: 16px;"],
+              ["JavaScript", "Reakcja na kliknięcia i pobieranie danych", "button.addEventListener('click', ...)"]
+            ]
+          }
+        },
+        {
+          "id": "web-lo-2",
+          "kicker": "Rozdział 02",
+          "title": "Dostępność cyfrowa (Accessibility): dlaczego alt i kontrast mają znaczenie",
+          "lead": "Strona dostępna dla wszystkich działa lepiej także na zwykłym smartfonie w pełnym słońcu oraz szybciej ładuje się przy słabszym zasięgu.",
+          "body": [
+            "Każdy obrazek przekazujący informację musi mieć atrybut alt z krótkim opisem (np. alt=\"Wykres zużycia baterii w trybie uśpienia\"). Gdy zdjęcie się nie załaduje albo stronę czyta syntezator mowy, użytkownik dokładnie rozumie, co przedstawiała grafika.",
+            "Drugim wymogiem dostępności jest wysoki kontrast tekstu do tła oraz możliwość przejścia po wszystkich przyciskach zwykłym klawiszem Tab. Dlatego do prawdziwych przycisków od razu wybieraj element <button>, zamiast przerabiać zwykły obrazek lub <div>."
+          ],
+          "steps": [
+            {
+              "title": "Przetestuj stronę samym klawiszem Tab",
+              "desc": "Jeśli po naciśnięciu Tab focus znika albo omija ważny przycisk, strona nie spełnia podstawowych zasad dostępności."
+            }
+          ]
+        },
+        {
+          "id": "web-lo-3",
+          "kicker": "Rozdział 03",
+          "title": "Estetyka w CSS3: Box Model, Flexbox i układ na telefon",
+          "lead": "Połowa kłopotów z rozjechanymi kartami na stronie bierze się z braku zrozumienia modelu pudełkowego CSS (Box Model).",
+          "body": [
+            "Każdy element na stronie ma cztery warstwy od środka na zewnątrz: samą treść, wewnętrzny oddech (padding), ramkę (border) i zewnętrzny odstęp od sąsiadów (margin). Ustawienie box-sizing: border-box sprawia, że szerokość elementu nie rośnie niespodziewanie po dodaniu ramki i paddingu.",
+            "Do układania kart w jednym rzędzie obok siebie oraz płynnego zawijania ich pod spód na wąskim ekranie smartfona używamy Flexboxa (display: flex; flex-wrap: wrap; gap: 16px)."
+          ],
+          "steps": [
+            {
+              "title": "Wypróbuj edytor HTML + CSS Live w zakładce 2",
+              "desc": "Zmień kolor tła, padding lub układ flex w Edytorze Web i od razu obserwuj aktualizację gotowej karty."
+            }
+          ]
+        },
+        {
+          "id": "web-lo-4",
+          "kicker": "Rozdział 04",
+          "title": "JavaScript w przeglądarce: reagowanie na kliknięcia i drzewko DOM",
+          "lead": "Statyczny HTML i CSS potrafią świetnie wyglądać, ale dopiero JavaScript ożywia stronę po kliknięciu przycisku albo wpisaniu tekstu do wyszukiwarki.",
+          "body": [
+            "Przeglądarka zamienia kod HTML w drzewo obiektów zwane DOM (Document Object Model). Skrypt JavaScript wyszukuje konkretny element funkcją document.querySelector('#licznik'), podpina słuchacza zdarzeń przez addEventListener('click', ...) i bezpiecznie podmienia treść właściwością textContent.",
+            "Używaj do wstawiania tekstu od użytkownika zawsze element.textContent zamiast element.innerHTML. Dzięki temu wpisany przypadkiem lub złośliwie znak <script> wyświetli się jako zwykły nieszkodliwy tekst."
+          ],
+          "steps": [
+            {
+              "title": "Przetestuj bezpieczną podmianę DOM w zakładce 2",
+              "desc": "Wpisz w testerze XSS przykładowy tag HTML i porównaj różnicę między textContent i niebezpiecznym innerHTML."
+            }
+          ]
+        },
+        {
+          "id": "web-lo-5",
+          "kicker": "Rozdział 05",
+          "title": "Pobieranie danych JSON przez Fetch i podstawy dobrej typografii",
+          "lead": "Nowoczesna strona po kliknięciu prosi serwer w tle o małą paczkę danych w formacie JSON bez przeładowywania całego okna.",
+          "body": [
+            "Służy do tego funkcja fetch(adres_url), która działa asynchronicznie i zwraca odpowiedź po pobraniu pliku z sieci. W interfejsie strony zawsze pokazuj czytelny komunikat ładowania lub błędu, jeśli połączenie się nie powiedzie.",
+            "W kwestii estetyki obowiązuje prosta reguła: zostawiaj równe marginesy wokół kart, używaj maksymalnie dwóch dobrze dobranych krojów pisma i unikaj migających animacji rozpraszających czytelnika."
+          ],
+          "steps": [
+            {
+              "title": "Zbuduj własną wizytówkę w Edytorze Web (zakładka 2)",
+              "desc": "Dodaj nagłówek, opis i przycisk interakcji z bezpiecznym textContent, a gotowy kod HTML wklej do zadania."
+            }
+          ]
+        }
+      ],
+      "slides": [
+        {
+          "badge": "SLAJD 1 • SEMANTYKA HTML5",
+          "title": "Struktura dokumentu i dostępność",
+          "lead": "Znaczniki <header>, <main>, <article> i <footer> mówią przeglądarce oraz czytnikom ekranu o roli każdej sekcji.",
+          "points": [
+            "Jeden nagłówek <h1> na stronę, pod nim <h2> i <h3>.",
+            "Każde ważne zdjęcie wymaga opisowego atrybutu alt.",
+            "Do akcji klikalnych używaj <button>, a dla linków <a>."
+          ],
+          "notes": "Semantyczny kod poprawia także pozycjonowanie strony w wyszukiwarkach."
+        },
+        {
+          "badge": "SLAJD 2 • BOX MODEL",
+          "title": "Padding, Border i Margin w CSS3",
+          "lead": "Oddech wewnątrz karty to padding, a odstęp między dwiema kartami to margin.",
+          "points": [
+            "box-sizing: border-box upraszcza liczenie szerokości.",
+            "Równe marginesy sprawiają, że układ wygląda czysto i spokojnie.",
+            "Unikaj zbędnych cieni i zbyt wielu różnych kolorów na jednym ekranie."
+          ],
+          "notes": "Przetestuj zmianę padding i border bezpośrednio w Edytorze Web w zakładce 2."
+        },
+        {
+          "badge": "SLAJD 3 • FLEXBOX & MOBILE",
+          "title": "Strona dopasowana do telefonu i monitora",
+          "lead": "display: flex z właściwością flex-wrap: wrap automatycznie zawija karty na mniejszych ekranach.",
+          "points": [
+            "gap: 16px daje równe odstępy bez ręcznego liczenia marginesów.",
+            "Zawsze sprawdzaj wygląd strony przy zwężonym oknie przeglądarki.",
+            "Sprawdź obecność meta tagu viewport w sekcji <head>."
+          ],
+          "notes": "Większość uczniów otwiera strony szkolne najpierw na smartfonie."
+        },
+        {
+          "badge": "SLAJD 4 • JAVASCRIPT DOM",
+          "title": "Obsługa zdarzeń i bezpieczne textContent",
+          "lead": "addEventListener reaguje na kliknięcie przycisku i bezpiecznie aktualizuje tekst na ekranie.",
+          "points": [
+            "querySelector('#id') znajduje element w drzewie DOM.",
+            "Zawsze wybieraj .textContent do wyświetlania wpisów użytkownika.",
+            "Niebezpieczne .innerHTML potrafi uruchomić złośliwy skrypt (XSS)."
+          ],
+          "notes": "Wypróbuj tester różnicy textContent vs innerHTML w Laboratorium modułu 12."
+        },
+        {
+          "badge": "SLAJD 5 • FETCH & JSON",
+          "title": "Dynamiczne pobieranie danych w tle",
+          "lead": "Funkcja fetch() pobiera aktualne dane JSON z API bez przeładowywania całej strony.",
+          "points": [
+            "Obsługuj błąd sieci w try/catch (async/await).",
+            "Pokaż użytkownikowi jasny stan ładowania albo komunikat o braku sieci.",
+            "Format JSON działa bezpośrednio jako obiekt w JavaScript."
+          ],
+          "notes": "Połączenie HTML5, CSS3 i JSON to pełna baza do projektów w klasie 2."
+        }
+      ],
+      "classroom": {
+        "title": "Misja Praktyczna LO-12: Semantyczna wizytówka w Edytorze Web Live",
+        "goal": "Zbuduj własną responsywną kartę projektu w Edytorze Web Live (HTML5 + CSS3), zachowaj dostępność (alt, kontrast) i przetestuj ochronę DOM przed XSS.",
+        "steps": [
+          "W zakładce 2 (Edytor Web Live) wczytaj preset „Karta Semantyczna” i zmodyfikuj nagłówek <h1>, opis oraz kolory CSS.",
+          "Uruchom Tester Bezpieczeństwa DOM (textContent vs innerHTML) i sprawdź, jak zachowuje się ciąg zawierający znacznik <img onerror=...>.",
+          "Skopiuj wygenerowany fragment HTML i odpowiedzi do karty zadania poniżej."
+        ],
+        "rubric": {
+          "3": "Wykorzystanie semantycznych znaczników HTML5 (<main>, <h1>, <p>) w podglądzie Live.",
+          "4": "Poprawne użycie CSS (padding, border-radius, kontrastowy kolor) oraz atrybutu alt.",
+          "5": "Zastosowanie Flexboxa oraz poprawne wyjaśnienie różnicy między textContent a innerHTML.",
+          "6": "Pełna karta spełniająca zasady dostępności z opisem asynchronicznego fetch() i obrony przed XSS."
+        },
+        "student_copy": "--- ZADANIE WEB DEV LO-12 ---\nImię i Nazwisko: [WPISZ TUTAJ]\nKlasa: [WPISZ KLASĘ]\n1. Jaką rolę pełnią znaczniki semantyczne HTML5 i atrybut alt?: [ODPOWIEDŹ]\n2. Dlaczego do wpisów od użytkownika stosujemy element.textContent zamiast element.innerHTML?: [ODPOWIEDŹ]\n3. Wklej swój zmodyfikowany kod HTML/CSS karty z Edytora Web Live: [ODPOWIEDŹ]\n-------------------------------"
+      },
+      "checklist": [
+        "Przeczytaj wszystkie 5 rozdziałów samouczka (HTML5, dostępność, Box Model/Flex, JS DOM, Fetch)",
+        "Zmodyfikuj kod w Edytorze Web Live w zakładce 2 oraz uruchom Tester XSS",
+        "Odblokuj odznakę WEB.CORE",
+        "Wyślij kartę odpowiedzi do Google Classroom"
+      ],
+      "checkpoint": [
+        {
+          "q": "Który zestaw znaczników HTML5 najlepiej zastępuje ogólne <div> przy opisie górnego paska i głównej treści strony?",
+          "options": [
+            "<b> i <i>",
+            "<header> oraz <main>",
+            "<font> oraz <center>",
+            "<br> oraz <hr>"
+          ],
+          "correct": 1,
+          "explanation": "Znaczniki semantyczne <header>, <nav>, <main> i <footer> jasno komunikują przeglądarce oraz czytnikom ekranu strukturę dokumentu."
+        },
+        {
+          "q": "Dlaczego do wstawiania tekstu wpisanego przez użytkownika do elementu strony bezpieczniej użyć element.textContent zamiast element.innerHTML?",
+          "options": [
+            "textContent działa wyłącznie w przeglądarce Chrome",
+            "textContent traktuje znaki < i > jak zwykły tekst i nie wykonuje wstrzykniętego kodu HTML ani skryptów (ochrona przed XSS)",
+            "textContent automatycznie tłumaczy tekst na język angielski",
+            "innerHTML potrafi wstawiać tylko liczby całkowite"
+          ],
+          "correct": 1,
+          "explanation": "Przypisanie przez innerHTML parsuje kod jako nowy fragment HTML, co przy złośliwym wejściu grozi atakiem Cross-Site Scripting (XSS)."
+        },
+        {
+          "q": "Która właściwość CSS odpowiada za wewnętrzny odstęp między tekstem w karcie a jej obramowaniem (border)?",
+          "options": [
+            "margin",
+            "padding",
+            "z-index",
+            "opacity"
+          ],
+          "correct": 1,
+          "explanation": "W modelu pudełkowym CSS padding daje oddech wewnątrz ramki elementu, natomiast margin tworzy odstęp na zewnątrz od innych elementów."
+        }
+      ]
     }
   },
   "tech": {
@@ -6671,6 +7211,447 @@
           "explanation": "Parametryzacja execute(sql, (wartosc,)) rozdziela instrukcję SQL od danych wejściowych, uniemożliwiając wstrzyknięcie dodatkowych operatorów."
         }
       ]
+    },
+    "mod-proj": {
+      "num": "11",
+      "icon": "🗂️",
+      "theme": "theme-proj",
+      "brand": "TEAM.GIT",
+      "tag": "KANBAN, GIT & DEMO DAY",
+      "title": "Inżynierski projekt zespołowy: Kanban, Git i Code Review",
+      "subtitle": "User Stories, limity WIP na tablicy Kanban, gałęzie Git (branch/merge/PR), .gitignore i audyt Demo Day",
+      "desc": "Praca zespołowa w technikum (bloki 26–30): specyfikacja wymagań, zarządzanie zadaniami Kanban, bezpieczna praca z GitHubem i testy odbiorcze.",
+      "duration": "6h blokowych (Bloki 26–30 Technikum)",
+      "xp": 60,
+      "blackboard": "Zasada repozytorium: plik .env i klucze API lądują w .gitignore przed pierwszym commitem. Nowy kod piszesz na osobnej gałęzi i scalasz po przeglądzie.",
+      "textbook": [
+        {
+          "id": "proj-tech-1",
+          "kicker": "Rozdział 01",
+          "title": "Specyfikacja wymagań, MVP i kryteria akceptacji (Definition of Done)",
+          "lead": "W projektach w technikum (bloki 26-30) najczęstsze opóźnienie powstaje wtedy, gdy każdy w grupie ma w głowie inną definicję słowa „gotowe”. Jeden uważa skrypt za skończony, gdy raz uruchomił się u niego na laptopie, drugi oczekuje testów i dokumentacji.",
+          "body": [
+            "Dlatego specyfikację rozpisujemy jako krótkie historie użytkownika (User Story: Jako [kto] chcę [co], aby [jaki cel]) oraz jasne kryteria akceptacji. Do każdej karty przypinamy twarde Definition of Done: kod działa bez błędów, ma sprawdzone wejście brzegowe i zaktualizowaną instrukcję w README.md.",
+            "Pierwszym etapem pozostaje minimalny działający produkt (MVP), który można zaprezentować na połowie prac jeszcze przed dodaniem opcjonalnych funkcji."
+          ],
+          "steps": [
+            {
+              "title": "Zdefiniuj 3 twarde punkty Definition of Done dla zespołu",
+              "desc": "Przykład: skrypt przechodzi bez wyjątku, dane wrażliwe leżą w zmiennych środowiskowych, kolega z pary sprawdził kod."
+            }
+          ],
+          "table": {
+            "title": "Artefakty startowe projektu inżynierskiego",
+            "headers": ["Dokument / Plik", "Zawartość", "Kiedy powstaje"],
+            "rows": [
+              ["Specyfikacja MVP", "Problem, architektura, lista ról i kryteria akceptacji", "Przed napisaniem kodu (Blok 26)"],
+              ["Tablica Kanban", "Karty zadań z limitem WIP w kolumnie W trakcie", "Na starcie i aktualizowana na bieżąco"],
+              [".gitignore + README.md", "Wykluczenia sekretów oraz instrukcja uruchomienia projektu", "Przy pierwszym utworzeniu repozytorium"]
+            ]
+          }
+        },
+        {
+          "id": "proj-tech-2",
+          "kicker": "Rozdział 02",
+          "title": "Metodyka Kanban w IT: limity WIP, wąskie gardła i przepływ pracy",
+          "lead": "Tablica Kanban to tablica sterowania pracą programistów, na której natychmiast widać, gdzie praca staje w miejscu.",
+          "body": [
+            "W pracowni ustawiamy kolumny: Backlog, Do zrobienia, W trakcie (z limitem WIP np. 2 karty na grupę), Code Review oraz Gotowe. Kiedy w kolumnie Code Review gromadzi się pięć zadań czekających na sprawdzenie, mamy tam wąskie gardło: zespół przerywa pisanie nowych rzeczy i pomaga rozładować kolejkę przeglądów.",
+            "Takie podejście skraca czas przejścia karty od pomysłu do działającego programu i eliminuje wyścig łączenia dziesięciu niedotestowanych modułów na ostatniej lekcji przed końcem semestru."
+          ],
+          "steps": [
+            {
+              "title": "Przetestuj kolumny i limit WIP na tablicy w zakładce 2",
+              "desc": "Dodaj kartę wdrożeniową i sprawdź blokadę przekroczenia limitu prac w toku."
+            }
+          ]
+        },
+        {
+          "id": "proj-tech-3",
+          "kicker": "Rozdział 03",
+          "title": "Git w praktyce: gałęzie, commity, merge i ochrona sekretów (.gitignore)",
+          "lead": "Kiedy na zajęciach widzę zespół wysyłający pliki skryptów przez Discorda, wiem, że za godzinę ktoś nadpisze pracę kolegi. W profesjonalnym zespole podstawowym językiem współpracy jest Git.",
+          "body": [
+            "Główna gałąź main musi pozostawać w stanie gotowym do pokazania w dowolnym momencie. Nową funkcję rozwijasz na oddzielnej gałęzi roboczej (git checkout -b feature/parser-csv), robisz przejrzyste commity (git add + git commit -m \"Dodaj obsluge pustych linii CSV\") i dopiero po przetestowaniu łączysz ją przez Pull Request lub git merge.",
+            "Zanim wykonasz pierwszy git add ., tworzysz plik .gitignore zawierający wpisy .env, __pycache__/, *.sqlite i klucze *.pem. Wyciek tokenu API na publicznego GitHuba bywa wyłapywany przez automatyczne skanery w ciągu kilkudziesięciu sekund."
+          ],
+          "steps": [
+            {
+              "title": "Przećwicz cykl Git na symulatorze gałęzi w zakładce 2",
+              "desc": "Wykonaj kolejno: utworzenie gałęzi feature, zapis dwóch commitów i scalenie zmian do gałęzi main.",
+              "cmd": "git checkout -b feature/raport\ngit add parser.py\ngit commit -m \"Obsluga UTF-8 w parserze CSV\"\ngit checkout main && git merge feature/raport"
+            }
+          ],
+          "callout": "Jeśli przez pomyłkę wysłałeś klucz API lub hasło w historii Git na GitHub, samo usunięcie go w następnym commicie nie wystarczy, bo stary commit zostaje w historii. Trzeba natychmiast unieważnić stary klucz u dostawcy."
+        },
+        {
+          "id": "proj-tech-4",
+          "kicker": "Rozdział 04",
+          "title": "Praca w parach (Pair Programming) i konstruktywne Code Review",
+          "lead": "Nawet doświadczony programista przeoczy drobny błąd we własnym kodzie po dwóch godzinach pracy. Dlatego w bloku 27 i 28 łączymy pracę w parach z wzajemnym przeglądem kodu (Code Review).",
+          "body": [
+            "Podczas Pair Programming jedna osoba pisze kod (kierowca), a druga obok patrzy szerzej na architekturę, przypadki brzegowe i nazewnictwo (nawigator), po czym co 20 minut zamieniacie się rolami. Natomiast podczas Code Review w Pull Requeście sprawdzacie trzy rzeczy: czy kod realizuje specyfikację, czy obsługuje błędy (try/except) oraz czy nikt nie zostawił zaszytych haseł.",
+            "Uwagi w przeglądzie piszemy rzeczowo i życzliwie wobec kodu, nigdy personalnie wobec autora."
+          ],
+          "steps": [
+            {
+              "title": "Używaj krótkiej listy kontrolnej przy każdym Pull Requeście",
+              "desc": "Sprawdź czytelność nazw zmiennych, brak zduplikowanej logiki, brak kluczy w kodzie i aktualność README.md."
+            }
+          ]
+        },
+        {
+          "id": "proj-tech-5",
+          "kicker": "Rozdział 05",
+          "title": "Audyt jakości, integracja i prezentacja techniczna Demo Day",
+          "lead": "Finał projektu w bloku 29-30 obejmuje uruchomienie programu, twardy audyt bezpieczeństwa, dokumentację wdrożeniową oraz techniczny pokaz dla zespołu.",
+          "body": [
+            "Przed odbiorem sprawdź aplikację pod kątem podstawowych luk: walidacji wejścia, parametryzacji SQL (brak f-stringów), ochrony przed XSS i obecności plików testowych. Przygotuj także instrukcję szybkiego startu dla nowego programisty.",
+            "Na samym Demo Day pokaż architekturę w jednym prostym schemacie, zademonstruj główny przepływ danych na żywo i omów mierzalny efekt prac oraz lekcję wyniesioną z jednego konkretnego błędu."
+          ],
+          "steps": [
+            {
+              "title": "Przeprowadź próbę generalną na świeżej kopii projektu",
+              "desc": "Sklonuj projekt do nowego pustego folderu i wykonaj instrukcję z własnego README.md krok po kroku."
+            }
+          ]
+        }
+      ],
+      "slides": [
+        {
+          "badge": "SLAJD 1 • SPECYFIKACJA & DOD",
+          "title": "User Stories, MVP i Definition of Done",
+          "lead": "Wspólne kryteria akceptacji gwarantują, że cały zespół rozumie zakończenie zadania tak samo.",
+          "points": [
+            "User Story łączy funkcję z realną potrzebą odbiorcy.",
+            "Definition of Done wymaga przetestowania oraz aktualizacji dokumentacji.",
+            "Dowozimy najpierw MVP, a dopiero potem rozbudowujemy dodatki."
+          ],
+          "notes": "Bez spisanego Definition of Done projekt rozpada się w ostatnim tygodniu przed oceną."
+        },
+        {
+          "badge": "SLAJD 2 • KANBAN & WIP",
+          "title": "Zarządzanie przepływem pracy i wąskimi gardłami",
+          "lead": "Limit WIP wymusza wspólne domykanie zadań w kolumnie W trakcie oraz Code Review.",
+          "points": [
+            "Zator w kolumnie Code Review oznacza potrzebę pomocy w przeglądzie.",
+            "Krótkie zadania łatwiej połączyć w główną gałąź bez konfliktów.",
+            "Mierz postęp ukończonymi funkcjami, a nie zaczętymi zadaniami."
+          ],
+          "notes": "Sprawdź działanie limitu WIP w symulatorze Kanban na zakładce 2."
+        },
+        {
+          "badge": "SLAJD 3 • GIT FLOW & .GITIGNORE",
+          "title": "Gałęzie feature, commity i ochrona sekretów",
+          "lead": "Gałąź main jest zawsze stabilna, a nową pracę piszesz na wydzielonej gałęzi roboczej.",
+          "points": [
+            "git checkout -b feature/nazwa izoluje rozwijaną zmianę.",
+            "Zawsze dodaj .env i *.sqlite do .gitignore przed pierwszym commitem.",
+            "Wyciekły token API trzeba unieważnić u dostawcy nawet po usunięciu z kodu."
+          ],
+          "notes": "Przetestuj przełączanie gałęzi i scalanie merge w symulatorze w zakładce 2."
+        },
+        {
+          "badge": "SLAJD 4 • CODE REVIEW",
+          "title": "Przegląd kodu i Pair Programming",
+          "lead": "Druga para oczu wyłapuje błędy logiczne, podatności SQLi/XSS oraz przypadki brzegowe przed scaleniem.",
+          "points": [
+            "Kierowca pisze kod, nawigator pilnuje całości i brzegowych scenariuszy.",
+            "W Pull Requeście komentujemy kod, a nie osobę autora.",
+            "Sprawdzaj obsługę błędów i brak zahardkodowanych sekretów."
+          ],
+          "notes": "Konwencje jasnych komunikatów commitów oszczędzają godziny szukania regresji."
+        },
+        {
+          "badge": "SLAJD 5 • AUDYT & DEMO DAY",
+          "title": "Test końcowy na czystym folderze i prezentacja",
+          "lead": "Jeśli aplikacja uruchamia się wyłącznie na komputerze jednego autora, projekt nie przeszedł audytu wdrożenia.",
+          "points": [
+            "Przetestuj kroki README.md na czystym środowisku.",
+            "Potwierdź brak podatności z listy kontrolnej bezpieczeństwa.",
+            "Na Demo Day pokaż architekturę, demo na żywo oraz konkretny wyciągnięty wniosek."
+          ],
+          "notes": "Przygotuj rezerwowe zrzuty ekranu na wypadek awarii sieci podczas pokazu."
+        }
+      ],
+      "classroom": {
+        "title": "Misja Inżynierska TECH-11: Git Flow, .gitignore i Tablica Kanban",
+        "goal": "Skonfiguruj strukturę projektu na gałęziach Git z poprawnym .gitignore, opanuj limity WIP na tablicy Kanban i przygotuj kryteria akceptacji MVP.",
+        "steps": [
+          "W zakładce 2 przećwicz na tablicy Kanban przeniesienie zadania przez wszystkie kolumny z zachowaniem limitu WIP.",
+          "W symulatorze Git utwórz gałąź feature, dodaj commit z komunikatem zmian i scal ją z main.",
+          "Wypełnij poniższą kartę raportu (zawartość .gitignore oraz kryteria Definition of Done) i wyślij w Google Classroom."
+        ],
+        "rubric": {
+          "3": "Wykonanie ćwiczenia Kanban + Git oraz podanie roli pliku .gitignore.",
+          "4": "Poprawna sekwencja komend git checkout -b / add / commit / merge i opis limitu WIP.",
+          "5": "Określenie jasnych User Stories, Definition of Done oraz procedury unieważnienia wyciekłego tokenu.",
+          "6": "Pełny plan wdrożenia zespołowego uwzględniający Code Review, testy bezpieczeństwa i instrukcję na Demo Day."
+        },
+        "student_copy": "--- RAPORT TECH-11 (KANBAN & GIT) ---\nImię i Nazwisko: [WPISZ TUTAJ]\nKlasa: [WPISZ KLASĘ]\n1. Wymień 3 wpisy, które obowiązkowo muszą znaleźć się w .gitignore projektu Python/Web: [ODPOWIEDŹ]\n2. Jak reagujesz, gdy w historii repozytorium na GitHubie pojawił się przypadkowo tajny klucz API?: [ODPOWIEDŹ]\n3. Podaj kryteria Definition of Done dla jednej wybranej karty MVP Waszego projektu: [ODPOWIEDŹ]\n------------------------------------"
+      },
+      "checklist": [
+        "Przeczytaj wszystkie 5 rozdziałów technicznych (MVP/DoD, Kanban WIP, Git Flow & .gitignore, Code Review, Demo Day)",
+        "Przetestuj limity WIP na tablicy Kanban i pełny cykl Git (branch -> commit -> merge) w zakładce 2",
+        "Odblokuj odznakę TEAM.GIT",
+        "Wyślij kartę raportu do Google Classroom"
+      ],
+      "checkpoint": [
+        {
+          "q": "Jakie jest najbezpieczniejsze i obowiązkowe działanie, gdy token API trafi przypadkowo do commita wypchniętego na publiczny GitHub?",
+          "options": [
+            "Usunąć klucz w kolejnym commicie i uznać problem za rozwiązany",
+            "Natychmiast unieważnić i wygenerować nowy klucz u dostawcy usługi, a dodatkowo wyczyścić repozytorium",
+            "Zmienić nazwę pliku .env na env_kopia.txt",
+            "Dodać klucz do pliku README.md"
+          ],
+          "correct": 1,
+          "explanation": "Nowy commit usuwa token tylko z najnowszego widoku, natomiast stara migawka pozostaje w historii Git i bywa odczytywana przez boty w kilka sekund."
+        },
+        {
+          "q": "Co sygnalizuje zapełnienie ponad limit kolumny \"Code Review\" na tablicy Kanban zespołu?",
+          "options": [
+            "Że wszyscy mogą już zakończyć pracę nad projektem",
+            "Że powstało wąskie gardło: zespół powinien priorytetowo dokończyć przeglądy oczekującego kodu zamiast brać nowe zadania",
+            "Że repozytorium Git ma błąd składni",
+            "Że należy usunąć kolumnę Gotowe"
+          ],
+          "correct": 1,
+          "explanation": "Kanban wizualizuje wąskie gardła w przepływie: przekroczenie WIP lub zator w Code Review sygnalizuje potrzebę przełączenia uwagi na odblokowanie kolejki."
+        },
+        {
+          "q": "Dlaczego pracujemy na wydzielonej gałęzi feature zamiast pisać wszystkie zmiany wprost na głównej gałęzi main?",
+          "options": [
+            "Aby gałąź main pozostała zawsze w stabilnym stanie gotowym do pokazu, a niedokończony kod można było spokojnie przetestować i przejrzeć przed scaleniem",
+            "Ponieważ na gałęzi main nie działają pętle for w Pythonie",
+            "Ponieważ git commit wymaga zawsze dwóch gałęzi do uruchomienia",
+            "Aby ukryć swoje nazwisko w historii zmian"
+          ],
+          "correct": 0,
+          "explanation": "Izolacja na gałęziach roboczych chroni wersję główną przed awarią i pozwala przeprowadzić spokojny przegląd kodu przed merge."
+        }
+      ]
+    },
+    "mod-web": {
+      "num": "12",
+      "icon": "🖥️",
+      "theme": "theme-web",
+      "brand": "WEB.CORE",
+      "tag": "HTML5, CSS3, JS DOM & XSS",
+      "title": "Architektura frontendu: HTML5/WCAG, CSS Grid/Flex, Fetch i XSS",
+      "subtitle": "Semantyczne DOM i WCAG 2.1, Box Model, Flexbox/Grid Mobile-First, Fetch API (JSON) oraz obrona XSS i CSRF",
+      "desc": "Pełny tor frontendowy dla technikum (Klasa 2 bloki 3–13 oraz 19): budowa dostępnych interfejsów, integracja z API i bezpieczeństwo przeglądarki.",
+      "duration": "6h blokowych (Klasa 2 Technikum)",
+      "xp": 60,
+      "blackboard": "HTML5 + WCAG daje strukturę i dostępność, CSS Grid/Flex spójny układ bez sztywnych pikseli, a JavaScript obsługuje Fetch oraz bezpieczny DOM bez XSS.",
+      "textbook": [
+        {
+          "id": "web-tech-1",
+          "kicker": "Rozdział 01",
+          "title": "Semantyczny HTML5, drzewo DOM i standard dostępności WCAG 2.1",
+          "lead": "Kiedy otwieram kod strony pisanej przez początkującego programistę, widzę często klikalne <div> zamiast przycisków i cztery poziomy zagnieżdżeń bez ani jednego <main>. Taką stronę trudno obsłużyć klawiaturą i łatwo zepsuć przy rozbudowie.",
+          "body": [
+            "W specyfikacji HTML5 i WCAG 2.1 semantyka to fundament dostępności: <nav>, <main>, <section>, <article> i <aside> tworzą czytelne punkty orientacyjne (landmarks), <label for=\"...\"> wiąże opis z polem formularza, a <button type=\"button\"> gwarantuje obsługę klawiszem Enter oraz Spacją bez dodatkowych skryptów.",
+            "Przeglądarka parsuje dokument HTML do drzewa obiektów DOM w pamięci RAM, z którym następnie rozmawia JavaScript."
+          ],
+          "steps": [
+            {
+              "title": "Sprawdź poprawną etykietę formularza i semantykę",
+              "desc": "Używaj natywnych elementów <button>, <a> oraz powiązań <label for>, unikając klikalnych divów.",
+              "cmd": "<form>\n  <label for=\"email\">Służbowy e-mail</label>\n  <input id=\"email\" type=\"email\" required>\n  <button type=\"submit\">Wyślij</button>\n</form>"
+            }
+          ],
+          "table": {
+            "title": "Porównanie narzędzi układu w CSS3",
+            "headers": ["Technika CSS", "Kiedy stosujesz", "Kluczowa właściwość"],
+            "rows": [
+              ["Flexbox", "Układ jednowymiarowy (pasek menu, rząd kart)", "display: flex; gap: 1rem; flex-wrap: wrap;"],
+              ["CSS Grid", "Siatka dwuwymiarowa (wiersze i kolumny naraz)", "grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));"],
+              ["Media Queries", "Zmiana zasad dla większych ekranów (Mobile-First)", "@media (min-width: 768px) { ... }"]
+            ]
+          }
+        },
+        {
+          "id": "web-tech-2",
+          "kicker": "Rozdział 02",
+          "title": "CSS3 Box Model, Flexbox, CSS Grid i podejście Mobile-First",
+          "lead": "Zamiast budować układ na sztywnym position: absolute i ręcznych pikselach, nowoczesny CSS układa siatkę automatycznie pod szerokość ekranu.",
+          "body": [
+            "Zasada Mobile-First polega na napisaniu najpierw prostych stylów bazowych dla wąskiego ekranu telefonu, a następnie dokładaniu układów wielokolumnowych w zapytaniach @media (min-width: 768px). Dzięki temu kod jest krótszy i nie trzeba nadpisywać dziesięciu reguł dla urządzeń mobilnych.",
+            "Do paska nawigacji albo wyrównania przycisków świetnie nadaje się Flexbox, natomiast całą siatkę kart o równych krawędziach najczyściej zapisujesz przez CSS Grid z repeat(auto-fit, minmax(240px, 1fr))."
+          ],
+          "steps": [
+            {
+              "title": "Przetestuj układ Flex i zmienne CSS w Edytorze Web (zakładka 2)",
+              "desc": "Edytuj własności gap, padding i układ kart w podglądzie Live na zakładce Laboratorium."
+            }
+          ]
+        },
+        {
+          "id": "web-tech-3",
+          "kicker": "Rozdział 03",
+          "title": "JavaScript w DOM: delegacja zdarzeń, walidacja i stan aplikacji",
+          "lead": "W rozbudowanych aplikacjach webowych ręczne podpinanie setek nasłuchiwaczy do każdego wiersza tabeli spowalnia przeglądarkę. Rozwiązaniem jest delegacja zdarzeń na wspólnym rodzicu.",
+          "body": [
+            "Zamiast dodawać addEventListener do 200 przycisków osobno, przypinasz jeden nasłuchiwacz do kontenera listy i sprawdzasz e.target.closest('button'). Przy formularzach reaguj na zdarzenie submit zamiast samego kliknięcia przycisku i wywołuj e.preventDefault() dopiero po walidacji danych wejściowych.",
+            "Zawsze rozdzielaj stan danych (tablice i obiekty w JS) od samego rysowania DOM: najpierw aktualizujesz dane, a potem odświeżasz widok na ich podstawie."
+          ],
+          "steps": [
+            {
+              "title": "Obsłuż formularz przez zdarzenie submit i walidację",
+              "desc": "Sprawdzaj poprawność danych po stronie klienta dla wygody użytkownika, pamiętając że prawdziwa kontrola bezpieczeństwa musi stać również na serwerze."
+            }
+          ]
+        },
+        {
+          "id": "web-tech-4",
+          "kicker": "Rozdział 04",
+          "title": "Komunikacja z API: Fetch API, async/await i parsowanie JSON",
+          "lead": "Kiedy frontend rozmawia z backendem albo publicznym API pogodowym, używa asynchronicznej funkcji fetch(). Najczęstszy błąd uczniów w tym miejscu to zakładanie, że fetch() samo rzuci błąd przy odpowiedzi HTTP 404 lub 500.",
+          "body": [
+            "Funkcja fetch() odrzuca Promise wyłącznie przy zerwaniu sieci. Jeśli serwer zwróci kod 404 Not Found albo 500 Internal Server Error, fetch kończy się normalnie i dopiero sprawdzenie if (!res.ok) throw new Error(...) wyłapuje błąd HTTP.",
+            "Dlatego każdy profesjonalny wrapper nad Fetch API łączy blok try/catch z kontrolą flagi res.ok oraz bezpiecznym stanem awaryjnym widocznym dla użytkownika."
+          ],
+          "steps": [
+            {
+              "title": "Zastosuj kompletny wzorzec async/await z kontrolą res.ok",
+              "desc": "Chroni aplikację przed zawieszeniem na błędzie parsowania strony błędu HTML jako JSON.",
+              "cmd": "async function pobierzDane(url) {\n  const res = await fetch(url);\n  if (!res.ok) throw new Error('HTTP ' + res.status);\n  return await res.json();\n}"
+            }
+          ]
+        },
+        {
+          "id": "web-tech-5",
+          "kicker": "Rozdział 05",
+          "title": "Bezpieczeństwo przeglądarki: ataki XSS (textContent vs innerHTML) i CSRF",
+          "lead": "W bloku 19 klasy 2 wracamy do dwóch klasycznych luk aplikacji webowych: wstrzyknięcia skryptu w przeglądarce ofiary (Cross-Site Scripting, XSS) oraz wymuszenia nieautoryzowanej akcji z innej karty (CSRF).",
+          "body": [
+            "Podatność XSS powstaje wtedy, gdy skrypt pobiera tekst z adresu URL albo formularza komentarza i wrzuca go wprost przez element.innerHTML. Złośliwy ciąg typu <img src=x onerror=\"alert(1)\"> wykonuje wtedy kod JavaScript w sesji zalogowanego użytkownika. Podstawową obroną w DOM jest używanie wyłącznie .textContent (albo dokładne eskejpowanie znaków < > & \") oraz nagłówek Content-Security-Policy.",
+            "Z kolei CSRF (Cross-Site Request Forgery) wykorzystuje fakt, że przeglądarka automatycznie dokleja ciasteczka sesyjne do żądań wysyłanych na domenę banku lub CMS-a z innej złośliwej strony. Chronimy się przed tym flagą cookies SameSite=Lax/Strict oraz jednorazowymi tokenami CSRF w formularzach."
+          ],
+          "steps": [
+            {
+              "title": "Przetestuj podatność XSS w bezpiecznym Testerze DOM (zakładka 2)",
+              "desc": "Porównaj natychmiast, jak wstawienie złośliwego ciągu HTML zachowuje się w trybie podatnym (z ostrzeżeniem) oraz w bezpiecznym trybie textContent."
+            }
+          ],
+          "troubleshoot": "Jeśli mimo użycia textContent nadal składasz linki <a href=\"...\"> z danych od użytkownika, zawsze sprawdzaj, czy adres nie zaczyna się od javascript: zamiast https://."
+        }
+      ],
+      "slides": [
+        {
+          "badge": "SLAJD 1 • HTML5 & WCAG 2.1",
+          "title": "Semantyczne punkty orientacyjne i dostępność",
+          "lead": "Prawidłowe znaczniki <main>, <nav>, <label> i <button> budują stronę dostępną z klawiatury i czytników ekranu.",
+          "points": [
+            "Unikaj klikalnych <div> zamiast natywnego elementu <button>.",
+            "Każde pole input łącz etykietą <label for=\"...\">.",
+            "Sprawdzaj kontrast kolorów i fokus klawiszem Tab."
+          ],
+          "notes": "WCAG 2.1 na poziomie AA jest dziś standardem w projektach komercyjnych i publicznych."
+        },
+        {
+          "badge": "SLAJD 2 • FLEXBOX & CSS GRID",
+          "title": "Responsywne układy Mobile-First",
+          "lead": "Grid układa siatki dwuwymiarowe bez media queries, a Flexbox wyrównuje rzędy i paski narzędzi.",
+          "points": [
+            "box-sizing: border-box eliminuje niespodzianki z szerokością kart.",
+            "CSS Grid repeat(auto-fit, minmax(240px, 1fr)) sam dopasowuje kolumny.",
+            "Style bazowe pisz pod smartfon, a większe ekrany dokładaj przez min-width."
+          ],
+          "notes": "Wypróbuj zmianę kodu CSS na żywo w Edytorze Web w zakładce 2."
+        },
+        {
+          "badge": "SLAJD 3 • JS DOM & STAN",
+          "title": "Delegacja zdarzeń i oddzielenie danych od widoku",
+          "lead": "Jeden słuchacz zdarzeń na rodzicu obsługuje całą dynamiczną listę bez wycieków pamięci.",
+          "points": [
+            "e.target.closest('button') wykrywa kliknięty element w delegacji.",
+            "Walidacja w JS poprawia UX, ale krytyczne reguły sprawdza także backend.",
+            "Unikaj ręcznego sklejania wielkich ciągów HTML poza bezpiecznym escapeHtml."
+          ],
+          "notes": "Sprawdź nasz własny helper escapeHtml() używany w tym portalu."
+        },
+        {
+          "badge": "SLAJD 4 • FETCH API",
+          "title": "Asynchroniczny JSON i pułapka res.ok",
+          "lead": "fetch() nie rzuca wyjątku dla kodów HTTP 404 ani 500. Zawsze sprawdzaj właściwość res.ok.",
+          "points": [
+            "Używaj async/await w połączeniu z blokiem try/catch.",
+            "Sprawdź if (!res.ok) zanim wywołasz res.json().",
+            "Wyświetl czytelny stan ładowania oraz obsługę błędu w interfejsie."
+          ],
+          "notes": "Próba parsowania HTML błędu 502 przez res.json() powoduje SyntaxError."
+        },
+        {
+          "badge": "SLAJD 5 • XSS & CSRF",
+          "title": "Bezpieczeństwo aplikacji webowych w przeglądarce",
+          "lead": "textContent i escapeHtml chronią przed XSS, a cookies SameSite=Strict/Lax oraz tokeny przed CSRF.",
+          "points": [
+            "Nigdy nie podawaj niezaufanych danych wprost do .innerHTML.",
+            "Waliduj protokół linków (https:// zamiast javascript:).",
+            "Nagłówek CSP ogranicza wykonanie nieautoryzowanych skryptów."
+          ],
+          "notes": "Przetestuj wektor XSS na żywo w Testerze Bezpieczeństwa DOM w zakładce 2."
+        }
+      ],
+      "classroom": {
+        "title": "Misja Inżynierska TECH-12: Responsywna karta WCAG i Audyt XSS",
+        "goal": "Zbuduj responsywną kartę w Edytorze Web Live z poprawną semantyką HTML5/WCAG, przeanalizuj kod pobierania danych Fetch API z kontrolą res.ok oraz przetestuj ochronę DOM przed atakiem XSS.",
+        "steps": [
+          "W zakładce 2 wczytaj preset „Siatka Flex / Mobile-First” i zmodyfikuj wygląd kart z zachowaniem kontrastu i semantyki.",
+          "W Testerze Bezpieczeństwa DOM wprowadź ładunek <img src=x onerror=\"alert(1)\"> i porównaj zachowanie podatnego wzorca z bezpiecznym textContent.",
+          "Wypełnij poniższą kartę raportu (w tym obsługę res.ok i obronę CSRF) i wyślij w Google Classroom."
+        ],
+        "rubric": {
+          "3": "Poprawne użycie semantyki HTML5 (<main>, <button>, <label>) i uruchomienie Testera XSS.",
+          "4": "Stylowanie Flexbox/Grid Mobile-First i wskazanie różnicy między textContent a innerHTML.",
+          "5": "Prawidłowy zapis asynchronicznego Fetch API z obsługą if (!res.ok) oraz reguły walidacji linków.",
+          "6": "Pełny raport łączący standard WCAG 2.1, obronę przed XSS (escapeHtml/textContent/CSP) i CSRF (SameSite)."
+        },
+        "student_copy": "--- RAPORT TECH-12 (WEB & XSS) ---\nImię i Nazwisko: [WPISZ TUTAJ]\nKlasa: [WPISZ KLASĘ]\n1. Dlaczego samo fetch(url) bez sprawdzenia res.ok nie wyłapie błędu HTTP 404?: [ODPOWIEDŹ]\n2. Jak działa atak XSS przez innerHTML i jak chroni przed nim textContent lub escapeHtml?: [ODPOWIEDŹ]\n3. Czym flaga cookie SameSite=Strict/Lax zabezpiecza aplikację przed CSRF?: [ODPOWIEDŹ]\n------------------------------------"
+      },
+      "checklist": [
+        "Przeczytaj wszystkie 5 rozdziałów technicznych (HTML5/WCAG, Flexbox/Grid, delegacja DOM, Fetch res.ok, XSS/CSRF)",
+        "Przetestuj Edytor Web Live oraz Tester Bezpieczeństwa DOM w zakładce 2",
+        "Odblokuj odznakę WEB.CORE",
+        "Wyślij kartę raportu do Google Classroom"
+      ],
+      "checkpoint": [
+        {
+          "q": "Jak zachowuje się wywołanie await fetch('/api/nieistniejacy-zasob'), gdy serwer zwróci kod HTTP 404 Not Found?",
+          "options": [
+            "Automatycznie przerywa funkcję wyjątkiem sieciowym i wpada do catch",
+            "Kończy się pomyślnie bez wyjątku, dlatego programista musi ręcznie sprawdzić flagę response.ok",
+            "Przekierowuje całą przeglądarkę na stronę główną",
+            "Zamienia plik JSON w format CSV"
+          ],
+          "correct": 1,
+          "explanation": "Fetch odrzuca Promise tylko przy błędzie połączenia sieciowego. Kody statusu 404 lub 500 wymagają jawnego warunku if (!res.ok)."
+        },
+        {
+          "q": "Która kombinacja mechanizmów skutecznie zabezpiecza aplikację webową przed atakiem CSRF (Cross-Site Request Forgery)?",
+          "options": [
+            "Ustawienie czcionki o rozmiarze 24 pt",
+            "Używanie atrybutu SameSite=Lax lub Strict na ciasteczkach sesyjnych oraz weryfikacja jednorazowego tokenu CSRF po stronie serwera",
+            "Zamiana pętli for na pętlę while",
+            "Ukrycie paska adresu w trybie pełnoekranowym"
+          ],
+          "correct": 1,
+          "explanation": "Atrybut SameSite ogranicza automatyczne wysyłanie ciasteczek z zewnętrznych witryn, a token CSRF potwierdza, że żądanie wyszło z prawdziwego formularza aplikacji."
+        },
+        {
+          "q": "Dlaczego do wstawiania komentarzy od użytkowników na stronę bezpieczniej użyć element.textContent albo funkcji escapeHtml() zamiast surowego element.innerHTML?",
+          "options": [
+            "Ponieważ innerHTML powoduje błędy kodowania liczb dziesiętnych",
+            "Ponieważ surowe innerHTML interpretuje znaczniki HTML oraz atrybuty zdarzeń (np. onerror=...), otwierając podatność XSS",
+            "Ponieważ textContent automatycznie dodaje style CSS Flexbox",
+            "Ponieważ innerHTML działa wyłącznie w starym Internet Explorerze"
+          ],
+          "correct": 1,
+          "explanation": "Wstawienie złośliwego HTML przez innerHTML uruchamia kod JS w przeglądarce innych użytkowników (Cross-Site Scripting)."
+        }
+      ]
     }
   }
 };
@@ -6815,6 +7796,26 @@
         desc: 'Wykonano zapytania na połączonych tabelach PK/FK w Piaskownicy SQLite i sprawdzono obronę przed SQLi.',
         howTo: 'Przejdź do Modułu 10 (Piaskownica SQL) i uruchom zapytanie na szkolnych tabelach.',
         targetModule: 'mod-sql',
+        targetTab: 'lab'
+      },
+      {
+        id: 'badge-proj',
+        icon: '🗂️',
+        title: 'Koordynator Kanban & Git',
+        module: 'Git & Kanban',
+        desc: 'Przetestowano limity WIP na tablicy Kanban oraz wykonano pełny cykl gałęzi i commita w symulatorze Git.',
+        howTo: 'Przejdź do Modułu 11 (Kanban & Git), przesuń kartę z kontrolą WIP i ukończ symulację Git.',
+        targetModule: 'mod-proj',
+        targetTab: 'lab'
+      },
+      {
+        id: 'badge-web',
+        icon: '🖥️',
+        title: 'Architekt Web & WCAG',
+        module: 'HTML/CSS/JS',
+        desc: 'Przetestowano semantyczny HTML5 z CSS Flexbox w Edytorze Web Live oraz bezpieczne DOM (ochrona XSS).',
+        howTo: 'Przejdź do Modułu 12 (Edytor Web Live), uruchom podgląd HTML/CSS i przetestuj Tester XSS.',
+        targetModule: 'mod-web',
         targetTab: 'lab'
       },
       {
@@ -7244,6 +8245,34 @@
         if (c10p2) c10p2.textContent = 'Złączenia INNER/LEFT JOIN, GROUP BY i agregacje COUNT/AVG';
         if (c10p3) c10p3.textContent = 'Konsola SQLite w przeglądarce oraz obrona przed SQLi (?)';
       }
+      // Card 11: Project, Kanban & Git
+      const c11Sub = document.getElementById('hub-card11-sub');
+      const c11Desc = document.getElementById('hub-card11-desc');
+      const c11p1 = document.getElementById('hub-card11-p1');
+      const c11p2 = document.getElementById('hub-card11-p2');
+      if (c11Sub && d['mod-proj']) c11Sub.textContent = d['mod-proj'].subtitle;
+      if (c11Desc && d['mod-proj']) c11Desc.textContent = d['mod-proj'].desc;
+      if (state.track === 'lo') {
+        if (c11p1) c11p1.textContent = 'Tablica Kanban (Do zrobienia / W trakcie / Gotowe) i MVP';
+        if (c11p2) c11p2.textContent = 'Symulator Git, plik README.md i pokaz Demo Day';
+      } else {
+        if (c11p1) c11p1.textContent = 'User Stories, Definition of Done i limity WIP w Kanbanie';
+        if (c11p2) c11p2.textContent = 'Git Flow (branch/merge/PR), .gitignore i Code Review';
+      }
+      // Card 12: Web Dev HTML5 / CSS3 / JS
+      const c12Sub = document.getElementById('hub-card12-sub');
+      const c12Desc = document.getElementById('hub-card12-desc');
+      const c12p1 = document.getElementById('hub-card12-p1');
+      const c12p2 = document.getElementById('hub-card12-p2');
+      if (c12Sub && d['mod-web']) c12Sub.textContent = d['mod-web'].subtitle;
+      if (c12Desc && d['mod-web']) c12Desc.textContent = d['mod-web'].desc;
+      if (state.track === 'lo') {
+        if (c12p1) c12p1.textContent = 'HTML5, dostępność (alt, kontrast), Box Model i Flexbox';
+        if (c12p2) c12p2.textContent = 'Edytor Web Live oraz bezpieczne JS DOM (textContent)';
+      } else {
+        if (c12p1) c12p1.textContent = 'WCAG 2.1, CSS Grid/Flexbox, delegacja zdarzeń i Fetch API';
+        if (c12p2) c12p2.textContent = 'Edytor Live oraz audyt luk XSS (textContent) i CSRF';
+      }
     }
 
     /* ================= VIEW NAVIGATION & BRANDING ================= */
@@ -7260,6 +8289,8 @@
       'mod-files': 'nav-btn-files',
       'mod-net': 'nav-btn-net',
       'mod-sql': 'nav-btn-sql',
+      'mod-proj': 'nav-btn-proj',
+      'mod-web': 'nav-btn-web',
       'games': 'nav-btn-games',
       'quiz': 'nav-btn-quiz',
       'toolbox': 'nav-btn-toolbox',
@@ -7327,6 +8358,16 @@
         title.innerHTML = `SQL<span class="text-lime-400">.CORE</span>`;
         tag.textContent = 'MODUŁ 10 • BAZY DANYCH & SQL';
         sub.textContent = 'Relacje PK/FK, Zapytania SELECT/JOIN i SQLite';
+      } else if (viewOrModule === 'mod-proj') {
+        icon.textContent = '🗂️';
+        title.innerHTML = `TEAM<span class="text-yellow-400">.GIT</span>`;
+        tag.textContent = 'MODUŁ 11 • KANBAN, GIT & PROJEKT';
+        sub.textContent = 'Specyfikacja MVP, Limity WIP, Gałęzie Git i Demo Day';
+      } else if (viewOrModule === 'mod-web') {
+        icon.textContent = '🖥️';
+        title.innerHTML = `WEB<span class="text-sky-300">.CORE</span>`;
+        tag.textContent = 'MODUŁ 12 • HTML5, CSS3 & JS';
+        sub.textContent = 'Semantyka WCAG, Flexbox/Grid, DOM i Ochrona XSS';
       } else if (viewOrModule === 'games') {
         icon.textContent = '🎮';
         title.innerHTML = `GRA<span class="text-amber-400">.INCYDENT</span>`;
@@ -7401,7 +8442,7 @@
       }
     }
 
-    const moduleOrder = ['mod-cyber', 'mod-law', 'mod-docs', 'mod-calc', 'mod-ai', 'mod-python', 'mod-algo', 'mod-files', 'mod-net', 'mod-sql'];
+    const moduleOrder = ['mod-cyber', 'mod-law', 'mod-docs', 'mod-calc', 'mod-ai', 'mod-python', 'mod-algo', 'mod-files', 'mod-net', 'mod-sql', 'mod-proj', 'mod-web'];
 
     function prevLesson() {
       const idx = moduleOrder.indexOf(state.currentModule);
@@ -7470,6 +8511,10 @@
           labLabel.textContent = '2. Konsola OSINT & DNS';
         } else if (state.currentModule === 'mod-sql') {
           labLabel.textContent = '2. Piaskownica SQLite';
+        } else if (state.currentModule === 'mod-proj') {
+          labLabel.textContent = '2. Kanban & Symulator Git';
+        } else if (state.currentModule === 'mod-web') {
+          labLabel.textContent = '2. Edytor Web Live';
         } else {
           labLabel.textContent = '2. Laboratorium Live';
         }
@@ -8913,6 +9958,113 @@ print(hashlib.sha256(haslo.encode('utf-8')).hexdigest())</code></pre>
         `;
         loadSqlPreset(0);
       }
+      else if (moduleId === 'mod-proj') {
+        const isTech = state.track === 'tech';
+        wrap.innerHTML = `
+          <div class="rounded-xl border border-yellow-500/35 bg-cyber-card p-6 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[10px] font-mono px-2.5 py-0.5 rounded bg-yellow-500/15 text-yellow-300 border border-yellow-500/35 font-bold uppercase">
+                    ${isTech ? 'SYMULATOR KANBAN WIP & GIT FLOW' : 'TABLICA KANBAN & PODSTAWY GIT'}
+                  </span>
+                  <span class="text-xs font-mono text-amber-300 font-bold">+60 XP &amp; Odznaka TEAM.GIT</span>
+                </div>
+                <h3 class="text-lg font-bold font-mono text-white mt-2">
+                  Interaktywna Tablica Kanban (Limit WIP = 2) oraz Przepływ Gałęzi Git
+                </h3>
+                <p class="text-xs text-slate-400">
+                  Dodaj lub przesuwaj zadania między kolumnami bez łamania limitu WIP, a następnie wykonaj cykl branch &rarr; commit &rarr; merge.
+                </p>
+              </div>
+            </div>
+
+            <!-- Part 1: Kanban Board -->
+            <div class="space-y-3 font-mono text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-yellow-300 font-bold uppercase text-[11px]">1. Tablica Kanban projektu szkolnego</span>
+                <div class="flex gap-2">
+                  <input id="kanban-new-title" type="text" placeholder="Nowe zadanie (np. Testy CSV)" class="px-3 py-1.5 rounded-lg bg-black/70 border border-slate-700 text-white w-52">
+                  <button onclick="addKanbanCard()" class="px-3 py-1.5 rounded-lg bg-yellow-500 hover:bg-yellow-400 text-slate-950 font-bold transition">+ Dodaj kartę</button>
+                </div>
+              </div>
+              <div id="kanban-wip-alert" class="p-2.5 rounded-lg bg-black/50 border border-slate-800 text-[11px] text-slate-300">
+                W kolumnie „W trakcie” obowiązuje limit WIP = 2 zadania równocześnie.
+              </div>
+              <div id="kanban-board-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+            </div>
+
+            <!-- Part 2: Git Simulator -->
+            <div class="p-4 rounded-xl bg-cyber-dark border border-slate-800 space-y-3 font-mono text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-sky-300 font-bold uppercase text-[11px]">2. Symulator Repozytorium Git (.gitignore + gałęzie)</span>
+                <span id="git-active-branch" class="px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 font-bold">Gałąź: main</span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="runGitSimStep('branch')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/30 transition">1. git checkout -b feature/raport</button>
+                <button onclick="runGitSimStep('commit')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 transition">2. git add . && git commit</button>
+                <button onclick="runGitSimStep('merge')" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/50 font-bold transition">3. git merge feature/raport</button>
+                <button onclick="runGitSimStep('reset')" class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 border border-slate-700 transition">Resetuj</button>
+              </div>
+              <div id="git-log-output" class="p-3 rounded-lg bg-black/75 border border-slate-800 text-[11px] text-slate-200 space-y-1 max-h-40 overflow-y-auto"></div>
+            </div>
+          </div>
+        `;
+        renderKanbanBoard();
+        renderGitSimLog();
+      }
+      else if (moduleId === 'mod-web') {
+        const isTech = state.track === 'tech';
+        wrap.innerHTML = `
+          <div class="rounded-xl border border-slate-400/35 bg-cyber-card p-6 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[10px] font-mono px-2.5 py-0.5 rounded bg-slate-200/15 text-slate-200 border border-slate-400/35 font-bold uppercase">
+                    ${isTech ? 'EDYTOR HTML5/CSS3 + AUDYT XSS' : 'EDYTOR WEB LIVE & BEZPIECZNE DOM'}
+                  </span>
+                  <span class="text-xs font-mono text-amber-300 font-bold">+60 XP &amp; Odznaka WEB.CORE</span>
+                </div>
+                <h3 class="text-lg font-bold font-mono text-white mt-2">
+                  Edytor HTML5 + CSS3 Live oraz Tester Bezpieczeństwa DOM (XSS)
+                </h3>
+                <p class="text-xs text-slate-400">
+                  Modyfikuj kod HTML i style Flexbox na żywo oraz sprawdź, dlaczego textContent chroni przed wstrzyknięciem skryptu.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+              <button onclick="loadWebPreset(0)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/30 transition">Preset 1: Karta Semantyczna HTML5</button>
+              <button onclick="loadWebPreset(1)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/30 transition">Preset 2: Siatka Flexbox Mobile-First</button>
+              <button onclick="renderWebLivePreview()" class="px-4 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold transition ml-auto">Odśwież podgląd &rarr;</button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 font-mono text-xs">
+              <div class="space-y-2">
+                <label class="text-[11px] text-sky-300 font-bold uppercase">Kod HTML + CSS (&lt;style&gt; + &lt;main&gt;)</label>
+                <textarea id="web-code-input" rows="9" oninput="renderWebLivePreview()" class="w-full p-3 rounded-xl bg-black/80 border border-slate-700 text-slate-100 focus:outline-none focus:border-sky-400 leading-relaxed"></textarea>
+              </div>
+              <div class="space-y-2">
+                <label class="text-[11px] text-emerald-300 font-bold uppercase">Bezpieczny podgląd Live (sandbox iframe)</label>
+                <iframe id="web-preview-frame" sandbox="" title="Podgląd HTML i CSS" class="w-full h-56 rounded-xl border border-slate-700 bg-slate-950"></iframe>
+              </div>
+            </div>
+
+            <!-- XSS Safety Tester -->
+            <div class="p-4 rounded-xl bg-cyber-dark border border-rose-500/30 space-y-3 font-mono text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-rose-300 font-bold uppercase text-[11px]">Tester Bezpieczeństwa DOM: textContent vs innerHTML (XSS)</span>
+                <button onclick="runWebXssTest()" class="px-3 py-1.5 rounded-lg bg-rose-500 hover:bg-rose-400 text-slate-950 font-bold transition">Przetestuj wejście &rarr;</button>
+              </div>
+              <input id="web-xss-input" type="text" value='<img src=x onerror="alert(1)">' oninput="runWebXssTest()" class="w-full px-3 py-2 rounded-lg bg-black/75 border border-slate-700 text-amber-200">
+              <div id="web-xss-result" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[11px]"></div>
+            </div>
+          </div>
+        `;
+        loadWebPreset(0);
+        runWebXssTest();
+      }
     }
 
     /* ================= FILES LAB ENGINE (MOD 08) ================= */
@@ -9334,6 +10486,192 @@ Uwaga: panel /admin dostępny wyłącznie z sieci wewnętrznej (VPN).`;
         `;
       sound.success();
       unlockBadge('badge-sql');
+    }
+
+    /* ================= KANBAN & GIT LAB ENGINE (MOD 11) ================= */
+    let kanbanCards = [
+      { id: 1, title: 'Specyfikacja MVP i role', col: 'done' },
+      { id: 2, title: 'Parser danych CSV/UTF-8', col: 'doing' },
+      { id: 3, title: 'Zapytania SQLite + testy', col: 'todo' },
+      { id: 4, title: 'Prezentacja Demo Day', col: 'todo' }
+    ];
+    let kanbanMoved = false;
+    let gitSimBranch = 'main';
+    let gitSimCommits = [
+      { hash: 'a1c4e90', branch: 'main', msg: 'Inicjalizacja repozytorium + .gitignore + README.md' }
+    ];
+    let gitMergedDone = false;
+
+    function checkProjBadgeUnlock() {
+      if (kanbanMoved && gitMergedDone) unlockBadge('badge-proj');
+    }
+
+    function addKanbanCard() {
+      const inp = document.getElementById('kanban-new-title');
+      const title = (inp?.value || '').trim();
+      if (!title) return;
+      kanbanCards.push({ id: Date.now(), title, col: 'todo' });
+      if (inp) inp.value = '';
+      sound.click();
+      renderKanbanBoard();
+    }
+
+    function moveKanbanCard(cardId, targetCol) {
+      const card = kanbanCards.find(c => c.id === cardId);
+      const alertBox = document.getElementById('kanban-wip-alert');
+      if (!card) return;
+      const doingCount = kanbanCards.filter(c => c.col === 'doing').length;
+      if (targetCol === 'doing' && card.col !== 'doing' && doingCount >= 2) {
+        if (alertBox) {
+          alertBox.innerHTML = '<span class="text-rose-300 font-bold">Blokada WIP = 2! Najpierw dokończ jedno zadanie z kolumny „W trakcie” (przesuń je do „Gotowe”).</span>';
+        }
+        sound.click();
+        return;
+      }
+      card.col = targetCol;
+      kanbanMoved = true;
+      if (alertBox) {
+        alertBox.innerHTML = '<span class="text-emerald-300">Przesunięto kartę zgodnie z limitem WIP.</span>';
+      }
+      sound.success();
+      renderKanbanBoard();
+      checkProjBadgeUnlock();
+    }
+
+    function renderKanbanBoard() {
+      const grid = document.getElementById('kanban-board-grid');
+      if (!grid) return;
+      const cols = [
+        { key: 'todo', label: 'Do zrobienia', border: 'border-slate-700', titleClr: 'text-slate-300' },
+        { key: 'doing', label: `W trakcie (WIP: ${kanbanCards.filter(c => c.col === 'doing').length}/2)`, border: 'border-yellow-500/40', titleClr: 'text-yellow-300' },
+        { key: 'done', label: 'Gotowe', border: 'border-emerald-500/40', titleClr: 'text-emerald-300' }
+      ];
+      grid.innerHTML = cols.map(c => {
+        const items = kanbanCards.filter(x => x.col === c.key);
+        return `
+          <div class="p-3 rounded-xl bg-black/55 border ${c.border} space-y-2 min-h-36">
+            <div class="font-bold ${c.titleClr} text-[11px] uppercase border-b border-slate-800 pb-1.5">${c.label}</div>
+            ${items.length === 0 ? '<div class="text-[11px] text-slate-500 italic">Brak kart</div>' : items.map(item => `
+              <div class="p-2.5 rounded-lg bg-cyber-dark border border-slate-800 space-y-2">
+                <div class="text-slate-100 text-[11px]">${escapeHtml(item.title)}</div>
+                <div class="flex flex-wrap gap-1">
+                  ${c.key !== 'todo' ? `<button onclick="moveKanbanCard(${item.id}, 'todo')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px]">&larr; Do zrobienia</button>` : ''}
+                  ${c.key !== 'doing' ? `<button onclick="moveKanbanCard(${item.id}, 'doing')" class="px-2 py-0.5 rounded bg-yellow-500/20 hover:bg-yellow-500/30 text-yellow-200 text-[10px]">W trakcie</button>` : ''}
+                  ${c.key !== 'done' ? `<button onclick="moveKanbanCard(${item.id}, 'done')" class="px-2 py-0.5 rounded bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 text-[10px]">Gotowe &rarr;</button>` : ''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function runGitSimStep(action) {
+      if (action === 'reset') {
+        gitSimBranch = 'main';
+        gitSimCommits = [{ hash: 'a1c4e90', branch: 'main', msg: 'Inicjalizacja repozytorium + .gitignore + README.md' }];
+      } else if (action === 'branch') {
+        gitSimBranch = 'feature/raport';
+      } else if (action === 'commit') {
+        const hexHash = Math.floor(1000000 + Math.random() * 8999999).toString(16).slice(0, 7);
+        gitSimCommits.unshift({ hash: hexHash, branch: gitSimBranch, msg: gitSimBranch === 'main' ? 'Poprawka README' : 'Dodano parser raportu bez sekretów' });
+      } else if (action === 'merge') {
+        if (gitSimBranch !== 'main') {
+          const hexHash = Math.floor(1000000 + Math.random() * 8999999).toString(16).slice(0, 7);
+          gitSimCommits.unshift({ hash: hexHash, branch: 'main', msg: `Merge branch '${gitSimBranch}' do main po Code Review` });
+          gitSimBranch = 'main';
+          gitMergedDone = true;
+          checkProjBadgeUnlock();
+        }
+      }
+      sound.click();
+      renderGitSimLog();
+    }
+
+    function renderGitSimLog() {
+      const bEl = document.getElementById('git-active-branch');
+      const logEl = document.getElementById('git-log-output');
+      if (bEl) bEl.textContent = `Gałąź: ${gitSimBranch}`;
+      if (logEl) {
+        logEl.innerHTML = gitSimCommits.map(c => `
+          <div class="flex items-center gap-2">
+            <span class="text-amber-300 font-bold">${c.hash}</span>
+            <span class="px-1.5 py-0.2 rounded bg-slate-800 text-sky-300 text-[10px]">${escapeHtml(c.branch)}</span>
+            <span class="text-slate-200">${escapeHtml(c.msg)}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    /* ================= WEB DEV LAB ENGINE (MOD 12) ================= */
+    const webPresets = [
+      `<style>
+  body { font-family: sans-serif; background: #090d14; color: #f1f5f9; padding: 16px; }
+  .card { border: 1px solid #38bdf8; border-radius: 12px; padding: 16px; background: #0f172a; }
+  h1 { margin: 0 0 8px; font-size: 18px; color: #38bdf8; }
+  button { margin-top: 10px; padding: 8px 14px; border-radius: 8px; border: 0; background: #38bdf8; color: #082f49; font-weight: bold; }
+</style>
+<main>
+  <article class="card">
+    <h1>Projekt Szkolny INFOTECH</h1>
+    <p>Semantyczny HTML5 dba o czytelną hierarchię i dostępność strony.</p>
+    <button type="button">Sprawdź kod</button>
+  </article>
+</main>`,
+      `<style>
+  body { font-family: sans-serif; background: #0b1116; color: #e2e8f0; padding: 14px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 12px; }
+  .box { flex: 1 1 140px; padding: 12px; border-radius: 10px; border: 1px solid #34d399; background: #062118; }
+  h2 { margin: 0 0 4px; font-size: 14px; color: #34d399; }
+</style>
+<main class="grid">
+  <section class="box"><h2>HTML5</h2><p>Struktura i WCAG</p></section>
+  <section class="box"><h2>CSS3</h2><p>Flexbox Mobile-First</p></section>
+  <section class="box"><h2>JS DOM</h2><p>Bezpieczne textContent</p></section>
+</main>`
+    ];
+
+    let webPreviewDone = false;
+    let webXssDone = false;
+
+    function checkWebBadgeUnlock() {
+      if (webPreviewDone && webXssDone) unlockBadge('badge-web');
+    }
+
+    function loadWebPreset(idx) {
+      const inp = document.getElementById('web-code-input');
+      if (inp) inp.value = webPresets[idx] || webPresets[0];
+      renderWebLivePreview();
+    }
+
+    function renderWebLivePreview() {
+      const inp = document.getElementById('web-code-input');
+      const frame = document.getElementById('web-preview-frame');
+      if (!inp || !frame) return;
+      frame.setAttribute('srcdoc', inp.value);
+      frame.srcdoc = inp.value;
+      webPreviewDone = true;
+      checkWebBadgeUnlock();
+    }
+
+    function runWebXssTest() {
+      const inp = document.getElementById('web-xss-input');
+      const box = document.getElementById('web-xss-result');
+      if (!inp || !box) return;
+      const val = inp.value;
+      const hasHtmlPayload = /<[^>]+>|javascript:|onerror=|onload=/i.test(val);
+      box.innerHTML = `
+        <div class="p-3 rounded-lg bg-black/70 border border-rose-500/40 space-y-1">
+          <div class="text-rose-300 font-bold">Niebezpieczne element.innerHTML</div>
+          <div class="text-slate-300">${hasHtmlPayload ? 'ALERT XSS! Wstrzyknięte znaczniki lub zdarzenie JS zostałyby zinterpretowane jako żywy kod strony.' : 'Na razie zwykły tekst, lecz wystarczy wpisać tag HTML (np. <img src=x onerror=...>), aby uruchomić XSS.'}</div>
+        </div>
+        <div class="p-3 rounded-lg bg-black/70 border border-emerald-500/40 space-y-1">
+          <div class="text-emerald-300 font-bold">Bezpieczne element.textContent</div>
+          <div class="text-emerald-200 break-all">Wyświetlony bezpieczny tekst: ${escapeHtml(val)}</div>
+        </div>
+      `;
+      webXssDone = true;
+      checkWebBadgeUnlock();
     }
 
     let algoConverterTested = false;
@@ -11080,6 +12418,26 @@ Wszystkie zaplanowane zakupy zostały zrealizowane zgodnie z założonym budżet
           "Oddziela strukturę zapytania SQL od danych użytkownika i zabezpiecza przed atakiem SQL Injection",
           "Automatycznie tworzy kopię zapasową do pliku CSV",
           "Usuwa klucz główny z tabeli uczniowie"
+        ],
+        correct: 1
+      },
+      {
+        q: "Dlaczego przed pierwszym commitem w zespole tworzymy plik .gitignore zawierający .env oraz *.sqlite?",
+        options: [
+          "Aby tajne klucze API i robocze bazy lokalne nie trafiły do publicznej historii repozytorium na GitHubie",
+          "Ponieważ Git nie obsługuje plików tekstowych",
+          "Aby przyspieszyć działanie Flexboxa w przeglądarce",
+          "Aby usunąć wszystkie komentarze z Pythona"
+        ],
+        correct: 0
+      },
+      {
+        q: "Które przypisanie w JavaScript DOM zabezpiecza stronę przed atakiem XSS przy wyświetlaniu tekstu wpisanego przez użytkownika?",
+        options: [
+          "element.innerHTML = wejscie;",
+          "element.textContent = wejscie;",
+          "eval(wejscie);",
+          "document.write(wejscie);"
         ],
         correct: 1
       }
