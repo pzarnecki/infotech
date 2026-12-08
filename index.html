@@ -165,6 +165,42 @@
     .theme-algo .theme-hero-bg { background: linear-gradient(135deg, #071514 0%, #0d1d1c 60%, #080d0d 100%); }
     .theme-algo .theme-card { background: #0b1616; border: 1px solid rgba(45, 212, 191, 0.25); }
 
+    /* THEME 8: FILES, CSV & JSON PIPELINES (Crisp Cyan) */
+    .theme-files {
+      --accent: #06b6d4;
+      --accent-sec: #67e8f9;
+    }
+    .theme-files .theme-accent-text { color: #22d3ee; }
+    .theme-files .theme-accent-bg { background-color: rgba(6, 182, 212, 0.12); }
+    .theme-files .theme-accent-border { border-color: rgba(6, 182, 212, 0.35); }
+    .theme-files .theme-pill { background: rgba(6, 182, 212, 0.12); color: #67e8f9; border: 1px solid rgba(6, 182, 212, 0.35); }
+    .theme-files .theme-hero-bg { background: linear-gradient(135deg, #071318 0%, #0c1b22 60%, #080c10 100%); }
+    .theme-files .theme-card { background: #0b151c; border: 1px solid rgba(6, 182, 212, 0.25); }
+
+    /* THEME 9: NETWORKS, PRIVACY & OSINT (Alert Rose) */
+    .theme-net {
+      --accent: #f43f5e;
+      --accent-sec: #fb7185;
+    }
+    .theme-net .theme-accent-text { color: #fb7185; }
+    .theme-net .theme-accent-bg { background-color: rgba(244, 63, 94, 0.12); }
+    .theme-net .theme-accent-border { border-color: rgba(244, 63, 94, 0.35); }
+    .theme-net .theme-pill { background: rgba(244, 63, 94, 0.12); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.35); }
+    .theme-net .theme-hero-bg { background: linear-gradient(135deg, #17090e 0%, #210e15 60%, #0d080a 100%); }
+    .theme-net .theme-card { background: #160c10; border: 1px solid rgba(244, 63, 94, 0.25); }
+
+    /* THEME 10: RELATIONAL DATABASES & SQL (Structured Lime) */
+    .theme-sql {
+      --accent: #84cc16;
+      --accent-sec: #bef264;
+    }
+    .theme-sql .theme-accent-text { color: #a3e635; }
+    .theme-sql .theme-accent-bg { background-color: rgba(132, 204, 22, 0.12); }
+    .theme-sql .theme-accent-border { border-color: rgba(132, 204, 22, 0.35); }
+    .theme-sql .theme-pill { background: rgba(132, 204, 22, 0.12); color: #bef264; border: 1px solid rgba(132, 204, 22, 0.35); }
+    .theme-sql .theme-hero-bg { background: linear-gradient(135deg, #0d1607 0%, #14210b 60%, #090d07 100%); }
+    .theme-sql .theme-card { background: #10170a; border: 1px solid rgba(132, 204, 22, 0.25); }
+
     @media (prefers-reduced-motion: reduce) {
       [data-enter], .card-lift { animation: none !important; transition: none !important; }
     }
@@ -207,7 +243,7 @@
         <!-- Trophy Room / Badges Button -->
         <button onclick="openTrophyRoom()" id="trophy-btn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/15 text-amber-400 border border-amber-500/40 hover:bg-amber-500/25 text-xs font-mono font-bold transition" title="Otwórz Pokój Trofeów &amp; Odznak">
           <span>🏆</span>
-          <span id="trophy-badge-count">0/12 Odznak</span>
+          <span id="trophy-badge-count">0/15 Odznak</span>
         </button>
 
         <!-- Sound SFX Toggle -->
@@ -266,9 +302,18 @@
       <button onclick="openLesson('mod-algo')" id="nav-btn-algo" class="nav-btn px-3 py-1.5 rounded-md transition-all flex items-center gap-1.5 whitespace-nowrap text-slate-400 hover:text-white">
         <span>07. Bity &amp; Algorytmy</span>
       </button>
+      <button onclick="openLesson('mod-files')" id="nav-btn-files" class="nav-btn px-3 py-1.5 rounded-md transition-all flex items-center gap-1.5 whitespace-nowrap text-slate-400 hover:text-white">
+        <span>08. Pliki &amp; JSON</span>
+      </button>
+      <button onclick="openLesson('mod-net')" id="nav-btn-net" class="nav-btn px-3 py-1.5 rounded-md transition-all flex items-center gap-1.5 whitespace-nowrap text-slate-400 hover:text-white">
+        <span>09. Sieci &amp; OSINT</span>
+      </button>
+      <button onclick="openLesson('mod-sql')" id="nav-btn-sql" class="nav-btn px-3 py-1.5 rounded-md transition-all flex items-center gap-1.5 whitespace-nowrap text-slate-400 hover:text-white">
+        <span>10. Bazy SQL</span>
+      </button>
       <div class="h-5 w-px bg-slate-800 shrink-0 mx-1"></div>
       <button onclick="openTrophyRoom()" id="nav-btn-trophy" class="nav-btn px-3 py-1.5 rounded-md transition-all flex items-center gap-1.5 whitespace-nowrap text-amber-400 hover:bg-amber-500/10">
-        <span>Odznaki (<span id="nav-badge-count">0/12</span>)</span>
+        <span>Odznaki (<span id="nav-badge-count">0/15</span>)</span>
       </button>
       <button onclick="switchView('games')" id="nav-btn-games" class="nav-btn px-3 py-1.5 rounded-md transition-all flex items-center gap-1.5 whitespace-nowrap text-slate-400 hover:text-white">
         <span>Gra Incydent</span>
@@ -652,6 +697,112 @@
               </button>
               <button onclick="openLesson('mod-algo', 'lab')" class="px-4 py-2.5 rounded-lg bg-teal-500/20 hover:bg-teal-500/30 text-teal-200 border border-teal-400/50 text-xs font-mono font-bold transition">
                 Konwerter &amp; Symulator &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- CARD 8: FILES, CSV & JSON DATA PIPELINES -->
+          <div class="card-lift rounded-xl border border-cyan-500/35 bg-[#0b151c] p-6 hover:border-cyan-400 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/35 font-bold uppercase tracking-wider">
+                  MODUŁ 08 &bull; DATA.IO
+                </span>
+                <span class="text-[11px] font-mono text-slate-400">Rozdział 08 &bull; +50 XP</span>
+              </div>
+              <h3 class="text-lg font-bold font-mono text-white">
+                Pliki tekstowe, CSV i JSON (przetwarzanie danych)
+              </h3>
+              <p id="hub-card8-sub" class="text-xs text-slate-300">
+                Odczyt i zapis plików w Pythonie (with open), formaty CSV/JSON i kodowanie UTF-8
+              </p>
+              <p id="hub-card8-desc" class="text-xs text-slate-400 leading-relaxed">
+                Jak wyjść poza dane trzymane tylko w pamięci RAM, czytać arkusze CSV z polskiego Excela i zamieniać brudne logi w czytelne raporty JSON.
+              </p>
+              <div class="space-y-1.5 text-xs font-mono text-slate-300 pt-2 border-t border-slate-800/80">
+                <div class="flex items-center gap-2"><span class="text-cyan-400">✓</span> <span id="hub-card8-p1">Bezpieczne with open() i UTF-8 bez krzaków</span></div>
+                <div class="flex items-center gap-2"><span class="text-cyan-400">✓</span> <span id="hub-card8-p2">Konwerter CSV &harr; JSON i generator Pythona na żywo</span></div>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-cyber-border flex flex-wrap justify-between items-center gap-2">
+              <span class="text-[11px] font-mono text-slate-400">LO 23–24 &bull; Tech Blok 20</span>
+              <div class="flex items-center gap-1.5">
+                <button onclick="openLesson('mod-files', 'slides')" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-xs font-mono font-bold transition">
+                  Podręcznik
+                </button>
+                <button onclick="openLesson('mod-files', 'lab')" class="px-3.5 py-2 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-400/50 text-xs font-mono font-bold transition">
+                  Parser CSV/JSON &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 9: NETWORKS, PRIVACY & OSINT -->
+          <div class="card-lift rounded-xl border border-rose-500/35 bg-[#160c10] p-6 hover:border-rose-400 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/35 font-bold uppercase tracking-wider">
+                  MODUŁ 09 &bull; NET.OSINT
+                </span>
+                <span class="text-[11px] font-mono text-slate-400">Rozdział 09 &bull; +60 XP</span>
+              </div>
+              <h3 class="text-lg font-bold font-mono text-white">
+                Sieci, DNS, prywatność i biały wywiad (OSINT)
+              </h3>
+              <p id="hub-card9-sub" class="text-xs text-slate-300">
+                TCP/IP, rekordy DNS, Browser Fingerprinting, Google Dorking oraz platformy CMS/LMS
+              </p>
+              <p id="hub-card9-desc" class="text-xs text-slate-400 leading-relaxed">
+                Co serwer widzi w Twojej przeglądarce, jak działają DNS, VPN i TOR oraz jak szukać wycieków publicznych plików w zgodzie z prawem.
+              </p>
+              <div class="space-y-1.5 text-xs font-mono text-slate-300 pt-2 border-t border-slate-800/80">
+                <div class="flex items-center gap-2"><span class="text-rose-400">✓</span> <span id="hub-card9-p1">Konstruktor Google Dorks i diagnostyka DNS/HTTP</span></div>
+                <div class="flex items-center gap-2"><span class="text-rose-400">✓</span> <span id="hub-card9-p2">Audytor śladu Twojej przeglądarki na żywo</span></div>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-cyber-border flex flex-wrap justify-between items-center gap-2">
+              <span class="text-[11px] font-mono text-slate-400">LO 25 &bull; Tech Bloki 21–22, 25</span>
+              <div class="flex items-center gap-1.5">
+                <button onclick="openLesson('mod-net', 'slides')" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-xs font-mono font-bold transition">
+                  Podręcznik
+                </button>
+                <button onclick="openLesson('mod-net', 'lab')" class="px-3.5 py-2 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/50 text-xs font-mono font-bold transition">
+                  Konsola OSINT &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 10: RELATIONAL DATABASES & SQL -->
+          <div class="card-lift md:col-span-2 rounded-xl border border-lime-500/35 bg-[#10170a] p-6 hover:border-lime-400 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-3 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-lime-500/15 text-lime-300 border border-lime-500/35 font-bold uppercase tracking-wider">
+                  MODUŁ 10 &bull; BAZY DANYCH &amp; SQL (SEMESTR I / II)
+                </span>
+                <span class="text-[11px] font-mono text-slate-400">Rozdział 10 &bull; +60 XP</span>
+              </div>
+              <h3 class="text-xl font-bold font-mono text-white">
+                Relacyjne bazy danych i zapytania SQL w SQLite
+              </h3>
+              <p id="hub-card10-sub" class="text-xs text-slate-300">
+                Klucze PK i FK, relacje 1:N, tworzenie tabel (DDL), zapytania SELECT / WHERE / JOIN oraz ochrona przed SQL Injection
+              </p>
+              <p id="hub-card10-desc" class="text-xs text-slate-400 leading-relaxed max-w-3xl">
+                Kiedy arkusz kalkulacyjny przestaje wystarczać, przechodzisz na relacyjne tabele i język SQL. W laboratorium przetestujesz prawdziwe kwerendy na szkolnej bazie danych bez instalacji serwera.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs font-mono text-slate-300 pt-2 border-t border-slate-800/80">
+                <div class="flex items-center gap-2"><span class="text-lime-400">✓</span> <span id="hub-card10-p1">Relacje tabel, klucze PK/FK i normalizacja</span></div>
+                <div class="flex items-center gap-2"><span class="text-lime-400">✓</span> <span id="hub-card10-p2">Kwerendy SELECT, WHERE, JOIN i GROUP BY</span></div>
+                <div class="flex items-center gap-2"><span class="text-lime-400">✓</span> <span id="hub-card10-p3">Mini konsola SQLite na szkolnych tabelach na żywo</span></div>
+              </div>
+            </div>
+            <div class="flex flex-wrap lg:flex-col items-stretch sm:items-center lg:items-end gap-2 shrink-0">
+              <button onclick="openLesson('mod-sql', 'slides')" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-xs font-mono font-bold transition">
+                Podręcznik
+              </button>
+              <button onclick="openLesson('mod-sql', 'lab')" class="px-4 py-2.5 rounded-lg bg-lime-500/20 hover:bg-lime-500/30 text-lime-200 border border-lime-400/50 text-xs font-mono font-bold transition">
+                Piaskownica SQL &rarr;
               </button>
             </div>
           </div>
@@ -1402,7 +1553,7 @@
           <div>
             <div class="flex items-center gap-2">
               <h3 class="text-xl font-bold font-mono text-white">Pokój Trofeów & Odznak INFOTECH</h3>
-              <span id="trophy-modal-badge-count" class="text-xs font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold">0 / 12 ZDOBYTYCH</span>
+              <span id="trophy-modal-badge-count" class="text-xs font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold">0 / 15 ZDOBYTYCH</span>
             </div>
             <p class="text-xs text-slate-400 mt-0.5">Wykonuj misje i zadania praktyczne w modułach, aby odblokować wszystkie odznaki!</p>
           </div>
@@ -3345,6 +3496,699 @@
           "explanation": "Odrzucenie lewej lub prawej połowy po sprawdzeniu elementu środkowego ma sens tylko wtedy, gdy wszystkie elementy leżą w ustalonym porządku."
         }
       ]
+    },
+    "mod-files": {
+      "num": "08",
+      "icon": "📂",
+      "theme": "theme-files",
+      "brand": "DATA.IO",
+      "tag": "PLIKI, CSV & JSON",
+      "title": "Pliki tekstowe, arkusze CSV i JSON w Pythonie",
+      "subtitle": "Wyjście poza pamięć RAM, bezpieczne with open(), kodowanie UTF-8 i przetwarzanie tabel szkolnych",
+      "desc": "Przekształcanie plików tekstowych i CSV bez uszkodzeń polskich liter oraz zapis raportów z programu na dysk.",
+      "duration": "2h lekcyjne (Tematy 23–24 LO)",
+      "xp": 50,
+      "blackboard": "Program zamyka pamięć RAM po końcu działania. Trwały zapis wymaga with open(sciezka, encoding=\"utf-8\").",
+      "textbook": [
+        {
+          "id": "files-lo-1",
+          "kicker": "Rozdział 01",
+          "title": "Dlaczego zmienne w Pythonie znikają po restarcie i do czego służą pliki",
+          "lead": "Kiedy zaczynamy w liceum pisać pierwsze dłuższe skrypty, uczniowie często dziwią się, że po zamknięciu okna lista ocen zniknęła bez śladu. Wszystko, co tworzysz w zmiennych i listach, siedzi wyłącznie w ulotnej pamięci RAM.",
+          "body": [
+            "Aby wynik pracy programu przetrwał wyłączenie komputera, musisz zapisać go na dysku w pliku zewnętrznym. Najprostszy jest zwykły plik tekstowy TXT, który otworzysz w Notatniku. Gdy potrzebujesz tabeli z kolumnami i wierszami, używasz formatu CSV (Comma-Separated Values), czyli tekstu rozdzielanego przecinkiem albo średnikiem.",
+            "Trzecim formatem, który spotkasz dzisiaj w każdej aplikacji internetowej, jest JSON. Wygląda niemal identycznie jak poznane w Pythonie listy i słowniki, dzięki czemu łatwo zapisać w nim bardziej złożone dane, na przykład profil ucznia razem z jego listą ocen."
+          ],
+          "steps": [
+            {
+              "title": "Otwórz surowy plik CSV w zwykłym edytorze tekstu",
+              "desc": "Zanim wrzucisz tabelę do Excela, zobacz ją w Notatniku lub VS Code. Od razu sprawdzisz, czy kolumny oddziela przecinek, czy średnik."
+            },
+            {
+              "title": "Porównaj TXT, CSV i JSON w tabeli poniżej",
+              "desc": "Dobieraj format do zadania: prosty dziennik zdarzeń zapisz jako TXT, zestawienie do arkusza jako CSV, a konfigurację jako JSON."
+            }
+          ],
+          "table": {
+            "title": "Porównanie najpopularniejszych formatów plikowych",
+            "headers": ["Format", "Struktura", "Gdzie używamy w szkole i pracy"],
+            "rows": [
+              ["TXT", "Zwykłe linie tekstu", "Notatki, proste logi, listy haseł lub słów"],
+              ["CSV", "Wiersze i kolumny z separatorem", "Wymiana tabel między Excelem, LibreOffice i Pythonem"],
+              ["JSON", "Pary klucz: wartość i zagnieżdżone listy", "Pliki ustawień oraz wymiana danych przez sieć"]
+            ]
+          },
+          "troubleshoot": "Dwukrotne kliknięcie pliku CSV w polskim systemie Windows często otwiera Excela i wrzuca wszystkie kolumny do jednej komórki A1. Dzieje się tak wtedy, gdy plik ma przecinki zamiast średników albo odwrotnie."
+        },
+        {
+          "id": "files-lo-2",
+          "kicker": "Rozdział 02",
+          "title": "Bezpieczny odczyt przez with open() i polskie litery w UTF-8",
+          "lead": "Na sprawdzianach pokazuję zawsze jeden schemat otwierania plików i proszę o trzymanie się go od pierwszego programu. Konstrukcja with open() sama zamyka plik po wyjściu z wcięcia, nawet jeśli w środku wyskoczy błąd.",
+          "body": [
+            "Drugą obowiązkową rzeczą przy polskich tekstach jest dopisanie parametru encoding=\"utf-8\". Bez niego system Windows potrafi użyć starego kodowania cp1250 i wtedy zamiast słów z naszego języka na ekranie pojawiają się dziwne krzaki.",
+            "Tryb pracy podajesz jako pojedynczą literę: \"r\" oznacza tylko odczyt (read), \"w\" tworzy nowy plik lub nadpisuje stary od zera (write), a \"a\" dopisuje nowe linijki na końcu bez kasowania poprzednich (append)."
+          ],
+          "steps": [
+            {
+              "title": "Wczytaj cały plik linijka po linijce",
+              "desc": "Użyj pętli for bezpośrednio na otwartym pliku, a metodą .strip() usuń niewidoczny znak końca linii.",
+              "cmd": "with open(\"uczniowie.txt\", \"r\", encoding=\"utf-8\") as f:\n    for linia in f:\n        print(linia.strip())"
+            },
+            {
+              "title": "Zapisz wynik raportu trybem dopisywania",
+              "desc": "Pamiętaj o znaku nowej linii na końcu dopisywanego napisu, aby rekordy nie skleiły się w jeden ciąg."
+            }
+          ],
+          "callout": "Zanim uruchomisz kod z trybem \"w\" (write), upewnij się, że pod właściwą nazwą nie leży plik z poprzedniej lekcji. Tryb \"w\" bez pytania czyści dotychczasową zawartość."
+        },
+        {
+          "id": "files-lo-3",
+          "kicker": "Rozdział 03",
+          "title": "Czytanie plików CSV w Pythonie krok po kroku",
+          "lead": "Możesz pociąć linijkę tekstu zwykłym .split(\";\"), lecz gotowy moduł csv w Pythonie radzi sobie lepiej z cudzysłowami oraz pierwszym wierszem nagłówka.",
+          "body": [
+            "W pierwszym wierszu porządnego pliku CSV stoją nazwy kolumn, na przykład imie;klasa;punkty. Jeśli wczytasz plik przez csv.reader(), pierwszy krok pętli albo wywołanie next(czytnik) pozwala ominąć nagłówek i przejść od razu do samych liczb.",
+            "Zwracaj uwagę, że każda wartość odczytana z pliku tekstowego lub CSV jest na początku napisem (str). Aby policzyć średnią ocen albo sumę punktów, musisz zamienić kolumnę funkcją int() lub float()."
+          ],
+          "steps": [
+            {
+              "title": "Zaimportuj wbudowany moduł csv",
+              "desc": "Nie musisz niczego instalować przez pip, moduł jest od razu w każdym Pythonie oraz w Google Colab.",
+              "cmd": "import csv\nwith open(\"wyniki.csv\", \"r\", encoding=\"utf-8\") as f:\n    reader = csv.reader(f, delimiter=\";\")\n    naglowek = next(reader)\n    for wiersz in reader:\n        print(wiersz[0], int(wiersz[2]))"
+            }
+          ],
+          "troubleshoot": "Błąd TypeError przy dodawaniu punktów z pliku CSV oznacza niemal zawsze brak konwersji napisu na liczbę przez int() lub float()."
+        },
+        {
+          "id": "files-lo-4",
+          "kicker": "Rozdział 04",
+          "title": "Podstawy formatu JSON i zapis raportu końcowego",
+          "lead": "Kiedy lista klasowa zawiera zagnieżdżone dane, samo CSV staje się niewygodne. Format JSON pozwala zapisać słownik z Pythona jednym poleceniem na dysk.",
+          "body": [
+            "Klucze w formacie JSON zapisujemy zawsze w podwójnych cudzysłowach, nigdy pojedynczych. W Pythonie zajmuje się tym wbudowany moduł json. Funkcja json.load() wczytuje plik do słownika, a json.dump() zapisuje go z powrotem.",
+            "Dodanie parametrów indent=2 i ensure_ascii=False sprawia, że wygenerowany plik ma eleganckie wcięcia i zachowuje polskie znaki zamiast kodów \\u017c."
+          ],
+          "steps": [
+            {
+              "title": "Przetestuj konwerter CSV na JSON w zakładce 2",
+              "desc": "Wklej tam przykładową tabelę z klasy, wybierz separator średnik i zobacz gotową strukturę JSON wygenerowaną na żywo."
+            },
+            {
+              "title": "Zapisz słownik Pythona do pliku raport.json",
+              "desc": "Użyj indent=2, żeby plik dało się później wygodnie przeczytać człowiekowi.",
+              "cmd": "import json\ndane = {\"klasa\": \"1A\", \"srednia\": 4.65}\nwith open(\"raport.json\", \"w\", encoding=\"utf-8\") as f:\n    json.dump(dane, f, indent=2, ensure_ascii=False)"
+            }
+          ]
+        },
+        {
+          "id": "files-lo-5",
+          "kicker": "Rozdział 05",
+          "title": "Typowe pułapki ścieżek plików i obrona przed pustymi wierszami",
+          "lead": "Połowa zgłoszeń w pracowni brzmi: mój kod jest identyczny jak na tablicy, a Python pisze FileNotFoundError. Prawie zawsze winny jest folder roboczy albo drobna literówka w rozszerzeniu.",
+          "body": [
+            "System Windows domyślnie ukrywa rozszerzenia znanych typów plików, więc uczeń widzi na pulpicie nazwę dane.csv, podczas gdy naprawdę plik nazywa się dane.csv.txt. Dlatego w programowaniu sprawdzaj pełne nazwy w konsoli albo w Google Colab przez listę plików po lewej stronie.",
+            "Drugi klasyk to pusta linijka na końcu eksportu CSV. Jeśli pętla trafi na pustą listę wiersz == [], odwołanie wiersz[0] przerwie cały skrypt błędem IndexError. Wystarczy na początku pętli dopisać warunek if not wiersz: continue."
+          ],
+          "steps": [
+            {
+              "title": "Zawsze pomijaj puste wiersze warunkiem ochronnym",
+              "desc": "Jedna linijka if not wiersz: continue ratuje program przed wysypaniem na ostatniej linii z arkusza."
+            },
+            {
+              "title": "Uruchom zadanie z pliku w Piaskownicy lub Colabie",
+              "desc": "Przerób w zakładce 2 listę trzech uczniów z CSV na poprawny obiekt JSON i sprawdź brak krzaków przy polskich znakach."
+            }
+          ]
+        }
+      ],
+      "slides": [
+        {
+          "badge": "SLAJD 1 • PAMIĘĆ VS DYSK",
+          "title": "Dlaczego zmienne znikają i po co nam pliki",
+          "lead": "RAM pamięta dane tylko w trakcie pracy skryptu. Pliki TXT, CSV i JSON zachowują wyniki po zamknięciu komputera.",
+          "bullets": [
+            "TXT: najprostszy dziennik linii tekstu.",
+            "CSV: tabele wierszy i kolumn z przecinkiem lub średnikiem.",
+            "JSON: uporządkowane obiekty i zagnieżdżone listy."
+          ],
+          "notes": "Wskazówka z pracowni: zanim otworzysz CSV w arkuszu, podejrzyj separator w zwykłym edytorze tekstu."
+        },
+        {
+          "badge": "SLAJD 2 • WITH OPEN()",
+          "title": "Bezpieczne otwieranie i kodowanie UTF-8",
+          "lead": "Zawsze zamykaj plik automatycznie blokiem with i dopisuj encoding=\"utf-8\".",
+          "bullets": [
+            "Tryb \"r\": bezpieczny odczyt bez zmian.",
+            "Tryb \"w\": nadpisuje cały plik od początku.",
+            "Tryb \"a\": dopisuje kolejne wiersze na koniec."
+          ],
+          "notes": "Brak encoding=\"utf-8\" w systemie Windows powoduje błędy przy literach ą, ć, ę, ł, ń, ó, ś, ź, ż."
+        },
+        {
+          "badge": "SLAJD 3 • ARKUSZE CSV",
+          "title": "Odczyt tabel i rzutowanie typów",
+          "lead": "Każda komórka wczytana z CSV jest napisem. Do liczenia średniej potrzebujesz int() albo float().",
+          "bullets": [
+            "Pomiń nagłówek pierwszym wywołaniem next(reader).",
+            "Polskie eksporty z Excela często używają delimiter=\";\".",
+            "Puste linie pomijaj przez if not wiersz: continue."
+          ],
+          "notes": "Sprawdź na żywo w zakładce Laboratorium, jak zmienia się wynik po przestawieniu separatora."
+        },
+        {
+          "badge": "SLAJD 4 • FORMAT JSON",
+          "title": "Struktury jak ze słownika Pythona",
+          "lead": "JSON przechowuje klucze i wartości zrozumiałe dla niemal każdego języka programowania.",
+          "bullets": [
+            "Klucze stoją zawsze w podwójnym cudzysłowie.",
+            "json.dump(dane, f, indent=2, ensure_ascii=False) zachowuje polskie znaki.",
+            "Świetny format do zapisu wyników i ustawień projektu."
+          ],
+          "notes": "W laboratorium modułu 08 jednym kliknięciem zamienisz tabelę CSV na gotowy JSON."
+        },
+        {
+          "badge": "SLAJD 5 • PUŁAPKI DYSKU",
+          "title": "FileNotFoundError i ukryte rozszerzenia",
+          "lead": "Skrypt i plik muszą leżeć w tym samym folderze roboczym albo mieć podaną dokładną ścieżkę.",
+          "bullets": [
+            "Uważaj na podwójne rozszerzenia w stylu dane.csv.txt.",
+            "W Google Colab wgrane pliki wrzucaj do panelu Pliki po lewej.",
+            "Czyść końce linii metodą .strip() przed porównywaniem napisów."
+          ],
+          "notes": "Zawsze po wygenerowaniu raportu otwórz gotowy plik i sprawdź pierwszą oraz ostatnią linię."
+        }
+      ],
+      "classroom": {
+        "title": "Misja Praktyczna LO-08: Zamiana tabeli CSV na raport JSON",
+        "goal": "Wczytaj i przekształć szkolną tabelę CSV z polskimi znakami na strukturę JSON oraz wyjaśnij różnicę między trybami otwierania plików.",
+        "steps": [
+          "W zakładce 2 (Parser CSV/JSON) wczytaj preset „Lista klasy 1A (średnik)” i zmień separator z przecinka na średnik, aż kolumny rozdzielą się poprawnie.",
+          "Dopisuj własny rekord (nowego ucznia z polskimi literami) do pola CSV i wygeneruj strukturę JSON oraz kod Pythona.",
+          "Skopiuj szablon raportu poniżej, uzupełnij odpowiedzi na podstawie wykonanego ćwiczenia i wyślij w Google Classroom."
+        ],
+        "rubric": {
+          "3": "Poprawne odróżnienie trybów r/w/a oraz odczytanie danych w Parserze.",
+          "4": "Prawidłowe ustawienie separatora średnik, zachowanie UTF-8 i wyjaśnienie konwersji int().",
+          "5": "Dopasowanie własnego rekordu CSV, poprawny JSON i wygenerowany kod z with open() + next().",
+          "6": "Pełny raport z opisem ochrony przed pustą linią (if not wiersz: continue) i FileNotFoundError."
+        },
+        "student_copy": "--- ZADANIE PLIKI I CSV (LO-08) ---\nImię i Nazwisko: [WPISZ TUTAJ]\nKlasa: [WPISZ KLASĘ]\n1. Czym różni się tryb 'w' od trybu 'a' przy otwieraniu pliku?: [ODPOWIEDŹ]\n2. Dlaczego w Pythonie przy polskich plikach dopisujemy encoding='utf-8'?: [ODPOWIEDŹ]\n3. Wklej fragment wygenerowanego JSON z Twoim dodanym rekordem: [ODPOWIEDŹ]\n------------------------------------"
+      },
+      "checklist": [
+        "Przeczytaj wszystkie 5 rozdziałów samouczka (RAM vs dysk, with open, CSV, JSON, pułapki ścieżek)",
+        "Uruchom konwerter CSV na JSON w zakładce 2 na dwóch różnych separatorach",
+        "Przetestuj wygenerowany kod Pythona i zdobądź odznakę DATA.IO",
+        "Wyślij kartę odpowiedzi do Google Classroom"
+      ],
+      "checkpoint": [
+        {
+          "q": "Co dzieje się z plikiem raport.txt, gdy otworzysz go w trybie \"w\" (write), jeśli taki plik już istnieje na dysku?",
+          "options": [
+            "Nowe linijki dopiszą się bezpiecznie na samym końcu pliku",
+            "Dotychczasowa zawartość pliku zostanie natychmiast usunięta i zastąpiona nową",
+            "Python wyświetli komunikat o błędzie i odmówi zapisu",
+            "Plik zmieni rozszerzenie na .csv"
+          ],
+          "correct": 1,
+          "explanation": "Tryb \"w\" tworzy nowy plik lub czyści istniejący od zera. Do dopisywania na końcu służy tryb \"a\" (append)."
+        },
+        {
+          "q": "Który parametr w funkcji open() chroni polskie litery (ą, ć, ę, ź) przed zamianą w krzaki na komputerze z Windows?",
+          "options": [
+            "polish=True",
+            "encoding=\"utf-8\"",
+            "format=\"pl\"",
+            "newline=\"safe\""
+          ],
+          "correct": 1,
+          "explanation": "Jawne wskazanie encoding=\"utf-8\" wymusza uniwersalne kodowanie znaków Unicode niezależnie od domyślnych ustawień systemu operacyjnego."
+        },
+        {
+          "q": "Jakim typem danych są domyślnie liczby odczytane bezpośrednio z wiersza pliku CSV w Pythonie?",
+          "options": [
+            "Zawsze int (liczba całkowita)",
+            "Zawsze float (ułamek dziesiętny)",
+            "Napisem (str), więc przed liczeniem trzeba użyć int() lub float()",
+            "Wartością logiczną bool"
+          ],
+          "correct": 2,
+          "explanation": "Plik CSV jest zwykłym tekstem, więc czytnik zwraca wszystkie pola jako napisy str wymagające rzutowania przed obliczeniami."
+        }
+      ]
+    },
+    "mod-net": {
+      "num": "09",
+      "icon": "🌐",
+      "theme": "theme-net",
+      "brand": "NET.OSINT",
+      "tag": "SIECI, PRYWATNOŚĆ & CMS",
+      "title": "Jak działa Internet, prywatność w sieci i systemy CMS/LMS",
+      "subtitle": "Adresy IP i DNS, kłódka HTTPS, ciasteczka śledzące, bezpieczny OSINT i platformy szkolne",
+      "desc": "Zrozumienie drogi zapytania do strony WWW, ochrony własnej prywatności w przeglądarce oraz pracy na platformach LMS/CMS.",
+      "duration": "2h lekcyjne (Temat 25 LO i most do Klasy 2)",
+      "xp": 60,
+      "blackboard": "DNS tłumaczy nazwę domeny na adres IP. Kłódka HTTPS szyfruje transmisję, lecz sama nie czyni fałszywego sklepu bezpiecznym.",
+      "textbook": [
+        {
+          "id": "net-lo-1",
+          "kicker": "Rozdział 01",
+          "title": "Jak przeglądarka znajduje stronę: IP, DNS i droga pakietu",
+          "lead": "Kiedy pytam na pierwszej lekcji o sieciach, co dzieje się po wpisaniu adresu szkoły w pasek przeglądarki, słyszę zwykle: po prostu się otwiera. W środku w ułamku sekundy odbywa się cała rozmowa kilku serwerów.",
+          "body": [
+            "Komputery w Internecie rozmawiają przez liczbowe adresy IP (na przykład 192.0.2.10), które człowiekowi trudno zapamiętać. System DNS działa jak wielka książka telefoniczna sieci: zamienia czytelną nazwę domeny na konkretny numer IP serwera.",
+            "Dopiero gdy przeglądarka zna numer IP, wysyła prośbę przez protokół HTTP lub szyfrowany HTTPS, a serwer odsyła kod HTML strony, obrazki i skrypty."
+          ],
+          "steps": [
+            {
+              "title": "Rozróżnij rolę DNS i protokołu HTTPS",
+              "desc": "DNS tylko wskazuje drogę (numer IP). HTTPS zabezpiecza samą rozmowę między Twoją przeglądarką a serwerem docelowym."
+            },
+            {
+              "title": "Przetestuj symulator DNS i trasy zapytania w zakładce 2",
+              "desc": "Sprawdź tam, jak wyglądają odpowiedzi rekordów A, MX i TXT dla przykładowej domeny szkolnej."
+            }
+          ],
+          "table": {
+            "title": "Podstawowe elementy działania strony WWW",
+            "headers": ["Pojęcie", "Proste porównanie", "Rola w sieci"],
+            "rows": [
+              ["Adres IP", "Numer telefonu albo adres domu", "Jednoznacznie wskazuje urządzenie w sieci"],
+              ["Serwer DNS", "Książka telefoniczna", "Zamienia nazwę domeny na numer IP"],
+              ["HTTPS (TLS)", "Zaklejona pancerna koperta", "Szyfruje dane przesyłane między Tobą a stroną"]
+            ]
+          }
+        },
+        {
+          "id": "net-lo-2",
+          "kicker": "Rozdział 02",
+          "title": "Kłódka HTTPS: co gwarantuje, a kiedy usypia czujność",
+          "lead": "Przez lata powtarzano uczniom: szukaj zielonej kłódki obok adresu. Dzisiaj prawie każda strona oszustów też ma darmowy certyfikat i kłódkę, więc sama kłódka nie wystarcza.",
+          "body": [
+            "Certyfikat HTTPS potwierdza dwie rzeczy: ruch po drodze nikt nie podsłucha w szkolnym lub kawiarnianym Wi-Fi oraz rozmawiasz z domeną zapisaną dokładnie w pasku adresu. Jeśli jednak oszust zarejestruje domenę podobną do banku albo dziennika elektronicznego, otrzyma dla niej poprawną kłódkę.",
+            "Dlatego pierwszą zasadą, której pilnuję w pracowni, jest uważne czytanie nazwy domeny głównej przed wpisaniem hasła."
+          ],
+          "steps": [
+            {
+              "title": "Czytaj adres od prawej strony przed pierwszym ukośnikiem",
+              "desc": "W adresie dziennik.szkola.pl.fake-login.org prawdziwą domeną jest fake-login.org, nie szkola.pl."
+            }
+          ],
+          "troubleshoot": "Komunikat przeglądarki „Połączenie nie jest prywatne” (ERR_CERT_DATE_INVALID) przy wejściu na zwykłą stronę bywa często skutkiem błędnej daty ustawionej w systemie komputera albo próbą podmiany ruchu w niezaufanej sieci Wi-Fi."
+        },
+        {
+          "id": "net-lo-3",
+          "kicker": "Rozdział 03",
+          "title": "Ślad w sieci, cookies i biały wywiad nad własnymi danymi",
+          "lead": "Wielu uczniów uważa, że tryb Incognito czyni ich całkowicie niewidocznymi w Internecie. W zakładce 2 pokażę Ci na żywo, ile informacji Twoja przeglądarka wysyła bez zapisywania nawet jednego pliku cookie.",
+          "body": [
+            "Pliki cookies przechowują stan zalogowania, język oraz koszyk w sklepie, lecz zewnętrzne skrypty reklamowe wykorzystują je też do śledzenia odwiedzanych serwisów. Nawet po wyczyszczeniu ciasteczek przeglądarka zdradza zestaw cech zwany odciskiem palca (Browser Fingerprinting): system, rozdzielczość ekranu i strefę czasową.",
+            "Legalne sprawdzanie ogólnodostępnych informacji o sobie lub szkole nazywamy białym wywiadem (OSINT). Zaczynasz od sprawdzenia własnego adresu e-mail w bazie wycieków HaveIBeenPwned i wpisania swojego nazwiska w wyszukiwarkę w cudzysłowie."
+          ],
+          "steps": [
+            {
+              "title": "Uruchom Audytor Śladu Przeglądarki w zakładce 2",
+              "desc": "Jednym kliknięciem podejrzysz dokładnie te dane, które właśnie teraz widzi dowolny serwer odwiedzony z Twojego komputera."
+            },
+            {
+              "title": "Używaj operatorów wyszukiwania site: i filetype:",
+              "desc": "Operator site:gov.pl zawęża wyniki wyłącznie do serwisów rządowych, co przyspiesza szukanie wiarygodnych źródeł."
+            }
+          ]
+        },
+        {
+          "id": "net-lo-4",
+          "kicker": "Rozdział 04",
+          "title": "Platformy CMS i LMS w projektach zespołowych (Moodle, WordPress, Ghost)",
+          "lead": "W drugiej połowie pierwszej klasy oraz w kolejnych projektach będziecie pracować na prawdziwych platformach sieciowych zamiast wysyłać pliki mailem. Warto od razu rozumieć, czym różni się CMS od systemu LMS.",
+          "body": [
+            "System zarządzania treścią CMS (Content Management System), na przykład WordPress lub Ghost, służy do budowania stron, blogów projektowych i artykułów bez ręcznego pisania kodu każdej podstrony. Natomiast system LMS (Learning Management System), jak Moodle lub Google Classroom, organizuje kursy, lekcje, terminy zadań i oceny.",
+            "Najczęstsze problemy na platformach projektowych biorą się z mieszania ról kont: zwykły redaktor lub uczeń ma ograniczone uprawnienia, żeby przypadkowo nie skasował motywu albo ustawień całej grupy."
+          ],
+          "steps": [
+            {
+              "title": "Stosuj zasadę najmniejszych uprawnień",
+              "desc": "W projekcie zespołowym nie nadawaj każdemu konta Administratora. Role Redaktor i Autor chronią witrynę przed przypadkowym skasowaniem układu."
+            },
+            {
+              "title": "Regularnie aktualizuj wtyczki i motyw",
+              "desc": "Większość włamań na szkolne lub klubowe strony WordPress wykorzystuje stare, niezałatane wtyczki z formularzami."
+            }
+          ]
+        },
+        {
+          "id": "net-lo-5",
+          "kicker": "Rozdział 05",
+          "title": "Jak odróżnić bezpieczne szukanie OSINT od naruszenia prawa",
+          "lead": "Granica między testem edukacyjnym a przestępstwem komputerowym jest bardzo wyraźna i na moich zajęciach omawiam ją wprost. Możesz legalnie szukać publicznych indeksów w Google, nigdy jednak nie wolno logować się na cudze panele administracyjne ani omijać haseł.",
+          "body": [
+            "Jeśli zauważysz w wyszukiwarce szkolny lub firmowy plik, który nie powinien być dostępny publicznie (na przykład zapomnianą listę haseł albo arkusz danych osobowych), nie pobierasz go w celu dalszego rozpowszechniania i zgłaszasz sprawę nauczycielowi albo administratorowi danej strony.",
+            "Do ćwiczeń bezpiecznego OSINT i sprawdzania rekordów DNS korzystaj z przygotowanych laboratoriów szkolnych oraz specjalnych domen treningowych."
+          ],
+          "steps": [
+            {
+              "title": "Przetestuj bezpieczny konstruktor Google Dorks w zakładce 2",
+              "desc": "Zbuduj zapytanie szukające wyłącznie plików PDF na domenie edukacyjnej bez dotykania jakichkolwiek prywatnych danych."
+            }
+          ]
+        }
+      ],
+      "slides": [
+        {
+          "badge": "SLAJD 1 • IP I DNS",
+          "title": "Droga do strony internetowej",
+          "lead": "Przeglądarka zamienia nazwę domeny na liczbowy adres IP dzięki serwerom DNS.",
+          "bullets": [
+            "Adres IP wskazuje konkretny serwer w sieci.",
+            "DNS pełni rolę książki telefonicznej Internetu.",
+            "HTTP/HTTPS przesyła dokumenty HTML, style CSS i obrazy."
+          ],
+          "notes": "Pamiętaj: nawet bez kłódki ruch można podejrzeć w niezabezpieczonym publicznym Wi-Fi."
+        },
+        {
+          "badge": "SLAJD 2 • KŁÓDKA HTTPS",
+          "title": "Co naprawdę mówi nam szyfrowanie TLS",
+          "lead": "Kłódka szyfruje połączenie po drodze, lecz nie sprawdza uczciwości właściciela strony.",
+          "bullets": [
+            "Fałszywe sklepy i strony phishingowe też mają dziś certyfikat HTTPS.",
+            "Zawsze sprawdzaj domenę bezpośrednio przed pierwszym ukośnikiem.",
+            "Błąd certyfikatu bywa skutkiem złej daty systemowej albo podsłuchu Wi-Fi."
+          ],
+          "notes": "Nigdy nie ignoruj czerwonych ostrzeżeń przeglądarki o nieważnym certyfikacie w szkolnym laboratorium."
+        },
+        {
+          "badge": "SLAJD 3 • ŚLAD CYFROWY",
+          "title": "Cookies i odcisk palca przeglądarki",
+          "lead": "Tryb Incognito nie ukrywa parametrów urządzenia ani adresu IP przed odwiedzaną stroną.",
+          "bullets": [
+            "Cookies zapamiętują sesję logowania, bywają też używane przez sieci reklamowe.",
+            "Browser Fingerprinting zbiera rozdzielczość ekranu, język, strefę czasową i system.",
+            "Sprawdź własny ślad w Audytorze z zakładki 2."
+          ],
+          "notes": "Zajrzyj do Audytora Śladu Przeglądarki i zobacz swój rzeczywisty User-Agent oraz strefę czasową."
+        },
+        {
+          "badge": "SLAJD 4 • PLATFORMY CMS/LMS",
+          "title": "WordPress, Ghost i Moodle w projektach",
+          "lead": "CMS buduje strony i publikacje, a LMS zarządza kursami, zadaniami oraz ocenami.",
+          "bullets": [
+            "Podział ról chroni projekt: Administrator, Redaktor, Uczeń.",
+            "Nieaktualizowane wtyczki to najczęstsza luka w witrynach CMS.",
+            "Hasła do panelu /wp-admin/ trzymaj wyłącznie w menedżerze haseł."
+          ],
+          "notes": "W projektach zespołowych klasy 1 pracujemy właśnie na systemach zarządzania treścią lub kursami."
+        },
+        {
+          "badge": "SLAJD 5 • ETYCZNY OSINT",
+          "title": "Biały wywiad w granicach prawa",
+          "lead": "Analiza publicznych źródeł (site:, filetype:, whois) pomaga sprawdzać wiarygodność informacji.",
+          "bullets": [
+            "Używaj site:edu.pl i filetype:pdf do znajdowania rzetelnych opracowań.",
+            "Weryfikuj wycieki własnego konta na HaveIBeenPwned.",
+            "Zauważony wyciek zgłaszasz administratorowi, nigdy go nie wykorzystujesz."
+          ],
+          "notes": "Zbuduj legalne zapytanie badawcze w Konstruktorze Dorks w zakładce Laboratorium."
+        }
+      ],
+      "classroom": {
+        "title": "Misja Praktyczna LO-09: Audyt śladu przeglądarki i wyszukiwanie OSINT",
+        "goal": "Zbadaj, jakie informacje zdradza Twoja przeglądarka, wykonaj symulację zapytania DNS i ułóż precyzyjne zapytanie badawcze z użyciem operatorów wyszukiwania.",
+        "steps": [
+          "W zakładce 2 uruchom przycisk „Skanuj ślad mojej przeglądarki” i zanotuj 3 parametry widoczne dla serwera.",
+          "W konstruktorze Google Dorks utwórz zapytanie szukające materiałów w domenie gov.pl lub edu.pl w formacie PDF i sprawdź symulację DNS.",
+          "Wypełnij kartę odpowiedzi poniżej i odeślij ją w Google Classroom."
+        ],
+        "rubric": {
+          "3": "Poprawne rozróżnienie ról DNS oraz HTTPS i spisanie własnego User-Agent.",
+          "4": "Wykonanie skanu Fingerprinting, symulacji DNS i poprawne użycie operatora site: oraz filetype:.",
+          "5": "Wyjaśnienie ograniczeń trybu Incognito oraz różnicy między CMS a LMS.",
+          "6": "Pełna analiza zagrożeń fałszywej kłódki HTTPS i zasad etycznego zgłaszania znalezionych wycieków."
+        },
+        "student_copy": "--- ZADANIE SIECI I OSINT (LO-09) ---\nImię i Nazwisko: [WPISZ TUTAJ]\nKlasa: [WPISZ KLASĘ]\n1. Dlaczego kłódka HTTPS sama nie gwarantuje uczciwości strony?: [ODPOWIEDŹ]\n2. Jakie 3 informacje o Twoim komputerze odczytał Audytor bez ciasteczek?: [ODPOWIEDŹ]\n3. Wpisz ułożone zapytanie z operatorem site: i filetype:pdf: [ODPOWIEDŹ]\n------------------------------------"
+      },
+      "checklist": [
+        "Przeczytaj wszystkie 5 rozdziałów samouczka (DNS, kłódka HTTPS, cookies, CMS/LMS, etyka OSINT)",
+        "Przeskanuj parametry swojej przeglądarki w Audytorze Śladu w zakładce 2",
+        "Uruchom Konstruktor OSINT i symulację trasy DNS, aby zdobyć odznakę NET.OSINT",
+        "Wyślij kartę odpowiedzi do Google Classroom"
+      ],
+      "checkpoint": [
+        {
+          "q": "Jaką główną rolę pełni w Internecie system DNS?",
+          "options": [
+            "Szyfruje wszystkie zdjęcia na stronie internetowej",
+            "Zamienia czytelną nazwę domeny (np. infotech.edu.pl) na liczbowy adres IP serwera",
+            "Skanuje komputer w poszukiwaniu wirusów przed pobraniem pliku",
+            "Usuwa ciasteczka reklamowe po zamknięciu karty"
+          ],
+          "correct": 1,
+          "explanation": "DNS (Domain Name System) działa jak książka telefoniczna, tłumacząc nazwę tekstową na numeryczny adres IP potrzebny do nawiązania połączenia."
+        },
+        {
+          "q": "Co nadal pozostaje widoczne dla właściciela odwiedzanej strony, nawet gdy włączysz tryb Incognito?",
+          "options": [
+            "Twój adres IP, parametry przeglądarki (User-Agent), rozdzielczość ekranu i strefa czasowa",
+            "Twoje hasła zapisane w lokalnym menedżerze Bitwarden",
+            "Wszystkie pliki zapisane w folderze Dokumenty",
+            "Historia stron oglądanych tydzień temu w zwykłym oknie"
+          ],
+          "correct": 0,
+          "explanation": "Tryb prywatny nie zapisuje lokalnej historii ani nowych ciasteczek po zamknięciu okna, lecz sieć nadal widzi adres IP oraz odcisk przeglądarki."
+        },
+        {
+          "q": "Która platforma jest klasycznym systemem LMS (Learning Management System) do prowadzenia kursów i oceniania?",
+          "options": [
+            "WordPress w czystej instalacji",
+            "Moodle lub Google Classroom",
+            "Notatnik systemowy",
+            "Serwer DNS Pi-hole"
+          ],
+          "correct": 1,
+          "explanation": "Systemy LMS służą do organizacji nauczania, zadań, terminów oraz ocen, podczas gdy CMS (np. WordPress, Ghost) tworzy głównie witryny i artykuły."
+        }
+      ]
+    },
+    "mod-sql": {
+      "num": "10",
+      "icon": "🗄️",
+      "theme": "theme-sql",
+      "brand": "SQL.CORE",
+      "tag": "BAZY DANYCH & SQL",
+      "title": "Relacyjne bazy danych i pierwsze zapytania SQL",
+      "subtitle": "Tabele zamiast jednego wielkiego arkusza, klucz główny ID, relacja 1:N i zapytania SELECT / WHERE",
+      "desc": "Projektowanie porządnej bazy danych bez powielania informacji oraz wyciąganie rekordów językiem SQL.",
+      "duration": "2h lekcyjne (Most LO Klasa 1/2)",
+      "xp": 60,
+      "blackboard": "Zamiast powtarzać dane klasy 100 razy w jednej tabeli, rozdzielamy tabele i łączymy je kluczem obcym ID.",
+      "textbook": [
+        {
+          "id": "sql-lo-1",
+          "kicker": "Rozdział 01",
+          "title": "Kiedy Excel przestaje wystarczać i wchodzi relacyjna baza danych",
+          "lead": "Na początku wydaje się, że listę uczniów, przedmiotów i wszystkich ocen można wrzucić do jednego dużego arkusza kalkulacyjnego. Pokazuję jednak na lekcji, co się dzieje, gdy wychowawca zmieni nazwisko albo klasa zmieni salę.",
+          "body": [
+            "W jednym płaskim arkuszu imię wychowawcy i nazwa sali powtarzają się przy każdym uczniu i przy każdej ocenie. Powstaje nadmiarowość danych (redundancja): przy zmianie jednego faktu musisz poprawiać setki wierszy i łatwo zostawić niespójne zapisy.",
+            "Relacyjna baza danych rozwiązuje ten kłopot prosto: każdy rodzaj informacji dostaje własną tabelę (osobno Uczniowie, osobno Przedmioty, osobno Oceny), a między nimi tworzymy powiązania przez numery identyfikacyjne."
+          ],
+          "steps": [
+            {
+              "title": "Rozbij duży spis na niezależne obiekty",
+              "desc": "Zadaj pytanie: o jakich rzeczach zbieram dane (Uczeń, Przedmiot, Ocena)? Każda taka rzecz staje się osobną tabelą."
+            }
+          ],
+          "table": {
+            "title": "Arkusz płaski kontra relacyjna baza danych",
+            "headers": ["Cecha", "Jeden wielki arkusz", "Relacyjna baza danych (SQL)"],
+            "rows": [
+              ["Zmiana nazwy przedmiotu", "Poprawka w tysiącu wierszy", "Zmiana w jednym wierszu tabeli Przedmioty"],
+              ["Praca wielu osób naraz", "Konflikty wersji pliku", "Wielodostęp z blokadą i spójnością"],
+              ["Błędna ocena tekstowa", "Możliwa bez ostrzeżenia", "Kolumna wymusza właściwy typ danych"]
+            ]
+          }
+        },
+        {
+          "id": "sql-lo-2",
+          "kicker": "Rozdział 02",
+          "title": "Tabela, wiersze, kolumny i klucz główny (Primary Key)",
+          "lead": "W szkole może uczyć się dwóch Janów Kowalskich w tej samej klasie. Dlatego w bazach danych nigdy nie identyfikujemy ludzi samym imieniem i nazwiskiem.",
+          "body": [
+            "Każda tabela przypomina kartotekę: kolumny (pola) opisują cechy, na przykład imie, nazwisko, klasa, a wiersze (rekordy) to kolejne osoby. Aby system nigdy nie pomylił dwóch rekordów, pierwsza kolumna otrzymuje unikalny numer zwany kluczem głównym (PK, Primary Key), zwykle o nazwie id.",
+            "Klucz główny spełnia zawsze dwie twarde zasady: jest niepowtarzalny w całej tabeli i nigdy nie może zostać pusty (NULL)."
+          ],
+          "steps": [
+            {
+              "title": "Nadaj każdej tabeli własną kolumnę id",
+              "desc": "Numer id nadaje się automatycznie (1, 2, 3...) i nie zmienia się nawet wtedy, gdy uczeń poprawi literówkę w nazwisku."
+            }
+          ],
+          "callout": "Nawet jeśli numer PESEL wydaje się unikalny, w praktyce bazodanowej lepiej zostawić techniczne id jako klucz główny i oznaczyć PESEL jako pole opcjonalne lub osobny klucz unikalny."
+        },
+        {
+          "id": "sql-lo-3",
+          "kicker": "Rozdział 03",
+          "title": "Relacje między tabelami (1:N) i klucz obcy (Foreign Key)",
+          "lead": "Skoro osobno trzymamy uczniów i osobno oceny, musimy je jakoś spiąć. Służy do tego relacja jeden-do-wielu (1:N), czyli jeden uczeń może mieć wiele ocen.",
+          "body": [
+            "Połączenie budujemy za pomocą klucza obcego (FK, Foreign Key). W tabeli Oceny zamiast wpisywać znów imię, nazwisko i klasę ucznia, umieszczamy po prostu kolumnę uczen_id z numerem id konkretnego ucznia z pierwszej tabeli.",
+            "Dzięki temu baza danych pilnuje integralności referencyjnej: nie pozwoli zapisać oceny dla ucznia numer 999, jeśli taki numer nie istnieje w tabeli Uczniowie."
+          ],
+          "steps": [
+            {
+              "title": "Sprawdź relację w tabelach szkolnych w zakładce 2",
+              "desc": "Zobacz w zakładce Laboratorium podgląd trzech połączonych tabel: uczniowie, przedmioty oraz oceny spięte kolumnami uczen_id i przedmiot_id."
+            }
+          ]
+        },
+        {
+          "id": "sql-lo-4",
+          "kicker": "Rozdział 04",
+          "title": "Pierwsze pytania w SQL: SELECT, FROM, WHERE i ORDER BY",
+          "lead": "Język SQL czyta się niemal jak proste zdanie po angielsku: wskaż, jakie kolumny chcesz zobaczyć, z której tabeli i po jakim warunku odfiltrować wiersze.",
+          "body": [
+            "Klauzula SELECT wybiera konkretne kolumny (albo gwiazdkę * oznaczającą wszystkie kolumny), a FROM podaje nazwę tabeli. Dodanie WHERE działa jak lejek w arkuszu i zostawia wyłącznie wiersze spełniające warunek, na przykład klasa = '1A' albo ocena >= 5.",
+            "Na końcu zapytania możesz dopisać ORDER BY kolumna DESC, aby posortować wynik malejąco od najwyższej wartości, albo ASC dla porządku rosnącego."
+          ],
+          "steps": [
+            {
+              "title": "Wpisz klasyczne zapytanie filtrujące w Piaskownicy SQL",
+              "desc": "Przetestuj wybór uczniów klasy 1A i zobacz wynik w tabeli natychmiast po kliknięciu Wykonaj.",
+              "cmd": "SELECT imie, nazwisko, klasa FROM uczniowie WHERE klasa = '1A' ORDER BY nazwisko ASC;"
+            }
+          ],
+          "troubleshoot": "Napisy tekstowe w SQL otaczamy pojedynczym apostrofem ('1A'), a nie podwójnym cudzysłowem. Liczby całkowite zapisujesz bez apostrofów."
+        },
+        {
+          "id": "sql-lo-5",
+          "kicker": "Rozdział 05",
+          "title": "Higiena pracy na bazie: nigdy nie usuwaj bez sprawdzenia WHERE",
+          "lead": "W historii informatyki najgłośniejsze awarie baz danych brały się często z pośpiechu operatora przy poleceniu DELETE lub UPDATE bez warunku WHERE.",
+          "body": [
+            "Jeśli napiszesz DELETE FROM oceny; i zapomnisz na końcu dopisać WHERE id = 7, baza danych bez mrugnięcia okiem wyczyści wszystkie wiersze z całej tabeli. Dlatego zawsze przed uruchomieniem DELETE albo UPDATE wykonuj najpierw zwykłe SELECT z tym samym warunkiem WHERE.",
+            "Kiedy zobaczysz na ekranie dokładnie ten jeden rekord, który chcesz zmienić albo skasować, dopiero wtedy podmieniasz początek zapytania."
+          ],
+          "steps": [
+            {
+              "title": "Przetestuj najpierw SELECT z tym samym WHERE",
+              "desc": "To złota zasada bezpiecznej pracy na każdej bazie szkolnej i produkcyjnej.",
+              "cmd": "SELECT * FROM oceny WHERE id = 4;"
+            }
+          ]
+        }
+      ],
+      "slides": [
+        {
+          "badge": "SLAJD 1 • PO CO BAZY",
+          "title": "Relacyjna baza kontra płaski arkusz",
+          "lead": "Dzielimy dane na osobne tabele, aby nie powtarzać tych samych nazw tysiące razy.",
+          "bullets": [
+            "Redundancja oznacza zbędne powielanie informacji i łatwe pomyłki.",
+            "Osobne tabele: Uczniowie, Przedmioty, Oceny.",
+            "Zmiana nazwy przedmiotu wymaga poprawki tylko w jednym miejscu."
+          ],
+          "notes": "Wyobraź sobie dziennik całej szkoły w jednym arkuszu Excela — jedna zmiana nazwiska wymusza setki poprawek."
+        },
+        {
+          "badge": "SLAJD 2 • KLUCZ GŁÓWNY",
+          "title": "Kolumny, wiersze i Primary Key (PK)",
+          "lead": "Każdy rekord potrzebuje unikalnego numeru id niezależnego od nazwiska.",
+          "bullets": [
+            "Klucz główny PK nigdy się nie powtarza i nie może być pusty (NULL).",
+            "Wiersz to jeden konkretny obiekt lub zdarzenie (rekord).",
+            "Kolumna wymusza typ wartości (liczba, tekst, data)."
+          ],
+          "notes": "Dwóch uczniów o tym samym imieniu i nazwisku rozróżnisz wyłącznie dzięki id."
+        },
+        {
+          "badge": "SLAJD 3 • RELACJA 1:N",
+          "title": "Łączenie tabel przez klucz obcy (FK)",
+          "lead": "Jeden uczeń ma wiele ocen, więc tabela Oceny trzyma numer uczen_id.",
+          "bullets": [
+            "Klucz obcy FK wskazuje na klucz główny PK w innej tabeli.",
+            "Baza nie pozwala wpisać oceny dla nieistniejącego numeru id.",
+            "Taki porządek nazywamy integralnością referencyjną."
+          ],
+          "notes": "Podejrzyj relację w Piaskownicy SQL w zakładce 2 tego modułu."
+        },
+        {
+          "badge": "SLAJD 4 • ZAPYTANIA SELECT",
+          "title": "Podstawowa składnia języka SQL",
+          "lead": "SELECT wskazuje kolumny, FROM tabelę, WHERE warunek, a ORDER BY sortowanie.",
+          "bullets": [
+            "Napisy piszemy w apostrofach: WHERE klasa = '1A'.",
+            "Gwiazdka * wybiera wszystkie kolumny naraz.",
+            "ORDER BY ocena DESC układa wyniki od najwyższej oceny."
+          ],
+          "notes": "Przetestuj przynajmniej 3 zapytania na szkolnych tabelach w zakładce 2."
+        },
+        {
+          "badge": "SLAJD 5 • BEZPIECZNY ZAPIS",
+          "title": "Ochrona przed pomyłką przy usuwaniu danych",
+          "lead": "Polecenie DELETE bez WHERE kasuje natychmiast całą zawartość tabeli.",
+          "bullets": [
+            "Zawsze sprawdź warunek WHERE zapytaniem SELECT przed usunięciem.",
+            "Rób kopię zapasową pliku bazy SQLite przed dużymi zmianami.",
+            "Nie sklejaj danych od użytkownika bezpośrednio w tekst zapytania."
+          ],
+          "notes": "W zakładce 2 zobaczysz także ostrzeżenie, jak powstaje atak SQL Injection."
+        }
+      ],
+      "classroom": {
+        "title": "Misja Praktyczna LO-10: Szkolna kwerenda w Piaskownicy SQL",
+        "goal": "Zrozum powiązanie trzech tabel (uczniowie, przedmioty, oceny) oraz ułóż i uruchom zapytania SELECT, WHERE i ORDER BY w Piaskownicy SQL.",
+        "steps": [
+          "W zakładce 2 (Piaskownica SQL) obejrzyj podgląd trzech tabel oraz relację przez uczen_id i przedmiot_id.",
+          "Uruchom presety zapytań i napisz własne zapytanie wyciągające uczniów z klasy '1B' posortowanych alfabetycznie po nazwisku.",
+          "Wpisz wynik i odpowiedzi do poniższej karty zadania i wyślij w Google Classroom."
+        ],
+        "rubric": {
+          "3": "Wyjaśnienie roli klucza głównego PK oraz poprawne wykonanie gotowych presetów SELECT.",
+          "4": "Napisanie działającego zapytania z SELECT, WHERE i ORDER BY na tabeli uczniowie.",
+          "5": "Poprawne użycie relacji 1:N w zapytaniu JOIN z presetów oraz opis redundancji.",
+          "6": "Pełna odpowiedź z podaniem zasady bezpiecznego sprawdzania DELETE przez wcześniejsze SELECT."
+        },
+        "student_copy": "--- ZADANIE BAZY SQL (LO-10) ---\nImię i Nazwisko: [WPISZ TUTAJ]\nKlasa: [WPISZ KLASĘ]\n1. Dlaczego w bazie rozbijamy arkusz na osobne tabele z kolumną id?: [ODPOWIEDŹ]\n2. Czym różni się klucz główny (PK) od klucza obcego (FK)?: [ODPOWIEDŹ]\n3. Wklej ułożone przez Ciebie zapytanie SELECT z WHERE oraz wynik (liczbę wierszy): [ODPOWIEDŹ]\n--------------------------------"
+      },
+      "checklist": [
+        "Przeczytaj wszystkie 5 rozdziałów samouczka (redundancja, PK, relacje 1:N, SELECT/WHERE, bezpieczeństwo DELETE)",
+        "Przetestuj co najmniej 3 zapytania (w tym własne z WHERE) w Piaskownicy SQL w zakładce 2",
+        "Odblokuj odznakę SQL.CORE",
+        "Wyślij kartę odpowiedzi do Google Classroom"
+      ],
+      "checkpoint": [
+        {
+          "q": "Dlaczego klucz główny (Primary Key) nie powinien opierać się na samym nazwisku ucznia?",
+          "options": [
+            "Nazwiska mogą się powtarzać w szkole oraz mogą ulec zmianie, a klucz główny musi być zawsze unikalny i niezmienny",
+            "W języku SQL nie można sortować napisów alfabetycznie",
+            "Klucz główny musi być zawsze słowem o długości 8 liter",
+            "Baza danych akceptuje nazwiska wyłącznie pisane wielkimi literami"
+          ],
+          "correct": 0,
+          "explanation": "Klucz główny PK jednoznacznie identyfikuje każdy rekord w tabeli. Techniczny numer id gwarantuje unikalność nawet przy identycznych imionach i nazwiskach."
+        },
+        {
+          "q": "Która klauzula SQL służy do odfiltrowania wierszy według warunku, na przykład oceny >= 5?",
+          "options": [
+            "SORT BY",
+            "FILTER",
+            "WHERE",
+            "GROUP"
+          ],
+          "correct": 2,
+          "explanation": "Klauzula WHERE ogranicza zwracane wiersze do rekordów spełniających podany warunek logiczny."
+        },
+        {
+          "q": "Jakim rodzajem relacji łączymy tabelę Uczniowie z tabelą Oceny, jeśli każdy uczeń ma wiele ocen, a każda ocena należy do jednego ucznia?",
+          "options": [
+            "1:1 (jeden do jednego)",
+            "1:N (jeden do wielu)",
+            "0:0 (brak powiązania)",
+            "N:0 (wiele do zera)"
+          ],
+          "correct": 1,
+          "explanation": "Jeden rekord ucznia może być powiązany z wieloma rekordami w tabeli Oceny poprzez klucz obcy uczen_id (relacja 1:N)."
+        }
+      ]
     }
   },
   "tech": {
@@ -5159,6 +6003,674 @@
           "explanation": "Bitowa koniunkcja n & 1 zeruje wszystkie starsze bity i zwraca 1 wyłącznie wtedy, gdy ostatni bit liczby (waga 1) jest zapalony."
         }
       ]
+    },
+    "mod-files": {
+      "num": "08",
+      "icon": "📂",
+      "theme": "theme-files",
+      "brand": "DATA.IO",
+      "tag": "PLIKI, CSV, JSON & ETL",
+      "title": "Przetwarzanie danych masowych: CSV, JSON i potoki ETL w Pythonie",
+      "subtitle": "csv.DictReader/DictWriter, serializacja JSON, pathlib.Path, UTF-8 bez BOM i budowa odpornych parserów",
+      "desc": "Praca na surowych plikach logów i eksportach bazodanowych w blokach inżynierskich: od brudnego CSV do czystego raportu JSON.",
+      "duration": "2h blokowe (Blok 20 Technikum)",
+      "xp": 50,
+      "blackboard": "W skryptach produkcyjnych czytasz CSV przez csv.DictReader z encoding=\"utf-8-sig\" i walidujesz każdy wiersz przed zapisem JSON.",
+      "textbook": [
+        {
+          "id": "files-tech-1",
+          "kicker": "Rozdział 01",
+          "title": "Kodowanie UTF-8, pułapka BOM w Excelu i nowoczesne ścieżki pathlib",
+          "lead": "Gdy przerabiam w technikum blok 20, pierwszym zderzeniem z rzeczywistością bywa niewidoczny znacznik BOM na początku pierwszego klucza po eksporcie z Excela. Zamiast kolumny \"id\" skrypt dostaje \"\\ufeffid\" i wywala się z KeyError.",
+          "body": [
+            "Rozwiązaniem w Pythonie jest podanie encoding=\"utf-8-sig\" przy otwieraniu plików pochodzących z arkuszy biurowych: automatycznie zjada ewentualny bajtowy nagłówek BOM na początku pliku, zachowując jednocześnie pełne wsparcie polskich znaków UTF-8.",
+            "Drugą dobrą praktyką jest porzucenie sklejania ścieżek ukośnikami w zwykłych napisach na rzecz klasy Path z modułu pathlib. Zapis Path(\"dane\") / \"logi.csv\" działa identycznie pod Windows, Linuxem i w kontenerze Docker."
+          ],
+          "steps": [
+            {
+              "title": "Zbuduj bezpieczną ścieżkę przez pathlib.Path",
+              "desc": "Przed otwierciem pliku sprawdź jego istnienie metodą .exists(), żeby zwrócić czytelny komunikat zamiast surowego wyjątku.",
+              "cmd": "from pathlib import Path\nplik = Path(\"raporty\") / \"logi.csv\"\nif plik.exists():\n    print(\"Rozmiar:\", plik.stat().st_size, \"B\")"
+            }
+          ],
+          "table": {
+            "title": "Parametry kodowania przy I/O w Pythonie",
+            "headers": ["Kodowanie", "Kiedy stosujesz", "Efekt"],
+            "rows": [
+              ["utf-8", "Pliki z Linuxa, API, JSON", "Czyste Unicode bez dodatkowego nagłówka"],
+              ["utf-8-sig", "Eksporty CSV z Microsoft Excel", "Automatycznie usuwa prefiks \\ufeff (BOM)"],
+              ["cp1250", "Stare programy księgowe z Windows", "Odczyt archiwów przed konwersją do UTF-8"]
+            ]
+          }
+        },
+        {
+          "id": "files-tech-2",
+          "kicker": "Rozdział 02",
+          "title": "csv.DictReader i csv.DictWriter zamiast indeksów [0], [1], [2]",
+          "lead": "Odwoływanie się do wiersza CSV przez sztywny numer wiersz[3] przypomina stare VLOOKUP z Excela: wystarczy, że ktoś dołoży kolumnę w środku pliku i cały skrypt liczy złą kolumnę bez żadnego błędu.",
+          "body": [
+            "Klasa csv.DictReader zamienia pierwszy wiersz pliku na klucze słownika dla każdego kolejnego rekordu. Zamiast zgadywać, pod którym numerem leży adres IP albo status HTTP, piszesz wprost wiersz[\"status\"] lub bezpieczne wiersz.get(\"status\", \"UNKNOWN\").",
+            "Przy zapisie wyniku używasz csv.DictWriter z parametrem newline=\"\" przy open(). Brak newline=\"\" w systemie Windows powoduje wstawianie pustego wiersza po każdym rekordzie."
+          ],
+          "steps": [
+            {
+              "title": "Przetwórz eksport używając nagłówków jako kluczy",
+              "desc": "Zauważ podanie delimiter=\";\" dla polskich arkuszy oraz newline=\"\" dla czytnika i pisarza CSV.",
+              "cmd": "import csv\nwith open(\"logi.csv\", encoding=\"utf-8-sig\", newline=\"\") as f:\n    for r in csv.DictReader(f, delimiter=\";\"):\n        if r.get(\"kod\") == \"500\":\n            print(r.get(\"endpoint\"))"
+            }
+          ],
+          "troubleshoot": "Jeśli mimo użycia DictReader klucz nazywa się \"id \" ze spacją na końcu, wyczyść listę reader.fieldnames = [c.strip() for c in reader.fieldnames] zaraz po utworzeniu obiektu."
+        },
+        {
+          "id": "files-tech-3",
+          "kicker": "Rozdział 03",
+          "title": "JSON w integracjach: json.loads, json.dumps i obsługa błędnych payloadów",
+          "lead": "W technikum zapisujemy JSON na dysk, ale przede wszystkim odbieramy go z API i parsujemy w pamięci skryptu. Dlatego musisz rozróżniać load od loads oraz dump od dumps.",
+          "body": [
+            "Końcówka \"s\" (string) oznacza operację na napisie w pamięci RAM: json.loads(tekst) zmienia surowy napis JSON na słownik albo listę Pythona, a json.dumps(obiekt) zamienia strukturę Pythona w tekst JSON gotowy do wysłania przez HTTP.",
+            "Wersje bez \"s\" (json.load i json.dump) przyjmują bezpośrednio otwarty uchwyt pliku f z bloku with open(). Pamiętaj też, że obiekt date albo set z Pythona domyślnie wywoła TypeError przy serializacji do JSON i trzeba wcześniej rzutować go na str lub list."
+          ],
+          "steps": [
+            {
+              "title": "Zawsze łap json.JSONDecodeError na wejściu z sieci",
+              "desc": "Zewnętrzny plik albo odpowiedź API potrafi przyjść ucięta lub jako strona błędu HTML.",
+              "cmd": "import json\ntry:\n    dane = json.loads(surowy_tekst)\nexcept json.JSONDecodeError as e:\n    print(\"Uszkodzony JSON:\", e)"
+            }
+          ]
+        },
+        {
+          "id": "files-tech-4",
+          "kicker": "Rozdział 04",
+          "title": "Potok ETL w skryptach: Extract, Transform, Load na brudnych danych",
+          "lead": "Prawie każde narzędzie analityczne w firmie składa się z trzech prostych etapów: wyjmij dane ze źródła (Extract), wyczyść i przefiltruj (Transform), zapisz wynik do docelowego formatu (Load).",
+          "body": [
+            "W pracowni biorę surowy plik CSV z podwójnymi spacjami, pustymi polami i błędnymi liczbami, a następnie przepuszczam go przez funkcję czyszczącą. Każda linia z zepsutym typem liczbowym trafia w try/except do licznika odrzuconych rekordów, dzięki czemu pojedynczy śmieć na wierszu 420 nie zatrzymuje przetwarzania 10 000 poprawnych logów.",
+            "Po oczyszczeniu i odfiltrowaniu rekordy zapisujesz jako uporządkowany plik JSON gotowy do dalszego raportowania albo wrzucenia do bazy SQLite."
+          ],
+          "steps": [
+            {
+              "title": "Przetestuj konwerter CSV na JSON w zakładce 2",
+              "desc": "Wczytaj preset „Logi i cennik z usterkami”, ustaw separator i sprawdź podgląd wyjściowego kodu Python ETL."
+            }
+          ],
+          "callout": "Dobry skrypt ETL zawsze wypisuje krótkie podsumowanie na końcu pracy: ile rekordów przeczytał, ile przeszło walidację i ile odrzucił do logu błędów."
+        },
+        {
+          "id": "files-tech-5",
+          "kicker": "Rozdział 05",
+          "title": "Wydajność pamięciowa przy dużych plikach: iteracja zamiast read()",
+          "lead": "Wywołanie f.read() lub f.readlines() na pliku logów o wadze 2 GB potrafi w kilka sekund zapełnić cały RAM w kontenerze albo Google Colabie.",
+          "body": [
+            "Plik otwarty przez open() jest w Pythonie generatorem strumieniowym. Zwykła pętla for linia in f pobiera z dysku tylko jedną linijkę naraz i zwalnia ją zaraz po przejściu do następnej, dzięki czemu zużycie pamięci pozostaje bliskie kilku megabajtom nawet przy gigabajtowych logach serwera.",
+            "Z tego samego powodu w projektach inżynierskich unikamy ładowania całego pliku CSV do pamięci przez list(reader), jeśli wystarczy policzyć sumę lub przefiltrować konkretne błędy na bieżąco w locie."
+          ],
+          "steps": [
+            {
+              "title": "Przetwarzaj wielkie logi linijka po linijce",
+              "desc": "Używaj strumieniowego czytania for r in reader, zamiast budować zbędną kopię całej listy w RAM.",
+              "cmd": "bledy = 0\nwith open(\"access.log\", encoding=\"utf-8\") as f:\n    for linia in f:\n        if \" 502 \" in linia:\n            bledy += 1"
+            }
+          ]
+        }
+      ],
+      "slides": [
+        {
+          "badge": "SLAJD 1 • ENCODING & PATHLIB",
+          "title": "UTF-8-SIG i ścieżki niezależne od systemu",
+          "lead": "Eksporty z Excela kryją prefiks BOM, a ukośniki w napisach psują przenośność między Windows i Linuxem.",
+          "bullets": [
+            "encoding=\"utf-8-sig\" automatycznie usuwa ukryty znak \\ufeff.",
+            "from pathlib import Path łączy katalogi operatorem / na każdym OS.",
+            "Sprawdzaj plik.exists() przed próbą otwarcia."
+          ],
+          "notes": "Wskazówka inżynierska: brak \\ufeff widać dopiero przy repr(klucz) albo błędzie KeyError."
+        },
+        {
+          "badge": "SLAJD 2 • DICTREADER",
+          "title": "csv.DictReader i newline=\"\"",
+          "lead": "Odwołuj się po nazwie kolumny ze słownika, nigdy po kruchym indeksie numerycznym.",
+          "bullets": [
+            "r[\"status\"] przeżywa zmianę kolejności kolumn w pliku źródłowym.",
+            "Zawsze przekazuj newline=\"\" do open() przy module csv.",
+            "Czyść spacje z nagłówków przez .strip()."
+          ],
+          "notes": "W laboratorium modułu 08 generujesz gotowy kod oparty właśnie na csv.DictReader."
+        },
+        {
+          "badge": "SLAJD 3 • JSON LOADS / DUMPS",
+          "title": "Serializacja i JSONDecodeError",
+          "lead": "Funkcje z literą s operują na stringach z API, a wersje bez s zapisują bezpośrednio do pliku.",
+          "bullets": [
+            "json.loads(text) i json.dumps(obj, ensure_ascii=False, indent=2).",
+            "Zawsze otaczaj parsowanie wejścia z zewnątrz blokiem try/except JSONDecodeError.",
+            "Zbiory set() przed zrzutem do JSON rzutuj na list()."
+          ],
+          "notes": "Zwróć uwagę na podwójne cudzysłowy oraz brak przecinka po ostatnim elemencie w JSON."
+        },
+        {
+          "badge": "SLAJD 4 • POTOKI ETL",
+          "title": "Extract, Transform, Load na brudnych logach",
+          "lead": "Jeden zepsuty wiersz powinien trafić do raportu odrzuconych rekordów i pozwolić programowi iść dalej.",
+          "bullets": [
+            "Wyczyść białe znaki (.strip()) i rzutuj liczby w try/except ValueError.",
+            "Zliczaj statystyki: wczytane, poprawne, odrzucone.",
+            "Zapisz czysty wynik jako CSV lub ustrukturyzowany JSON."
+          ],
+          "notes": "Przetestuj konwersję i walidację w zakładce Laboratorium."
+        },
+        {
+          "badge": "SLAJD 5 • STRUMIENIOWE I/O",
+          "title": "Czytanie gigabajtowych logów bez zapychania RAM",
+          "lead": "Pętla for linia in f streamuje plik po jednej linijce zamiast wrzucać wszystko przez .read().",
+          "bullets": [
+            "Unikaj .readlines() i list(reader) na wielkich plikach.",
+            "Stałe zużycie pamięci RAM O(1) przy liniowym przejściu pliku.",
+            "Zapisuj wynik paczkami lub bezpośrednio do nowego strumienia wyjściowego."
+          ],
+          "notes": "Na serwerze produkcyjnym niekontrolowane .read() potrafi ubić usługę błędem OOM (Out of Memory)."
+        }
+      ],
+      "classroom": {
+        "title": "Misja Inżynierska TECH-08: Budowa potoku ETL (CSV -> Walidacja -> JSON)",
+        "goal": "Przekształć zautomatyzowany zrzut CSV z polskimi znakami i uszkodzonym wierszem na czysty plik JSON z wykorzystaniem csv.DictReader oraz obsługi wyjątków.",
+        "steps": [
+          "W zakładce 2 wczytaj preset „Logi usług (średnik)” i przetestuj podgląd wyjściowego JSON.",
+          "Dodaj własny rekord testowy w polu CSV i wygeneruj szkielet kodu Pythona z csv.DictReader.",
+          "W Google Colab (lub lokalnie) dopisz try/except ValueError pomijający uszkodzony wiersz oraz zliczający poprawne rekordy, po czym odeślij raport."
+        ],
+        "rubric": {
+          "3": "Prawidłowe użycie csv.DictReader z encoding='utf-8-sig' i wyeksportowanie danych w konwerterze.",
+          "4": "Poprawna serializacja json.dumps z ensure_ascii=False i obsługa ścieżek przez pathlib.Path.",
+          "5": "Odporny potok ETL omijający błędne rekordy w try/except ze zliczeniem statystyk.",
+          "6": "Strumieniowy odczyt bez .readlines(), pełne raportowanie błędnych linii i analiza wydajności RAM."
+        },
+        "student_copy": "--- RAPORT ETL TECH-08 (COLAB) ---\nImię i Nazwisko: [WPISZ TUTAJ]\nKlasa: [WPISZ KLASĘ]\n1. Po co przy plikach z Excela stosujemy encoding='utf-8-sig' zamiast zwykłego 'utf-8'?: [ODPOWIEDŹ]\n2. Czym różni się json.loads() od json.load()?: [ODPOWIEDŹ]\n3. Wklej fragment swojego potoku Pythona obsługującego błędny wiersz CSV + JSON wynikowy: [ODPOWIEDŹ]\n------------------------------------"
+      },
+      "checklist": [
+        "Przeczytaj wszystkie 5 rozdziałów technicznych (utf-8-sig/pathlib, DictReader, JSON, ETL, strumieniowe I/O)",
+        "Przetestuj konwersję brudnego CSV na JSON w zakładce 2 oraz wygeneruj kod Pythona",
+        "Odblokuj odznakę DATA.IO",
+        "Wyślij raport zadania do Google Classroom"
+      ],
+      "checkpoint": [
+        {
+          "q": "Jakie działanie wykonuje encoding=\"utf-8-sig\" przy wczytywaniu pliku CSV zapisanego wcześniej przez polski Microsoft Excel?",
+          "options": [
+            "Konwertuje wszystkie liczby na wartości szesnastkowe",
+            "Automatycznie usuwa niewidoczny znacznik BOM (\\ufeff) z początku pierwszego nagłówka",
+            "Szyfruje zawartość pliku podpisem cyfrowym",
+            "Zmienia przecinki na tabulatory w całym arkuszu"
+          ],
+          "correct": 1,
+          "explanation": "Excel dodaje do eksportów UTF-8 trzybajtowy prefiks BOM. Parametr utf-8-sig usuwa go przy odczycie, zapobiegając błędowi KeyError na pierwszej kolumnie."
+        },
+        {
+          "q": "Do czego służy parametr newline=\"\" przekazywany do funkcji open() przy pracy z modułem csv w Pythonie?",
+          "options": [
+            "Kasuje puste kolumny na końcu tabeli",
+            "Zapobiega wstawianiu zbędnych pustych wierszy między rekordami przez obsługę końców linii w module csv",
+            "Wymusza sortowanie alfabetyczne pliku wynikowego",
+            "Włącza zapis binarny pliku"
+          ],
+          "correct": 1,
+          "explanation": "Dokumentacja Pythona wymaga newline=\"\" przy otwieraniu plików dla csv.reader i csv.writer, żeby moduł sam poprawnie zarządzał znakami \\r\\n."
+        },
+        {
+          "q": "Czym różni się json.loads(data) od json.load(f)?",
+          "options": [
+            "json.loads() obsługuje wyłącznie liczby, a json.load() napisy",
+            "json.loads() parsuje napis tekstowy JSON w pamięci, a json.load() czyta bezpośrednio z otwartego obiektu pliku",
+            "json.loads() zapisuje plik na dysk, a json.load() go usuwa",
+            "Obie nazwy są przestarzałymi aliasami tej samej funkcji"
+          ],
+          "correct": 1,
+          "explanation": "Litera s oznacza string: loads/dumps pracują na napisach tekstowych (np. z żądania HTTP), a load/dump bezpośrednio na strumieniu plikowym."
+        }
+      ]
+    },
+    "mod-net": {
+      "num": "09",
+      "icon": "🌐",
+      "theme": "theme-net",
+      "brand": "NET.OSINT",
+      "tag": "SIECI, OSINT & PRYWATNOŚĆ",
+      "title": "Diagnostyka sieci, OSINT, prywatność (Pi-hole, VPN, TOR) i CMS/LMS",
+      "subtitle": "TCP/IP, rekordy DNS, Google Dorking, Browser Fingerprinting oraz bezpieczeństwo platform webowych",
+      "desc": "Praktyczny rekonesans źródeł jawnych (blok 21), mechanizmy prywatności i filtrowania DNS (blok 22) oraz administracja CMS/LMS (blok 25).",
+      "duration": "4h blokowe (Bloki 21, 22, 25 Technikum)",
+      "xp": 60,
+      "blackboard": "OSINT to wyłącznie legalna analiza publicznych śladów. Tryb Incognito czyści lokalną historię i ciasteczka po zamknięciu karty, przy czym nadal ujawnia adres IP oraz Browser Fingerprint.",
+      "textbook": [
+        {
+          "id": "net-tech-1",
+          "kicker": "Rozdział 01",
+          "title": "Stos TCP/IP, rekordy DNS (A, MX, TXT) i diagnostyka z terminala",
+          "lead": "Kiedy na zajęciach w technikum aplikacja przestaje działać, sprawdzam po kolei trzy warstwy zamiast przeładowywać stronę dziesięć razy: czy mamy sieć (ping), gdzie giną pakiety po drodze (traceroute) i co odpowiada sam serwer (curl -I).",
+          "body": [
+            "Zanim powstanie połączenie TCP lub szyfrowana sesja TLS (HTTPS), system odpytuje serwer DNS. Rekord A zwraca adres IPv4 serwera WWW, AAAA zwraca adres IPv6, MX wskazuje serwery pocztowe domeny, a rekordy TXT przechowują wpisy uwierzytelniające pocztę takie jak SPF i DMARC.",
+            "Polecenie curl -I wysyła szybkie żądanie HEAD i pokazuje nagłówki odpowiedzi HTTP: kod 200 OK, przekierowanie 301, błąd 404 lub 502 Bad Gateway."
+          ],
+          "steps": [
+            {
+              "title": "Uruchom diagnostykę DNS i nagłówków w laboratorium (zakładka 2)",
+              "desc": "Wykonaj testowy trace dla domeny szkolnej i zobacz rekordy A, MX, TXT oraz czas odpowiedzi.",
+              "cmd": "ping -c 4 infotech.edu.pl\ncurl -I https://infotech.edu.pl"
+            }
+          ],
+          "table": {
+            "title": "Najważniejsze rekordy DNS w pracy administratora",
+            "headers": ["Rekord", "Znaczenie", "Przykładowa wartość"],
+            "rows": [
+              ["A", "Adres IPv4 hosta WWW", "192.0.2.45"],
+              ["AAAA", "Adres IPv6 hosta", "2001:db8::1"],
+              ["MX", "Serwer poczty przychodzącej", "10 mail.domena.pl"],
+              ["TXT", "Rekordy weryfikacji SPF/DMARC/DNS", "\"v=spf1 include:_spf.google.com ~all\""]
+            ]
+          }
+        },
+        {
+          "id": "net-tech-2",
+          "kicker": "Rozdział 02",
+          "title": "Biały wywiad (OSINT): Google Dorking, whois, Shodan i HIBP",
+          "lead": "Podczas audytów bezpieczeństwa połowa cennych informacji o infrastrukturze firmy leży jawnie w wyszukiwarkach albo rejestrach domen. Właśnie tym zajmuje się biały wywiad (Open Source Intelligence).",
+          "body": [
+            "Operatorzy wyszukiwarki zwani Google Dorks pozwalają precyzyjnie przeszukać indeksy publiczne: site:domena.pl zawęża obszar do konkretnego serwera, filetype:csv lub filetype:pdf wyłapuje udostępnione pliki, a inurl:admin albo intitle:\"index of\" szuka otwartych katalogów.",
+            "Narzędzie whois ujawnia rejestratora domeny i datę wygaśnięcia certyfikatu domenowego, HaveIBeenPwned (HIBP) sprawdza wycieki haseł po adresie e-mail lub skrócie SHA-1, a wyszukiwarka Shodan indeksuje publicznie widoczne porty i banery usług (np. otwarte kamery lub niezabezpieczone bazy na porcie 6379)."
+          ],
+          "steps": [
+            {
+              "title": "Ułóż bezpieczne zapytanie w Konstruktorze OSINT (zakładka 2)",
+              "desc": "Przetestuj łączenie operatorów site:, filetype: i intitle: w symulowanym audycie szkolnej domeny treningowej."
+            }
+          ],
+          "callout": "Zasada zawodowa etycznego hakera i administratora: analiza pasywna (OSINT) w wyszukiwarkach jest legalna, natomiast próba logowania bez upoważnienia do znalezionego panelu administracyjnego albo masowe skanowanie cudzych portów bez pisemnej zgody stanowi przestępstwo (art. 267 k.k.)."
+        },
+        {
+          "id": "net-tech-3",
+          "kicker": "Rozdział 03",
+          "title": "Śledzenie zaawansowane: Browser Fingerprinting, Canvas i WebRTC",
+          "lead": "Uczniowie często pytają, czy wtyczka blokująca cookies załatwia sprawę anonimowości. Niestety dla większości skryptów analitycznych usunięcie ciasteczek to dopiero pierwsza przeszkoda.",
+          "body": [
+            "Mechanizm Browser Fingerprinting odpytuje przez JavaScript kilkanaście cech przeglądarki naraz: ciąg User-Agent, rozdzielczość ekranu, liczbę wątków procesora (hardwareConcurrency), zainstalowane czcionki oraz sposób, w jaki karta graficzna rysuje niewidoczny obrazek Canvas. Złożenie tych cech w hash daje unikalny podpis użytkownika z ponad 90% dokładnością.",
+            "Dodatkowo protokół WebRTC używany przez komunikatory wideo potrafi ujawnić lokalny albo prawdziwy adres IP sieci nawet wtedy, gdy ruch przeglądarki płynie przez prosty serwer proxy."
+          ],
+          "steps": [
+            {
+              "title": "Przeskanuj własną przeglądarkę w zakładce 2",
+              "desc": "Zobacz na żywo wartości User-Agent, strefy czasowej, rozmiaru ekranu i języka, które Twoja przeglądarka wysyła bez zapisywania ciasteczek."
+            }
+          ]
+        },
+        {
+          "id": "net-tech-4",
+          "kicker": "Rozdział 04",
+          "title": "Ochrona prywatności: VPN, własny filtr DNS (Pi-hole / DoH) i sieć TOR",
+          "lead": "Kiedy wybierasz narzędzie ochrony prywatności, zawsze zadaj najpierw pytanie: przed kim dokładnie chcesz ukryć ruch? Innego narzędzia wymaga publiczne Wi-Fi w pociągu, a innego blokowanie telemetrii w domu.",
+          "body": [
+            "Wirtualna sieć prywatna (VPN) tworzy szyfrowany tunel między Twoim urządzeniem a serwerem VPN. Dostawca Wi-Fi ani lokalny operator widzą wtedy wyłącznie zaszyfrowany tunel, natomiast zaufanie przenosisz na samego operatora VPN, który nadal może logować ruch przy słabej polityce prywatności.",
+            "Lokalny serwer DNS taki jak Pi-hole w sieci domowej przechwytuje zapytania o domeny reklamowe oraz trackerów zanim opuszczą mieszkanie i zwraca adres 0.0.0.0. Z kolei DNS-over-HTTPS (DoH) szyfruje same pytania DNS przed podsłuchem dostawcy. Najsilniejsze rozproszenie tożsamości daje sieć TOR (trasowanie cebulowe przez trzy kolejne węzły), kosztem zauważalnie wyższych opóźnień."
+          ],
+          "steps": [
+            {
+              "title": "Dobierz technologię do konkretnego zagrożenia",
+              "desc": "Publiczne Wi-Fi -> sprawdzony VPN z audytem no-logs; domowa blokada reklam i telemetrii -> Pi-hole; maksymalna anonimowość źródła -> TOR."
+            }
+          ]
+        },
+        {
+          "id": "net-tech-5",
+          "kicker": "Rozdział 05",
+          "title": "Systemy CMS/LMS (WordPress, Moodle, Ghost) i higiena wdrożeń",
+          "lead": "W bloku 25 stawiamy lub konfigurujemy platformy do publikacji treści (CMS) oraz prowadzenia kursów (LMS). Z punktu widzenia bezpieczeństwa gotowy system CMS jest jak samochód: bez regularnych przeglądów wtyczek łatwo staje się otwartą bramą.",
+          "body": [
+            "W panelach WordPressa lub Moodle pilnuj twardej separacji kont: konto administracyjne służy wyłącznie do aktualizacji i instalacji, a codzienne wpisy publikujesz z konta o roli Redaktor (Editor). Wymuszaj uwierzytelnianie dwuskładnikowe (2FA) dla każdego dostępu do zaplecza.",
+            "Przed oddaniem projektu grupowego wyłącz indeksowanie plików konfiguracyjnych oraz katalogów z kopiami zapasowymi (np. /backup.zip, /.git/), bo dokładnie ich szukają automatyczne boty oraz zapytania Google Dorks."
+          ],
+          "steps": [
+            {
+              "title": "Wykonaj checklistę przed publikacją CMS/LMS",
+              "desc": "Zmień domyślny login admin na indywidualny, włącz 2FA, zaktualizuj wtyczki i usuń archiwa instalacyjne z katalogu głównego."
+            }
+          ]
+        }
+      ],
+      "slides": [
+        {
+          "badge": "SLAJD 1 • TCP/IP I DNS",
+          "title": "Diagnostyka sieci: ping, traceroute, curl i DNS",
+          "lead": "Rekordy A, AAAA, MX oraz TXT (SPF/DMARC) odpowiadają za ruch WWW i wiarygodność poczty.",
+          "bullets": [
+            "ping sprawdza osiągalność IP i opóźnienie RTT w milisekundach.",
+            "traceroute pokazuje trasę przez kolejne routery po drodze.",
+            "curl -I pobiera same nagłówki odpowiedzi HTTP bez treści HTML."
+          ],
+          "notes": "W zakładce Laboratorium wykonasz symulowany test DNS/HTTP dla domeny szkolnej."
+        },
+        {
+          "badge": "SLAJD 2 • OSINT",
+          "title": "Biały wywiad: Google Dorking, whois, Shodan i HIBP",
+          "lead": "Pasywne wyszukiwanie publicznie zindeksowanych zasobów wykrywa wycieki przed atakiem przestępców.",
+          "bullets": [
+            "site:, filetype:, inurl: oraz intitle:\"index of\" zawężają wyszukiwanie.",
+            "whois i Shodan pokazują publiczną powierzchnię ataku domeny i usług.",
+            "Analiza pasywna jest legalna; logowanie bez zgody łamie art. 267 k.k."
+          ],
+          "notes": "Przetestuj bezpieczny konstruktor Google Dorks w zakładce 2."
+        },
+        {
+          "badge": "SLAJD 3 • FINGERPRINTING",
+          "title": "Śledzenie bez ciasteczek: Canvas, User-Agent, WebRTC",
+          "lead": "Złożenie cech sprzętowych i programowych tworzy unikalny podpis przeglądarki.",
+          "bullets": [
+            "User-Agent, rozdzielczość, wątki CPU i strefa czasowa są widoczne w każdym żądaniu.",
+            "Canvas Fingerprinting bada różnice renderowania grafiki przez GPU.",
+            "WebRTC potrafi ujawnić lokalne IP nawet za prostym proxy."
+          ],
+          "notes": "Kliknij skan śladu przeglądarki w Laboratorium i oceń unikalność swojego profilu."
+        },
+        {
+          "badge": "SLAJD 4 • VPN, PI-HOLE, TOR",
+          "title": "Architektura prywatności i filtrowania DNS",
+          "lead": "Każde narzędzie rozwiązuje inny problem: szyfrowanie trasy, blokadę telemetrii albo ukrycie trasy.",
+          "bullets": [
+            "VPN przenosi zaufanie z lokalnego Wi-Fi na operatora tunelu.",
+            "Pi-hole blokuje domeny śledzące dla całej sieci na poziomie DNS (sinkhole 0.0.0.0).",
+            "TOR szyfruje ruch warstwowo przez 3 losowe węzły w zamian za wyższy ping."
+          ],
+          "notes": "Dobry administrator potrafi uzasadnić wybór między VPN, DoH i Pi-hole."
+        },
+        {
+          "badge": "SLAJD 5 • CMS/LMS SECURITY",
+          "title": "Higiena WordPress, Moodle i Ghost",
+          "lead": "Najczęstszy wektor przejęcia szkolnych portali to nieaktualne wtyczki i publiczne pliki kopii zapasowych.",
+          "bullets": [
+            "Separacja ról: nie pisz artykułów z konta Administratora.",
+            "Obowiązkowe 2FA i blokada dostępu do /.git/, /.env i /backup.zip.",
+            "Regularne aktualizacje rdzenia i wtyczek CMS."
+          ],
+          "notes": "Przejdź do Laboratorium i sprawdź symulację nadmiarowych plików na serwerze."
+        }
+      ],
+      "classroom": {
+        "title": "Misja Inżynierska TECH-09: Audyt OSINT i Śladu Przeglądarki",
+        "goal": "Przeprowadź analizę rekordów DNS, sprawdź ekspozycję własnej przeglądarki w Audytorze Fingerprint i ułóż precyzyjne zapytania OSINT do wykrywania zbędnych publicznych plików.",
+        "steps": [
+          "W zakładce 2 uruchom skan „Skanuj ślad mojej przeglądarki” oraz test „Symulacja DNS & HTTP”.",
+          "W Konstruktorze Google Dorks wybierz scenariusz audytu wystawionych plików (filetype:csv lub filetype:env) na domenie treningowej.",
+          "Uzupełnij poniższą kartę raportu z analizą roli VPN vs Pi-hole i wyślij w Google Classroom."
+        ],
+        "rubric": {
+          "3": "Wykonanie skanu przeglądarki i wyjaśnienie różnicy między rekordem DNS A, MX i TXT.",
+          "4": "Poprawne użycie operatorów Google Dorks oraz opis ograniczeń trybu prywatnego wobec Fingerprinting.",
+          "5": "Świadome rozróżnienie zagrożeń adresowanych przez VPN, Pi-hole i TOR oraz zasady etyki OSINT.",
+          "6": "Pełny raport audytu uwzględniający art. 267 k.k. i listę zabezpieczeń wdrożenia WordPress/Moodle."
+        },
+        "student_copy": "--- RAPORT OSINT & SIEĆ (TECH-09) ---\nImię i Nazwisko: [WPISZ TUTAJ]\nKlasa: [WPISZ KLASĘ]\n1. Jaki jest wynik Twojego User-Agent, rozdzielczości i strefy czasowej ze skanera?: [ODPOWIEDŹ]\n2. Czym różni się rola serwera Pi-hole od tunelu VPN?: [ODPOWIEDŹ]\n3. Podaj ułożony Google Dork do wykrycia publicznych plików CSV i wskaż granicę legalności OSINT: [ODPOWIEDŹ]\n--------------------------------------"
+      },
+      "checklist": [
+        "Przeczytaj wszystkie 5 rozdziałów technicznych (TCP/IP & DNS, OSINT, Fingerprinting, VPN/Pi-hole/TOR, CMS/LMS)",
+        "Wykonaj skan Fingerprinting, test DNS oraz zbuduj zapytanie OSINT w zakładce 2",
+        "Odblokuj odznakę NET.OSINT",
+        "Wyślij kartę raportu do Google Classroom"
+      ],
+      "checkpoint": [
+        {
+          "q": "Który rekord DNS wskazuje serwer obsługujący pocztę przychodzącą dla danej domeny?",
+          "options": [
+            "Rekord AAAA",
+            "Rekord MX",
+            "Rekord CNAME dla WWW",
+            "Rekord PTR"
+          ],
+          "correct": 1,
+          "explanation": "Rekord MX (Mail Exchange) definiuje priorytety oraz adresy serwerów odbierających pocztę e-mail w domenie."
+        },
+        {
+          "q": "Dlaczego lokalny filtr DNS taki jak Pi-hole zatrzymuje reklamy i skrypty śledzące na wszystkich urządzeniach w domu?",
+          "options": [
+            "Instaluje wtyczkę w każdej przeglądarce po sieci Wi-Fi",
+            "Przechwytuje zapytania o znane domeny śledzące na etapie DNS i zwraca adres zerowy zamiast prawdziwego IP",
+            "Szyfruje cały ruch przez trzy losowe węzły jak sieć TOR",
+            "Usuwa karty graficzne ze skanowania Canvas"
+          ],
+          "correct": 1,
+          "explanation": "Pi-hole pełni rolę DNS sinkhole: zanim urządzenie połączy się z serwerem śledzącym, otrzymuje odpowiedź 0.0.0.0 i połączenie nie dochodzi do skutku."
+        },
+        {
+          "q": "Kiedy analiza OSINT w wyszukiwarce przestaje być legalnym rekonesansem i narusza prawo?",
+          "options": [
+            "Gdy sprawdzasz rekord whois lub dostępność strony przez curl -I",
+            "Gdy weryfikujesz swój własny e-mail w serwisie HaveIBeenPwned",
+            "Gdy po znalezieniu cudzego panelu logowania próbujesz zgadywać hasła lub omijasz zabezpieczenia bez zgody właściciela",
+            "Gdy używasz operatora site:gov.pl w wyszukiwarce"
+          ],
+          "correct": 2,
+          "explanation": "Przeglądanie publicznych indeksów mieści się w białym wywiadzie, natomiast nieuprawnione uzyskiwanie dostępu do systemu informatycznego podlega pod art. 267 Kodeksu karnego."
+        }
+      ]
+    },
+    "mod-sql": {
+      "num": "10",
+      "icon": "🗄️",
+      "theme": "theme-sql",
+      "brand": "SQL.CORE",
+      "tag": "RELACYJNE BAZY & SQLITE",
+      "title": "Projektowanie baz danych, DDL/DML, JOIN i bezpieczeństwo SQL",
+      "subtitle": "Klucze PK/FK, normalizacja 3NF, CREATE TABLE, kwerendy SELECT/JOIN/GROUP BY oraz obrona przed SQL Injection",
+      "desc": "Pełny cykl od diagramu relacji 1:N przez polecenia SQLite (bloki 23–24) aż po agregacje JOIN i bezpieczne parametryzowane zapytania.",
+      "duration": "4h blokowe (Bloki 23–24 Technikum i Klasa 2 SQL)",
+      "xp": 60,
+      "blackboard": "Zasada bezpieczeństwa w bazach: nigdy nie sklejaj danych od użytkownika przez f-string w SQL. Używaj wyłącznie zapytań parametryzowanych (?).",
+      "textbook": [
+        {
+          "id": "sql-tech-1",
+          "kicker": "Rozdział 01",
+          "title": "Model relacyjny, klucze PK/FK i normalizacja do 3NF w pigułce",
+          "lead": "Kiedy na zajęciach sprawdzam pierwsze schematy baz uczniów, niemal każdy próbuje upchnąć wszystkie kolumny do jednej tabeli. Dopiero gdy trzeba zmienić nazwę wychowawcy albo dodać pięć przedmiotów naraz, widać sens normalizacji.",
+          "body": [
+            "Klucz główny (PK) jednoznacznie identyfikuje rekord w tabeli, a klucz obcy (FK) wymusza powiązanie z istniejącym rekordem innej tabeli (więzy integralności referencyjnej). W relacji jeden-do-wielu (1:N) klucz obcy zawsze stawiamy po stronie \"wielu\", czyli na przykład uczen_id leży w tabeli oceny.",
+            "Przy relacji wiele-do-wielu (M:N), na przykład uczeń zapisuje się na wiele kół zainteresowań i każde koło ma wielu uczniów, musimy utworzyć trzecią tabelę pośredniczącą z dwoma kluczami obcymi. Trzy kolejne postacie normalne (1NF, 2NF, 3NF) pilnują odpowiednio: atomowych wartości (jedna komórka zawiera jedną wartość, nigdy listy oddzielanej przecinkami), zależności od całego klucza i braku zależności przechodnich między zwykłymi kolumnami."
+          ],
+          "steps": [
+            {
+              "title": "Sprawdź relację trzech tabel w Piaskownicy SQL (zakładka 2)",
+              "desc": "Tabela oceny spina kolumnami uczen_id oraz przedmiot_id dane ze słowników uczniowie i przedmioty."
+            }
+          ],
+          "table": {
+            "title": "Ściągawka relacji i postaci normalnych",
+            "headers": ["Zasada", "Błąd projektowy", "Poprawne rozwiązanie"],
+            "rows": [
+              ["1NF (atomowość)", "Kolumna telefony: \"501..., 602...\"", "Osobny wiersz na każdy numer telefonu"],
+              ["Relacja 1:N", "Powtarzanie imienia ucznia w ocenach", "Klucz obcy uczen_id w tabeli oceny"],
+              ["Relacja M:N", "Pięć kolumn kurs1, kurs2, kurs3...", "Tabela łącząca (uczen_id, kurs_id)"]
+            ]
+          }
+        },
+        {
+          "id": "sql-tech-2",
+          "kicker": "Rozdział 02",
+          "title": "Język DDL w SQLite: CREATE TABLE, typy danych i ograniczenia",
+          "lead": "Zanim wstawisz pierwszy wiersz (DML), musisz zdefiniować szkielet tabel poleceniami DDL (Data Definition Language). Baza danych to kontrakty: jeśli zdefiniujesz ograniczenie NOT NULL lub CHECK, zły rekord nawet nie przejdzie przez bramkę.",
+          "body": [
+            "W silniku SQLite podstawowymi typami kolumn są INTEGER (liczby całkowite oraz klucze PRIMARY KEY AUTOINCREMENT), TEXT (napisy UTF-8) i REAL (liczby zmiennoprzecinkowe). Dodanie NOT NULL blokuje puste wpisy, UNIQUE pilnuje braku duplikatów (np. e-mail), a FOREIGN KEY z włączoną obsługą kluczy obcych wiąże tabele.",
+            "Dobrą praktyką w skryptach inicjalizujących jest dopisywanie CREATE TABLE IF NOT EXISTS, dzięki czemu ponowne uruchomienie programu nie rzuca błędem o istniejącej tabeli."
+          ],
+          "steps": [
+            {
+              "title": "Zdefiniuj tabelę z kluczami PK, FK i ograniczeniem CHECK",
+              "desc": "Klauzula CHECK (ocena BETWEEN 1 AND 6) gwarantuje na poziomie bazy, że nikt nie wpisze oceny 9.",
+              "cmd": "CREATE TABLE IF NOT EXISTS oceny (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  uczen_id INTEGER NOT NULL,\n  przedmiot_id INTEGER NOT NULL,\n  ocena INTEGER NOT NULL CHECK (ocena BETWEEN 1 AND 6),\n  FOREIGN KEY (uczen_id) REFERENCES uczniowie(id)\n);"
+            }
+          ]
+        },
+        {
+          "id": "sql-tech-3",
+          "kicker": "Rozdział 03",
+          "title": "Język DML: INSERT, SELECT, filtrowanie LIKE i kolejność wykonania",
+          "lead": "Choć zapytanie piszemy zaczynając od słowa SELECT, silnik bazy danych wykonuje je w zupełnie innej kolejności: najpierw bierze tabelę z FROM, filtruje przez WHERE, sortuje w ORDER BY i dopiero na końcu wybiera kolumny z SELECT oraz ucina wynik przez LIMIT.",
+          "body": [
+            "Do wstawiania wierszy służy INSERT INTO tabela (kolumny) VALUES (...), gdzie nigdy nie podajesz ręcznie id z AUTOINCREMENT. W wyszukiwaniu tekstu przydaje się operator LIKE z maską %, na przykład WHERE nazwisko LIKE 'Kow%' znajdzie zarówno Kowalskiego, jak i Kowalczyka.",
+            "Przy analizie logów lub rankingów łącz ORDER BY kolumna DESC z LIMIT 5, żeby pobrać z bazy tylko pięć pierwszych rekordów zamiast przesyłać całą tabelę do Pythona."
+          ],
+          "steps": [
+            {
+              "title": "Przetestuj kwerendy DML na żywo w zakładce 2",
+              "desc": "Sprawdź kolejno wybór z WHERE, maskę LIKE oraz limitowanie wyników w Piaskownicy SQL.",
+              "cmd": "SELECT imie, nazwisko, klasa FROM uczniowie\nWHERE nazwisko LIKE 'K%'\nORDER BY klasa ASC LIMIT 5;"
+            }
+          ]
+        },
+        {
+          "id": "sql-tech-4",
+          "kicker": "Rozdział 04",
+          "title": "Złączenia tabel (INNER JOIN / LEFT JOIN) i agregacje GROUP BY",
+          "lead": "Same liczby typu uczen_id = 3 i ocena = 5 w raporcie wyglądają kiepsko. Prawdziwa siła SQL zaczyna się w chwili, gdy sklejasz kilka tabel w jedno czytelne zestawienie przez JOIN i liczysz statystyki w grupach.",
+          "body": [
+            "INNER JOIN łączy wiersze dwóch tabel pasujące dokładnie po warunku ON (na przykład oceny.uczen_id = uczniowie.id). Natomiast LEFT JOIN zachowuje wszystkie wiersze lewej tabeli nawet wtedy, gdy prawa nie ma jeszcze dopasowania, dzięki czemu łatwo wyłapiesz uczniów bez żadnej wpisanej oceny (WHERE oceny.id IS NULL).",
+            "Funkcje agregujące COUNT(*), AVG(ocena), MIN i MAX w połączeniu z GROUP BY liczą średnią lub liczbę wpisów osobno dla każdej klasy albo przedmiotu. Warunki na policzonych grupach stawiamy po słowie HAVING, nigdy w WHERE."
+          ],
+          "steps": [
+            {
+              "title": "Wykonaj złączenie 3 tabel i policz średnią ocen w zakładce 2",
+              "desc": "Kliknij preset „JOIN + GROUP BY” w Piaskownicy SQL i sprawdź wynik grupowania dla przedmiotów.",
+              "cmd": "SELECT p.nazwa, COUNT(o.id) AS ile, ROUND(AVG(o.ocena), 2) AS srednia\nFROM oceny o\nJOIN przedmioty p ON o.przedmiot_id = p.id\nGROUP BY p.nazwa;"
+            }
+          ]
+        },
+        {
+          "id": "sql-tech-5",
+          "kicker": "Rozdział 05",
+          "title": "SQL Injection: dlaczego f-string w SQL jest krytycznym błędem",
+          "lead": "Kiedy łączymy Pythona z bazą SQLite w bloku aplikacyjnym, widzę zawsze jeden powtarzający się błąd z poradników w sieci: wklejanie zmiennej z formularza przez f-string prosto w tekst zapytania.",
+          "body": [
+            "Jeśli zapytanie brzmi SELECT * FROM uczniowie WHERE imie = '{wejscie}' i napastnik wpisze jako imię ciąg ' OR '1'='1, zapytanie zmienia logikę na zawsze prawdziwą i oddaje całą tabelę (a w innych silnikach potrafi wykonać dodatkowe polecenia). To klasyczna podatność SQL Injection (OWASP Top 10).",
+            "Jedyną skuteczną obroną w Pythonie (sqlite3) i każdym nowoczesnym sterowniku są zapytania parametryzowane (Prepared Statements) z symbolem zastępczym ? oraz krotką parametrów: cursor.execute(\"SELECT * FROM uczniowie WHERE klasa = ?\", (klasa,))."
+          ],
+          "steps": [
+            {
+              "title": "Zamień sklejany string na krotkę z pytajnikiem",
+              "desc": "Silnik bazy oddziela wtedy strukturę kodu SQL od przekazanych danych, traktując cudzysłów w parametrze wyłącznie jako zwykłą literę.",
+              "cmd": "# BEZPIECZNIE:\ncursor.execute(\"SELECT * FROM uczniowie WHERE nazwisko = ?\", (szukane,))"
+            }
+          ],
+          "troubleshoot": "W Pythonie sqlite3 krotka jednoelementowa wymaga przecinka na końcu: (szukane,). Zapis (szukane) bez przecinka to zwykły string i wywoła ProgrammingError."
+        }
+      ],
+      "slides": [
+        {
+          "badge": "SLAJD 1 • PK, FK I 3NF",
+          "title": "Projektowanie schematu: relacje 1:N, M:N i normalizacja",
+          "lead": "Klucz obcy leży zawsze po stronie wielu, a relację wiele-do-wielu rozbijamy tabelą pośredniczącą.",
+          "bullets": [
+            "1NF: brak list oddzielanych przecinkami w pojedynczej komórce.",
+            "Klucz główny PK daje unikalność, FK chroni integralność referencyjną.",
+            "Unikaj zależności przechodnich w 3NF."
+          ],
+          "notes": "Sprawdź schemat trzech tabel szkolnych bezpośrednio w Piaskownicy SQL."
+        },
+        {
+          "badge": "SLAJD 2 • DDL SQLITE",
+          "title": "CREATE TABLE, typy i ograniczenia CHECK",
+          "lead": "Wymuszaj poprawność danych na poziomie bazy przez NOT NULL, UNIQUE i CHECK.",
+          "bullets": [
+            "INTEGER PRIMARY KEY AUTOINCREMENT nadaje numery automatycznie.",
+            "CHECK (ocena BETWEEN 1 AND 6) blokuje niepoprawne liczby przed zapisem.",
+            "IF NOT EXISTS chroni skrypty migracji przy ponownym uruchomieniu."
+          ],
+          "notes": "W SQLite pamiętaj o PRAGMA foreign_keys = ON; przed włączeniem restrykcji FK."
+        },
+        {
+          "badge": "SLAJD 3 • DML & KOLEJNOŚĆ",
+          "title": "SELECT, WHERE, LIKE i kolejność wykonania SQL",
+          "lead": "Silnik najpierw czyta FROM i WHERE, a dopiero później wylicza SELECT oraz ORDER BY.",
+          "bullets": [
+            "Dlatego alias z SELECT nie zadziała w klauzuli WHERE.",
+            "LIKE 'Inf%' przeszukuje prefiks napisu tekstowego.",
+            "ORDER BY ... DESC LIMIT 5 zwraca topowe rekordy."
+          ],
+          "notes": "Zwracaj uwagę na apostrofy przy porównaniach tekstowych w SQL."
+        },
+        {
+          "badge": "SLAJD 4 • JOIN & GROUP BY",
+          "title": "Złączenia tabel i agregacje COUNT / AVG",
+          "lead": "INNER JOIN łączy pasujące rekordy, a GROUP BY agreguje wyniki w kategoriach.",
+          "bullets": [
+            "LEFT JOIN pozwala znaleźć rekordy bez powiązań (IS NULL).",
+            "Każda kolumna w SELECT poza funkcjami agregującymi musi stać w GROUP BY.",
+            "Warunki na policzonych grupach (np. AVG(ocena) > 4.5) zapisujesz po HAVING."
+          ],
+          "notes": "Przetestuj preset JOIN + GROUP BY w Piaskownicy SQL w zakładce 2."
+        },
+        {
+          "badge": "SLAJD 5 • SQL INJECTION",
+          "title": "Zagrożenie f-string i obrona parametryzacją (?)",
+          "lead": "Sklejanie danych od użytkownika z treścią kwerendy pozwala przejąć lub uszkodzić bazę.",
+          "bullets": [
+            "Nigdy nie pisz f\"... WHERE x = '{user_input}'\".",
+            "W Pythonie sqlite3 używaj wyłącznie cursor.execute(sql, (param,)).",
+            "Pamiętaj o przecinku w jednoelementowej krotce (param,)."
+          ],
+          "notes": "Zobacz symulację próby SQL Injection w presetach Piaskownicy SQL."
+        }
+      ],
+      "classroom": {
+        "title": "Misja Inżynierska TECH-10: Analityka JOIN / GROUP BY i obrona SQLi",
+        "goal": "Przeanalizuj schemat trzech tabel, napisz własne zapytania ze złączeniem JOIN oraz agregacją w Piaskownicy SQL i przygotuj bezpieczną wersję kwerendy dla Pythona sqlite3.",
+        "steps": [
+          "W zakładce 2 uruchom preset „JOIN: Oceny z nazwiskiem i przedmiotem” oraz „GROUP BY: Średnia wg przedmiotu”.",
+          "Napisz własne zapytanie filtrujące oceny >= 5 z przedmiotu Informatyka posortowane malejąco po ocenie.",
+          "Uruchom preset pokazujący próbę SQL Injection i zapisz w karcie zadania poprawną postać parametryzowaną dla Pythona sqlite3."
+        ],
+        "rubric": {
+          "3": "Poprawne uruchomienie zapytań SELECT / WHERE i rozróżnienie kluczy PK oraz FK.",
+          "4": "Napisanie poprawnego zapytania JOIN z filtrem WHERE i sortowaniem ORDER BY.",
+          "5": "Zastosowanie agregacji GROUP BY z COUNT/AVG oraz poprawne wyjaśnienie różnicy INNER vs LEFT JOIN.",
+          "6": "Pełna poprawka podatności SQL Injection z użyciem sqlite3 (parametry ?) oraz opis reguł 1NF–3NF."
+        },
+        "student_copy": "--- RAPORT SQL & BEZPIECZEŃSTWO (TECH-10) ---\nImię i Nazwisko: [WPISZ TUTAJ]\nKlasa: [WPISZ KLASĘ]\n1. Wklej ułożone przez Ciebie zapytanie JOIN zwracające oceny >= 5 z Informatyki: [ODPOWIEDŹ]\n2. Jaką średnią i liczbę ocen zwróciła agregacja GROUP BY dla przedmiotów?: [ODPOWIEDŹ]\n3. Przepisz zapytanie szukające ucznia po zmiennej nazwisko jako bezpieczne parametryzowane wywołanie Pythona sqlite3: [ODPOWIEDŹ]\n-----------------------------------------------"
+      },
+      "checklist": [
+        "Przeczytaj wszystkie 5 rozdziałów technicznych (3NF, DDL CREATE TABLE, DML, JOIN/GROUP BY, SQL Injection)",
+        "Przetestuj co najmniej 4 zapytania w Piaskownicy SQL w zakładce 2 (w tym JOIN i GROUP BY)",
+        "Odblokuj odznakę SQL.CORE",
+        "Wyślij kartę raportu do Google Classroom"
+      ],
+      "checkpoint": [
+        {
+          "q": "Jak prawidłowo zamodelujesz relację wiele-do-wielu (M:N), na przykład Uczniowie zapisani na różne Koła Zainteresowań?",
+          "options": [
+            "Dodasz pięć kolumn kolo1, kolo2, kolo3 w tabeli Uczniowie",
+            "Utworzysz osobną tabelę pośredniczącą z dwoma kluczami obcymi (uczen_id, kolo_id)",
+            "Zapiszesz nazwy kół po przecinku w jednej komórce tekstowej",
+            "Użyjesz polecenia DROP TABLE"
+          ],
+          "correct": 1,
+          "explanation": "Relację M:N rozbija się na dwie relacje 1:N połączone przez trzecią tabelę asocjacyjną przechowującą pary kluczy obcych."
+        },
+        {
+          "q": "Która klauzula SQL służy do filtrowania wyników już po zgrupowaniu rekordów i policzeniu funkcji agregujących (np. AVG(ocena) > 4.5)?",
+          "options": [
+            "WHERE",
+            "ORDER BY",
+            "HAVING",
+            "LIMIT"
+          ],
+          "correct": 2,
+          "explanation": "WHERE filtruje pojedyncze wiersze przed grupowaniem, natomiast HAVING nakłada warunek dopiero na wyliczone grupy z GROUP BY."
+        },
+        {
+          "q": "Jak poprawnie zabezpieczyć zapytanie w Pythonie sqlite3 przed atakiem SQL Injection?",
+          "options": [
+            "Użyć f-stringa w połączeniu z funkcją str()",
+            "Zastosować zapytanie parametryzowane z symbolem ? oraz krotką argumentów w execute()",
+            "Zamienić wszystkie litery wejścia na wielkie przez .upper()",
+            "Usunąć kolumnę id z tabeli"
+          ],
+          "correct": 1,
+          "explanation": "Parametryzacja execute(sql, (wartosc,)) rozdziela instrukcję SQL od danych wejściowych, uniemożliwiając wstrzyknięcie dodatkowych operatorów."
+        }
+      ]
     }
   }
 };
@@ -5273,6 +6785,36 @@
         desc: 'Przetestowano konwersję BIN/HEX/UTF-8 oraz porównano wyszukiwanie liniowe z binarnym w symulatorze.',
         howTo: 'Przejdź do Modułu 07, przetestuj konwerter systemów liczbowych oraz wykonaj symulację wyszukiwania binarnego.',
         targetModule: 'mod-algo',
+        targetTab: 'lab'
+      },
+      {
+        id: 'badge-files',
+        icon: '📂',
+        title: 'Mistrz Potoków CSV & JSON',
+        module: 'Pliki & JSON',
+        desc: 'Przekształcono brudne dane CSV z polskimi znakami UTF-8 w poprawny JSON i kod Pythona.',
+        howTo: 'Przejdź do Modułu 08 (Parser CSV/JSON), wczytaj preset i uruchom konwersję danych.',
+        targetModule: 'mod-files',
+        targetTab: 'lab'
+      },
+      {
+        id: 'badge-net',
+        icon: '🌐',
+        title: 'Analityk Sieci & OSINT',
+        module: 'Sieci & OSINT',
+        desc: 'Przeprowadzono diagnostykę DNS/HTTP, zbudowano bezpieczne zapytanie OSINT oraz zbadano Browser Fingerprint.',
+        howTo: 'Przejdź do Modułu 09 (Konsola OSINT), uruchom skan śladu przeglądarki i diagnostykę DNS.',
+        targetModule: 'mod-net',
+        targetTab: 'lab'
+      },
+      {
+        id: 'badge-sql',
+        icon: '🗄️',
+        title: 'Architekt Baz SQL',
+        module: 'Bazy SQL',
+        desc: 'Wykonano zapytania na połączonych tabelach PK/FK w Piaskownicy SQLite i sprawdzono obronę przed SQLi.',
+        howTo: 'Przejdź do Modułu 10 (Piaskownica SQL) i uruchom zapytanie na szkolnych tabelach.',
+        targetModule: 'mod-sql',
         targetTab: 'lab'
       },
       {
@@ -5657,6 +7199,51 @@
         if (c7p2) c7p2.textContent = 'Notacja Big-O (O(1), O(log n), O(n^2)) i QuickSort vs Bubble';
         if (c7p3) c7p3.textContent = 'Symulator bajtów UTF-8, kroków wyszukiwania i zadania Colab';
       }
+      // Card 8: Files, CSV & JSON
+      const c8Sub = document.getElementById('hub-card8-sub');
+      const c8Desc = document.getElementById('hub-card8-desc');
+      const c8p1 = document.getElementById('hub-card8-p1');
+      const c8p2 = document.getElementById('hub-card8-p2');
+      if (c8Sub && d['mod-files']) c8Sub.textContent = d['mod-files'].subtitle;
+      if (c8Desc && d['mod-files']) c8Desc.textContent = d['mod-files'].desc;
+      if (state.track === 'lo') {
+        if (c8p1) c8p1.textContent = 'Bezpieczne with open() i UTF-8 bez krzaków';
+        if (c8p2) c8p2.textContent = 'Konwerter CSV na JSON i generator kodu Pythona';
+      } else {
+        if (c8p1) c8p1.textContent = 'csv.DictReader, encoding="utf-8-sig", pathlib i ETL';
+        if (c8p2) c8p2.textContent = 'Strumieniowe I/O, json.loads i walidacja wierszy';
+      }
+      // Card 9: Networks & OSINT
+      const c9Sub = document.getElementById('hub-card9-sub');
+      const c9Desc = document.getElementById('hub-card9-desc');
+      const c9p1 = document.getElementById('hub-card9-p1');
+      const c9p2 = document.getElementById('hub-card9-p2');
+      if (c9Sub && d['mod-net']) c9Sub.textContent = d['mod-net'].subtitle;
+      if (c9Desc && d['mod-net']) c9Desc.textContent = d['mod-net'].desc;
+      if (state.track === 'lo') {
+        if (c9p1) c9p1.textContent = 'DNS, kłódka HTTPS, cookies i platformy Moodle/WordPress';
+        if (c9p2) c9p2.textContent = 'Audytor śladu przeglądarki i bezpieczny OSINT na żywo';
+      } else {
+        if (c9p1) c9p1.textContent = 'Rekordy DNS, curl, Google Dorks, Pi-hole, VPN i TOR';
+        if (c9p2) c9p2.textContent = 'Audyt Browser Fingerprint i zabezpieczanie CMS/LMS';
+      }
+      // Card 10: Databases & SQL
+      const c10Sub = document.getElementById('hub-card10-sub');
+      const c10Desc = document.getElementById('hub-card10-desc');
+      const c10p1 = document.getElementById('hub-card10-p1');
+      const c10p2 = document.getElementById('hub-card10-p2');
+      const c10p3 = document.getElementById('hub-card10-p3');
+      if (c10Sub && d['mod-sql']) c10Sub.textContent = d['mod-sql'].subtitle;
+      if (c10Desc && d['mod-sql']) c10Desc.textContent = d['mod-sql'].desc;
+      if (state.track === 'lo') {
+        if (c10p1) c10p1.textContent = 'Tabele zamiast jednego arkusza i klucze PK/FK';
+        if (c10p2) c10p2.textContent = 'Pierwsze zapytania SELECT, WHERE i ORDER BY';
+        if (c10p3) c10p3.textContent = 'Szkolna Piaskownica SQL bez instalacji serwera';
+      } else {
+        if (c10p1) c10p1.textContent = 'Normalizacja 3NF, DDL CREATE TABLE i ograniczenia CHECK';
+        if (c10p2) c10p2.textContent = 'Złączenia INNER/LEFT JOIN, GROUP BY i agregacje COUNT/AVG';
+        if (c10p3) c10p3.textContent = 'Konsola SQLite w przeglądarce oraz obrona przed SQLi (?)';
+      }
     }
 
     /* ================= VIEW NAVIGATION & BRANDING ================= */
@@ -5670,6 +7257,9 @@
       'mod-ai': 'nav-btn-ai',
       'mod-python': 'nav-btn-python',
       'mod-algo': 'nav-btn-algo',
+      'mod-files': 'nav-btn-files',
+      'mod-net': 'nav-btn-net',
+      'mod-sql': 'nav-btn-sql',
       'games': 'nav-btn-games',
       'quiz': 'nav-btn-quiz',
       'toolbox': 'nav-btn-toolbox',
@@ -5722,6 +7312,21 @@
         title.innerHTML = `BIT&amp;ALGO<span class="text-teal-400">.LAB</span>`;
         tag.textContent = 'MODUŁ 07 • BITY & ALGORYTMY';
         sub.textContent = 'Systemy Liczbowe, Kodowanie Znaków i Algorytmika';
+      } else if (viewOrModule === 'mod-files') {
+        icon.textContent = '📂';
+        title.innerHTML = `DATA<span class="text-cyan-400">.IO</span>`;
+        tag.textContent = 'MODUŁ 08 • PLIKI, CSV & JSON';
+        sub.textContent = 'Przetwarzanie Plików, CSV, JSON i Kodowanie UTF-8';
+      } else if (viewOrModule === 'mod-net') {
+        icon.textContent = '🌐';
+        title.innerHTML = `NET<span class="text-rose-400">.OSINT</span>`;
+        tag.textContent = 'MODUŁ 09 • SIECI, OSINT & CMS';
+        sub.textContent = 'DNS, Prywatność Przeglądarki, Biały Wywiad i Platformy LMS/CMS';
+      } else if (viewOrModule === 'mod-sql') {
+        icon.textContent = '🗄️';
+        title.innerHTML = `SQL<span class="text-lime-400">.CORE</span>`;
+        tag.textContent = 'MODUŁ 10 • BAZY DANYCH & SQL';
+        sub.textContent = 'Relacje PK/FK, Zapytania SELECT/JOIN i SQLite';
       } else if (viewOrModule === 'games') {
         icon.textContent = '🎮';
         title.innerHTML = `GRA<span class="text-amber-400">.INCYDENT</span>`;
@@ -5796,7 +7401,7 @@
       }
     }
 
-    const moduleOrder = ['mod-cyber', 'mod-law', 'mod-docs', 'mod-calc', 'mod-ai', 'mod-python', 'mod-algo'];
+    const moduleOrder = ['mod-cyber', 'mod-law', 'mod-docs', 'mod-calc', 'mod-ai', 'mod-python', 'mod-algo', 'mod-files', 'mod-net', 'mod-sql'];
 
     function prevLesson() {
       const idx = moduleOrder.indexOf(state.currentModule);
@@ -5825,7 +7430,7 @@
       document.getElementById('lesson-xp').textContent = `+${mod.xp} XP`;
       document.getElementById('lesson-title').textContent = mod.title;
       document.getElementById('lesson-subtitle').textContent = mod.subtitle;
-      document.getElementById('lesson-quick-indicator').textContent = `${mod.num} / 0${moduleOrder.length}`;
+      document.getElementById('lesson-quick-indicator').textContent = `${mod.num} / ${String(moduleOrder.length).padStart(2, '0')}`;
 
       // Show AI Studio quick action bar on mod-ai and update Tab 2 label
       const aiQuickBar = document.getElementById('ai-module-quickbar');
@@ -5859,6 +7464,12 @@
           labLabel.textContent = '2. Piaskownica & Ćwiczenia';
         } else if (state.currentModule === 'mod-algo') {
           labLabel.textContent = '2. Konwerter & Symulator';
+        } else if (state.currentModule === 'mod-files') {
+          labLabel.textContent = '2. Parser CSV & JSON';
+        } else if (state.currentModule === 'mod-net') {
+          labLabel.textContent = '2. Konsola OSINT & DNS';
+        } else if (state.currentModule === 'mod-sql') {
+          labLabel.textContent = '2. Piaskownica SQLite';
         } else {
           labLabel.textContent = '2. Laboratorium Live';
         }
@@ -6190,7 +7801,8 @@
       document.getElementById('slide-active-title').textContent = slide.title;
 
       const bulletsContainer = document.getElementById('slide-active-bullets');
-      bulletsContainer.innerHTML = slide.points.map(pt => `
+      const slidePoints = slide.points || slide.bullets || [];
+      bulletsContainer.innerHTML = slidePoints.map(pt => `
         <div class="flex items-start gap-3">
           <span class="theme-accent-text text-base mt-0.5 shrink-0">▸</span>
           <p class="leading-relaxed">
@@ -7097,6 +8709,631 @@ print(hashlib.sha256(haslo.encode('utf-8')).hexdigest())</code></pre>
         updateAlgoNumConverter();
         updateAlgoTextConverter();
       }
+      else if (moduleId === 'mod-files') {
+        const isTech = state.track === 'tech';
+        wrap.innerHTML = `
+          <div class="rounded-xl border border-cyan-500/35 bg-cyber-card p-6 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[10px] font-mono px-2.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/35 font-bold uppercase">
+                    ${isTech ? 'LABORATORIUM ETL & CSV.DICTREADER' : 'KONWERTER CSV NA JSON I KOD PYTHONA'}
+                  </span>
+                  <span id="files-status-badge" class="text-xs font-mono text-amber-300 font-bold">+50 XP &amp; Odznaka Mistrz Potoków</span>
+                </div>
+                <h3 class="text-lg font-bold font-mono text-white mt-2">
+                  Interaktywny Parser Plików CSV -> JSON (UTF-8)
+                </h3>
+                <p class="text-xs text-slate-400">
+                  Wczytaj próbkę danych, zmień separator na średnik lub przecinek, zobacz podgląd tabeli, czysty JSON oraz gotowy kod Pythona.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+              <button onclick="loadFilesPreset(0)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/30 transition">Preset 1: Klasa 1A (średnik)</button>
+              <button onclick="loadFilesPreset(1)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 transition">Preset 2: Logi HTTP (przecinek + błąd)</button>
+              <button onclick="loadFilesPreset(2)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/30 transition">Preset 3: Cennik UTF-8</button>
+              <div class="flex items-center gap-2 ml-auto">
+                <label class="text-slate-400">Separator:</label>
+                <select id="files-delim-select" onchange="parseFilesCsvToJson()" class="px-2.5 py-1.5 rounded-lg bg-cyber-dark border border-slate-700 text-white">
+                  <option value=";">średnik ( ; )</option>
+                  <option value=",">przecinek ( , )</option>
+                </select>
+                <button onclick="parseFilesCsvToJson()" class="px-4 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold transition shadow">
+                  Parsuj CSV &rarr;
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 font-mono text-xs">
+              <div class="space-y-2">
+                <label class="text-[11px] text-cyan-300 font-bold uppercase">1. Surowy plik wejściowy (CSV)</label>
+                <textarea id="files-csv-input" rows="8" oninput="parseFilesCsvToJson()" class="w-full p-3 rounded-xl bg-black/75 border border-slate-700 text-slate-100 focus:outline-none focus:border-cyan-400 leading-relaxed"></textarea>
+                <div id="files-validation-msg" class="p-2.5 rounded-lg bg-black/50 border border-slate-800 text-[11px] text-slate-300"></div>
+              </div>
+              <div class="space-y-2">
+                <label class="text-[11px] text-emerald-300 font-bold uppercase">2. Wygenerowany wynik JSON</label>
+                <pre id="files-json-output" class="w-full h-48 overflow-auto p-3 rounded-xl bg-black/75 border border-slate-800 text-emerald-300 text-[11px] leading-relaxed"></pre>
+                <label class="text-[11px] text-amber-300 font-bold uppercase block pt-1">3. Gotowy kod Pythona dla tego pliku</label>
+                <pre id="files-python-code" class="w-full overflow-x-auto p-3 rounded-xl bg-cyber-dark border border-slate-800 text-sky-300 text-[11px] leading-relaxed"></pre>
+              </div>
+            </div>
+
+            <div class="space-y-2 font-mono text-xs">
+              <div class="text-[11px] text-slate-400 uppercase font-bold">Podgląd sparsowanej tabeli:</div>
+              <div id="files-table-preview" class="overflow-x-auto rounded-xl border border-slate-800 bg-black/50"></div>
+            </div>
+          </div>
+        `;
+        loadFilesPreset(0);
+      }
+      else if (moduleId === 'mod-net') {
+        const isTech = state.track === 'tech';
+        wrap.innerHTML = `
+          <div class="rounded-xl border border-rose-500/35 bg-cyber-card p-6 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[10px] font-mono px-2.5 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/35 font-bold uppercase">
+                    ${isTech ? 'KONSOLA OSINT, DNS & FINGERPRINTING' : 'AUDYTOR ŚLADU PRZEGLĄDARKI & DNS'}
+                  </span>
+                  <span id="net-status-badge" class="text-xs font-mono text-amber-300 font-bold">+60 XP &amp; Odznaka NET.OSINT</span>
+                </div>
+                <h3 class="text-lg font-bold font-mono text-white mt-2">
+                  Audyt Śladu Przeglądarki, Diagnostyka DNS i Konstruktor Google Dorks
+                </h3>
+                <p class="text-xs text-slate-400">
+                  Sprawdź realne parametry wysyłane przez Twoją przeglądarkę bez cookies oraz zbuduj legalne zapytanie audytowe OSINT.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 font-mono text-xs">
+              <!-- Live Browser Fingerprint Inspector -->
+              <div class="p-4 rounded-xl bg-cyber-dark border border-slate-800 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-rose-300 font-bold uppercase text-[11px]">1. Browser Fingerprint Inspector (Na żywo)</span>
+                  <button onclick="inspectBrowserFingerprint()" class="px-3 py-1.5 rounded-lg bg-rose-500 hover:bg-rose-400 text-slate-950 font-bold transition">
+                    Skanuj ślad przeglądarki
+                  </button>
+                </div>
+                <div id="net-fingerprint-out" class="space-y-1.5 p-3 rounded-lg bg-black/60 border border-slate-800 text-[11px] text-slate-300">
+                  Kliknij „Skanuj ślad przeglądarki”, aby odczytać aktywne parametry Twojego urządzenia.
+                </div>
+              </div>
+
+              <!-- DNS & HTTP Trace Simulator -->
+              <div class="p-4 rounded-xl bg-cyber-dark border border-slate-800 space-y-3">
+                <div class="text-sky-300 font-bold uppercase text-[11px]">2. Symulator Diagnostyki DNS &amp; Nagłówków HTTP</div>
+                <div class="flex gap-2">
+                  <select id="net-dns-domain" class="flex-1 px-3 py-1.5 rounded-lg bg-black/70 border border-slate-700 text-white">
+                    <option value="infotech.edu.pl">infotech.edu.pl (Serwis szkolny HTTPS)</option>
+                    <option value="moodle-lab.infotech.local">moodle-lab.infotech.local (Platforma LMS)</option>
+                  </select>
+                  <button onclick="runNetDnsTrace()" class="px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold transition">
+                    Testuj DNS / HTTP
+                  </button>
+                </div>
+                <pre id="net-dns-output" class="p-3 rounded-lg bg-black/70 border border-slate-800 text-[11px] text-emerald-300 overflow-x-auto leading-relaxed">Wybierz domenę i uruchom diagnostykę rekordów A, MX, TXT oraz nagłówka curl -I.</pre>
+              </div>
+            </div>
+
+            <!-- Safe Google Dorking Builder -->
+            <div class="p-4 rounded-xl bg-cyber-dark border border-rose-500/30 space-y-3 font-mono text-xs">
+              <div class="text-rose-300 font-bold uppercase text-[11px]">3. Konstruktor Edukacyjnych Zapytań OSINT (Google Dorks)</div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div>
+                  <label class="text-[11px] text-slate-400 block mb-1">Domena (site:)</label>
+                  <select id="net-dork-site" onchange="buildOsintDork()" class="w-full px-3 py-1.5 rounded-lg bg-black/70 border border-slate-700 text-white">
+                    <option value="gov.pl">gov.pl (Administracja publiczna)</option>
+                    <option value="edu.pl">edu.pl (Uczelnie i szkoły)</option>
+                    <option value="demo-sklep.lab">demo-sklep.lab (Piaskownica audytu)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="text-[11px] text-slate-400 block mb-1">Typ pliku (filetype:)</label>
+                  <select id="net-dork-type" onchange="buildOsintDork()" class="w-full px-3 py-1.5 rounded-lg bg-black/70 border border-slate-700 text-white">
+                    <option value="pdf">pdf (Regulaminy i raporty)</option>
+                    <option value="csv">csv (Tabele i eksporty danych)</option>
+                    <option value="env">env (Audyt wycieku konfiguracji)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="text-[11px] text-slate-400 block mb-1">Słowo kluczowe / operator</label>
+                  <input id="net-dork-word" type="text" value="rodo" oninput="buildOsintDork()" class="w-full px-3 py-1.5 rounded-lg bg-black/70 border border-slate-700 text-white">
+                </div>
+              </div>
+              <div class="p-3 rounded-lg bg-black/70 border border-slate-800 space-y-2">
+                <div class="text-slate-400 text-[11px]">Wygenerowane zapytanie OSINT:</div>
+                <div id="net-dork-query" class="text-amber-300 font-bold text-sm break-all"></div>
+                <div id="net-dork-explain" class="text-[11px] text-slate-300"></div>
+              </div>
+            </div>
+          </div>
+        `;
+        buildOsintDork();
+      }
+      else if (moduleId === 'mod-sql') {
+        const isTech = state.track === 'tech';
+        wrap.innerHTML = `
+          <div class="rounded-xl border border-lime-500/35 bg-cyber-card p-6 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[10px] font-mono px-2.5 py-0.5 rounded bg-lime-500/15 text-lime-300 border border-lime-500/35 font-bold uppercase">
+                    ${isTech ? 'KONSOLA SQLITE (JOIN, GROUP BY, SQLi)' : 'PIASKOWNICA SQL NA SZKOLNYCH TABELACH'}
+                  </span>
+                  <span id="sql-status-badge" class="text-xs font-mono text-amber-300 font-bold">+60 XP &amp; Odznaka SQL.CORE</span>
+                </div>
+                <h3 class="text-lg font-bold font-mono text-white mt-2">
+                  Mini Silnik SQL w Przeglądarce (uczniowie &bull; przedmioty &bull; oceny)
+                </h3>
+                <p class="text-xs text-slate-400">
+                  Testuj SELECT, WHERE, LIKE, INNER JOIN oraz GROUP BY bez instalacji bazy danych. Sprawdź także wykrywanie błędu SQL Injection.
+                </p>
+              </div>
+            </div>
+
+            <!-- Schema overview -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 font-mono text-[11px]">
+              <div class="p-3 rounded-lg bg-cyber-dark border border-lime-500/25">
+                <div class="text-lime-300 font-bold mb-1">uczniowie (6 wierszy)</div>
+                <div class="text-slate-400">id (PK), imie, nazwisko, klasa</div>
+              </div>
+              <div class="p-3 rounded-lg bg-cyber-dark border border-lime-500/25">
+                <div class="text-lime-300 font-bold mb-1">przedmioty (3 wiersze)</div>
+                <div class="text-slate-400">id (PK), nazwa, sala</div>
+              </div>
+              <div class="p-3 rounded-lg bg-cyber-dark border border-lime-500/25">
+                <div class="text-lime-300 font-bold mb-1">oceny (8 wierszy)</div>
+                <div class="text-slate-400">id (PK), uczen_id (FK), przedmiot_id (FK), ocena</div>
+              </div>
+            </div>
+
+            <!-- Presets -->
+            <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+              <button onclick="loadSqlPreset(0)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-lime-300 border border-lime-500/30 transition">1. Filtr klasy 1A (WHERE + ORDER BY)</button>
+              <button onclick="loadSqlPreset(1)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/30 transition">2. JOIN 3 tabel (Imię + Przedmiot)</button>
+              <button onclick="loadSqlPreset(2)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/30 transition">3. GROUP BY + AVG (Średnia przedmiotu)</button>
+              <button onclick="loadSqlPreset(3)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-rose-300 border border-rose-500/30 transition">4. Symulacja błędu SQL Injection</button>
+            </div>
+
+            <div class="space-y-3 font-mono text-xs">
+              <textarea id="sql-query-input" rows="4" class="w-full p-3 rounded-xl bg-black/80 border border-slate-700 text-lime-200 focus:outline-none focus:border-lime-400 leading-relaxed"></textarea>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span id="sql-exec-meta" class="text-[11px] text-slate-400">Wpisz zapytanie SELECT i kliknij Wykonaj.</span>
+                <button onclick="runSqlSandbox()" class="px-5 py-2 rounded-lg bg-lime-500 hover:bg-lime-400 text-slate-950 font-bold transition shadow">
+                  Wykonaj SQL &rarr;
+                </button>
+              </div>
+              <div id="sql-result-box" class="overflow-x-auto rounded-xl border border-slate-800 bg-black/55 p-3"></div>
+            </div>
+          </div>
+        `;
+        loadSqlPreset(0);
+      }
+    }
+
+    /* ================= FILES LAB ENGINE (MOD 08) ================= */
+    const filesPresets = [
+      {
+        delim: ';',
+        csv: "id;imie;klasa;punkty\n1;Anna Żak;1A;92\n2;Piotr Łącki;1A;85\n3;Zofia Ćwik;1B;96\n4;Kacper Mróz;1A;78"
+      },
+      {
+        delim: ',',
+        csv: "czas,endpoint,kod,czas_ms\n10:01,/api/login,200,34\n10:02,/api/raport,500,brak\n10:03,/index.html,200,12\n10:04,/api/kurs,404,19"
+      },
+      {
+        delim: ';',
+        csv: "produkt;kategoria;cena_pln;sztuk\nKabel Kat6;Sieć;25;10\nPamięć USB 64GB;Nośniki;49;6\nKlucz FIDO2;Bezpieczeństwo;140;3"
+      }
+    ];
+
+    function loadFilesPreset(idx) {
+      const p = filesPresets[idx] || filesPresets[0];
+      const inp = document.getElementById('files-csv-input');
+      const sel = document.getElementById('files-delim-select');
+      if (inp) inp.value = p.csv;
+      if (sel) sel.value = p.delim;
+      parseFilesCsvToJson();
+    }
+
+    function parseFilesCsvToJson() {
+      const inp = document.getElementById('files-csv-input');
+      const sel = document.getElementById('files-delim-select');
+      const jsonOut = document.getElementById('files-json-output');
+      const pyOut = document.getElementById('files-python-code');
+      const tblOut = document.getElementById('files-table-preview');
+      const valMsg = document.getElementById('files-validation-msg');
+      if (!inp || !sel || !jsonOut) return;
+
+      const delim = sel.value || ';';
+      const lines = inp.value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      if (lines.length < 2) {
+        if (valMsg) valMsg.innerHTML = '<span class="text-amber-300">Wpisz co najmniej nagłówek i jeden wiersz danych.</span>';
+        return;
+      }
+
+      const headers = lines[0].split(delim).map(h => h.trim());
+      const records = [];
+      let warnings = 0;
+
+      for (let i = 1; i < lines.length; i++) {
+        const parts = lines[i].split(delim).map(c => c.trim());
+        if (parts.length !== headers.length) warnings++;
+        const obj = {};
+        headers.forEach((h, colIdx) => {
+          const raw = parts[colIdx] !== undefined ? parts[colIdx] : '';
+          const num = raw !== '' && /^-?\d+(\.\d+)?$/.test(raw) ? Number(raw) : raw;
+          obj[h] = num;
+        });
+        records.push(obj);
+      }
+
+      jsonOut.textContent = JSON.stringify(records, null, 2);
+
+      if (tblOut) {
+        tblOut.innerHTML = `
+          <table class="w-full text-left border-collapse text-[11px]">
+            <thead>
+              <tr class="bg-slate-900/90 border-b border-slate-800 text-cyan-300">
+                ${headers.map(h => `<th class="px-3 py-2">${escapeHtml(h)}</th>`).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              ${records.map(r => `
+                <tr class="border-b border-slate-800/60 hover:bg-slate-900/40">
+                  ${headers.map(h => `<td class="px-3 py-1.5 text-slate-200">${escapeHtml(r[h])}</td>`).join('')}
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `;
+      }
+
+      if (valMsg) {
+        valMsg.innerHTML = warnings > 0
+          ? `<span class="text-amber-300">Przetworzono ${records.length} wierszy (wykryto ${warnings} rozbieżność liczby kolumn — sprawdź separator).</span>`
+          : `<span class="text-emerald-300">✓ Poprawnie sparsowano ${records.length} rekordów (${headers.length} kolumn, UTF-8).</span>`;
+      }
+
+      if (pyOut) {
+        const isTech = state.track === 'tech';
+        pyOut.textContent = isTech
+          ? `import csv, json\nwith open("dane.csv", encoding="utf-8-sig", newline="") as f:\n    rekordy = list(csv.DictReader(f, delimiter="${delim}"))\nprint(json.dumps(rekordy, indent=2, ensure_ascii=False))`
+          : `import csv, json\nwith open("dane.csv", "r", encoding="utf-8") as f:\n    reader = csv.reader(f, delimiter="${delim}")\n    naglowek = next(reader)\n    dane = [w for w in reader if w]\nprint(json.dumps(dane, indent=2, ensure_ascii=False))`;
+      }
+
+      unlockBadge('badge-files');
+    }
+
+    /* ================= NET / OSINT LAB ENGINE (MOD 09) ================= */
+    let netFpDone = false;
+    let netDnsDone = false;
+
+    function checkNetBadgeUnlock() {
+      if (netFpDone && netDnsDone) unlockBadge('badge-net');
+    }
+
+    function inspectBrowserFingerprint() {
+      const box = document.getElementById('net-fingerprint-out');
+      if (!box) return;
+      const ua = (typeof navigator !== 'undefined' && navigator.userAgent) ? navigator.userAgent : 'Headless / CLI Browser';
+      const lang = (typeof navigator !== 'undefined' && navigator.language) ? navigator.language : 'pl-PL';
+      const plat = (typeof navigator !== 'undefined' && navigator.platform) ? navigator.platform : 'Linux';
+      const cores = (typeof navigator !== 'undefined' && navigator.hardwareConcurrency) ? navigator.hardwareConcurrency : 'nieznane';
+      const scr = (typeof window !== 'undefined' && window.screen) ? `${window.screen.width}x${window.screen.height}` : `${(typeof window !== 'undefined' && window.innerWidth) || 1280}x${(typeof window !== 'undefined' && window.innerHeight) || 800}`;
+      let tz = 'Europe/Warsaw';
+      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz; } catch (e) {}
+
+      box.innerHTML = `
+        <div><span class="text-slate-400">User-Agent:</span> <span class="text-rose-200 break-all">${escapeHtml(ua)}</span></div>
+        <div><span class="text-slate-400">System / Platforma:</span> <span class="text-amber-300">${escapeHtml(plat)}</span> &bull; <span class="text-slate-400">Wątki CPU:</span> <span class="text-amber-300">${escapeHtml(cores)}</span></div>
+        <div><span class="text-slate-400">Ekran:</span> <span class="text-sky-300">${escapeHtml(scr)}</span> &bull; <span class="text-slate-400">Język:</span> <span class="text-sky-300">${escapeHtml(lang)}</span> &bull; <span class="text-slate-400">Strefa:</span> <span class="text-sky-300">${escapeHtml(tz)}</span></div>
+        <div class="pt-1.5 mt-1 border-t border-slate-800 text-emerald-300">Wniosek: Te informacje strona poznaje natychmiast po wejściu bez zapisywania ciasteczek (Browser Fingerprint).</div>
+      `;
+      netFpDone = true;
+      sound.success();
+      checkNetBadgeUnlock();
+    }
+
+    function runNetDnsTrace() {
+      const sel = document.getElementById('net-dns-domain');
+      const out = document.getElementById('net-dns-output');
+      if (!sel || !out) return;
+      const domain = sel.value;
+      if (domain === 'infotech.edu.pl') {
+        out.textContent =
+`$ dig +short A infotech.edu.pl
+185.199.108.153
+$ dig +short MX infotech.edu.pl
+1 aspmx.l.google.com.
+$ dig +short TXT infotech.edu.pl
+"v=spf1 include:_spf.google.com ~all"
+$ curl -I https://infotech.edu.pl
+HTTP/2 200 OK
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff`;
+      } else {
+        out.textContent =
+`$ dig +short A moodle-lab.infotech.local
+10.20.0.15 (sieć szkolna VLAN 20)
+$ curl -I http://moodle-lab.infotech.local
+HTTP/1.1 301 Moved Permanently
+Location: https://moodle-lab.infotech.local/login/index.php
+Uwaga: panel /admin dostępny wyłącznie z sieci wewnętrznej (VPN).`;
+      }
+      netDnsDone = true;
+      sound.click();
+      checkNetBadgeUnlock();
+    }
+
+    function buildOsintDork() {
+      const site = document.getElementById('net-dork-site')?.value || 'gov.pl';
+      const ftype = document.getElementById('net-dork-type')?.value || 'pdf';
+      const word = (document.getElementById('net-dork-word')?.value || 'rodo').trim();
+      const qBox = document.getElementById('net-dork-query');
+      const eBox = document.getElementById('net-dork-explain');
+      if (!qBox || !eBox) return;
+
+      const query = `site:${site} filetype:${ftype}${word ? ' "' + word + '"' : ''}`;
+      qBox.textContent = query;
+      if (ftype === 'env') {
+        eBox.innerHTML = `<span class="text-rose-300">Audyt konfiguracji:</span> Takie zapytanie sprawdza, czy robot wyszukiwarki nie zaindeksował przypadkiem jawnego pliku .env z hasłami na własnym serwerze. Jeśli plik pojawi się w wynikach, należy natychmiast zablokować do niego dostęp i zmienić wszystkie sekrety.`;
+      } else if (ftype === 'csv') {
+        eBox.innerHTML = `<span class="text-amber-300">Weryfikacja wycieków plików:</span> Pomaga wykryć publiczne tabele CSV wystawione przypadkiem na serwerze WWW zamiast chronionego katalogu.`;
+      } else {
+        eBox.innerHTML = `<span class="text-emerald-300">Bezpieczne szukanie źródeł:</span> Zawęża wyszukiwarkę wyłącznie do dokumentów PDF na sprawdzonej domenie bez szumu informacyjnego.`;
+      }
+    }
+
+    /* ================= SQL LAB ENGINE (MOD 10) ================= */
+    const sqlDbTables = {
+      uczniowie: [
+        { id: 1, imie: 'Anna', nazwisko: 'Nowak', klasa: '1A' },
+        { id: 2, imie: 'Jan', nazwisko: 'Kowalski', klasa: '1A' },
+        { id: 3, imie: 'Jan', nazwisko: 'Kowalski', klasa: '1B' },
+        { id: 4, imie: 'Zofia', nazwisko: 'Zielińska', klasa: '1B' },
+        { id: 5, imie: 'Michał', nazwisko: 'Kowalczyk', klasa: '1A' },
+        { id: 6, imie: 'Julia', nazwisko: 'Wiśniewska', klasa: '1B' }
+      ],
+      przedmioty: [
+        { id: 1, nazwa: 'Informatyka', sala: 'Lab 204' },
+        { id: 2, nazwa: 'Matematyka', sala: 'Sala 108' },
+        { id: 3, nazwa: 'Cyberbezpieczeństwo', sala: 'Lab 206' }
+      ],
+      oceny: [
+        { id: 1, uczen_id: 1, przedmiot_id: 1, ocena: 6 },
+        { id: 2, uczen_id: 2, przedmiot_id: 1, ocena: 4 },
+        { id: 3, uczen_id: 3, przedmiot_id: 1, ocena: 5 },
+        { id: 4, uczen_id: 4, przedmiot_id: 3, ocena: 6 },
+        { id: 5, uczen_id: 5, przedmiot_id: 2, ocena: 3 },
+        { id: 6, uczen_id: 1, przedmiot_id: 3, ocena: 5 },
+        { id: 7, uczen_id: 6, przedmiot_id: 1, ocena: 5 },
+        { id: 8, uczen_id: 2, przedmiot_id: 2, ocena: 4 }
+      ]
+    };
+
+    const sqlPresets = [
+      "SELECT id, imie, nazwisko, klasa FROM uczniowie WHERE klasa = '1A' ORDER BY nazwisko ASC;",
+      "SELECT u.imie, u.nazwisko, p.nazwa, o.ocena FROM oceny o JOIN uczniowie u ON o.uczen_id = u.id JOIN przedmioty p ON o.przedmiot_id = p.id WHERE o.ocena >= 5 ORDER BY o.ocena DESC;",
+      "SELECT p.nazwa, COUNT(o.id) AS liczba_ocen, ROUND(AVG(o.ocena), 2) AS srednia FROM oceny o JOIN przedmioty p ON o.przedmiot_id = p.id GROUP BY p.nazwa ORDER BY srednia DESC;",
+      "SELECT * FROM uczniowie WHERE nazwisko = '' OR '1'='1';"
+    ];
+
+    function loadSqlPreset(idx) {
+      const inp = document.getElementById('sql-query-input');
+      if (inp) inp.value = sqlPresets[idx] || sqlPresets[0];
+      runSqlSandbox();
+    }
+
+    function evalSqlWhere(row, whereClause) {
+      const conds = whereClause.split(/\s+AND\s+/i);
+      return conds.every(condRaw => {
+        const cond = condRaw.trim();
+        let m = cond.match(/^([\w.]+)\s+LIKE\s+'([^']+)'$/i);
+        if (m) {
+          const val = String(row[m[1]] ?? row[m[1].split('.').pop()] ?? '').toLowerCase();
+          const pattern = '^' + m[2].toLowerCase().replace(/%/g, '.*').replace(/_/g, '.') + '$';
+          return new RegExp(pattern).test(val);
+        }
+        m = cond.match(/^([\w.]+)\s*(=|!=|>=|<=|>|<)\s*(?:'([^']*)'|(-?\d+(?:\.\d+)?))$/);
+        if (!m) return true;
+        const col = m[1];
+        const op = m[2];
+        const target = m[3] !== undefined ? m[3] : Number(m[4]);
+        const actual = row[col] !== undefined ? row[col] : row[col.split('.').pop()];
+        if (op === '=') return actual == target;
+        if (op === '!=') return actual != target;
+        if (op === '>=') return Number(actual) >= Number(target);
+        if (op === '<=') return Number(actual) <= Number(target);
+        if (op === '>') return Number(actual) > Number(target);
+        if (op === '<') return Number(actual) < Number(target);
+        return true;
+      });
+    }
+
+    function runSqlSandbox() {
+      const inp = document.getElementById('sql-query-input');
+      const box = document.getElementById('sql-result-box');
+      const meta = document.getElementById('sql-exec-meta');
+      if (!inp || !box) return;
+
+      const raw = inp.value.trim().replace(/;+\s*$/, '');
+      if (!raw) return;
+
+      // SQL Injection awareness detector
+      if (/'\s*OR\s*'1'\s*=\s*'1'|DROP\s+TABLE|DELETE\s+FROM\s+\w+\s*$/i.test(raw)) {
+        if (meta) meta.innerHTML = '<span class="text-rose-300 font-bold">Wykryto niebezpieczny wzorzec SQL Injection lub kasowanie bez WHERE!</span>';
+        box.innerHTML = `
+          <div class="p-3 rounded-lg bg-rose-500/10 border border-rose-500/40 text-rose-200 space-y-2 text-[11px]">
+            <div class="font-bold">Symulacja podatności SQL Injection zatrzymana</div>
+            <p>Wstrzyknięcie warunku <code>OR '1'='1'</code> omija filtr nazwiska i zwraca wszystkie rekordy z tabeli.</p>
+            <p class="text-emerald-300">Poprawna obrona w Pythonie (sqlite3): <code>cursor.execute("SELECT * FROM uczniowie WHERE nazwisko = ?", (nazwisko,))</code></p>
+          </div>
+        `;
+        unlockBadge('badge-sql');
+        return;
+      }
+
+      const selMatch = raw.match(/^SELECT\s+([\s\S]+?)\s+FROM\s+([\w]+)(?:\s+(\w+))?(.*)$/i);
+      if (!selMatch) {
+        if (meta) meta.innerHTML = '<span class="text-amber-300">Silnik obsługuje zapytania SELECT ... FROM ...</span>';
+        box.innerHTML = '<div class="text-amber-300">Sprawdź składnię: zacznij od SELECT kolumny FROM nazwa_tabeli.</div>';
+        return;
+      }
+
+      const selectPart = selMatch[1].trim();
+      const baseTableName = selMatch[2].toLowerCase();
+      const baseAlias = selMatch[3] && !/^(INNER|LEFT|JOIN|WHERE|GROUP|ORDER|LIMIT)$/i.test(selMatch[3]) ? selMatch[3] : null;
+      let rest = (baseAlias ? selMatch[4] : ((selMatch[3] || '') + selMatch[4])).trim();
+
+      const baseRows = sqlDbTables[baseTableName];
+      if (!baseRows) {
+        box.innerHTML = `<div class="text-rose-300">Nieznana tabela "${escapeHtml(baseTableName)}". Dostępne: uczniowie, przedmioty, oceny.</div>`;
+        return;
+      }
+
+      let rows = baseRows.map(r => {
+        const obj = { ...r };
+        Object.keys(r).forEach(k => {
+          obj[`${baseTableName}.${k}`] = r[k];
+          if (baseAlias) obj[`${baseAlias}.${k}`] = r[k];
+        });
+        return obj;
+      });
+
+      // Handle JOINs
+      const joinRegex = /^(?:INNER\s+|LEFT\s+)?JOIN\s+([\w]+)(?:\s+(\w+))?\s+ON\s+([\w.]+)\s*=\s*([\w.]+)\s*/i;
+      let jm;
+      while ((jm = rest.match(joinRegex))) {
+        const jTable = jm[1].toLowerCase();
+        const jAlias = jm[2] || jTable;
+        const leftKey = jm[3];
+        const rightKey = jm[4];
+        const jRows = sqlDbTables[jTable] || [];
+        const joined = [];
+        for (const lr of rows) {
+          for (const rr of jRows) {
+            const rPrefixed = { ...rr };
+            Object.keys(rr).forEach(k => {
+              rPrefixed[`${jTable}.${k}`] = rr[k];
+              rPrefixed[`${jAlias}.${k}`] = rr[k];
+            });
+            const lVal = lr[leftKey] !== undefined ? lr[leftKey] : rPrefixed[leftKey];
+            const rVal = rPrefixed[rightKey] !== undefined ? rPrefixed[rightKey] : lr[rightKey];
+            if (lVal !== undefined && lVal === rVal) {
+              joined.push({ ...lr, ...rPrefixed, ...rr });
+            }
+          }
+        }
+        rows = joined;
+        rest = rest.slice(jm[0].length).trim();
+      }
+
+      // Parse WHERE / GROUP BY / ORDER BY / LIMIT
+      const whereMatch = rest.match(/^WHERE\s+([\s\S]+?)(?=\s+(?:GROUP\s+BY|ORDER\s+BY|LIMIT)\b|$)/i);
+      if (whereMatch) {
+        rows = rows.filter(r => evalSqlWhere(r, whereMatch[1]));
+        rest = rest.slice(whereMatch[0].length).trim();
+      }
+
+      const groupMatch = rest.match(/^GROUP\s+BY\s+([\w.]+)\s*/i);
+      let isGrouped = false;
+      if (groupMatch) {
+        isGrouped = true;
+        const gCol = groupMatch[1];
+        const groups = new Map();
+        for (const r of rows) {
+          const key = r[gCol] !== undefined ? r[gCol] : r[gCol.split('.').pop()];
+          if (!groups.has(key)) groups.set(key, []);
+          groups.get(key).push(r);
+        }
+        rows = [...groups.entries()].map(([k, list]) => ({ __groupKey: k, __groupRows: list, [gCol]: k, [gCol.split('.').pop()]: k }));
+        rest = rest.slice(groupMatch[0].length).trim();
+      }
+
+      // Build output columns
+      let outCols = [];
+      let finalRows = [];
+
+      if (selectPart === '*') {
+        const sample = rows[0] || baseRows[0] || {};
+        outCols = Object.keys(sample).filter(k => !k.includes('.') && !k.startsWith('__'));
+        finalRows = rows.map(r => {
+          const o = {};
+          outCols.forEach(c => o[c] = r[c]);
+          return o;
+        });
+      } else {
+        const exprs = selectPart.split(',').map(s => s.trim());
+        finalRows = rows.map(r => {
+          const o = {};
+          exprs.forEach(ex => {
+            const aliasM = ex.match(/^([\s\S]+?)\s+AS\s+([\w]+)$/i);
+            const rawExpr = aliasM ? aliasM[1].trim() : ex;
+            const colLabel = aliasM ? aliasM[2] : rawExpr.split('.').pop();
+            if (!outCols.includes(colLabel)) outCols.push(colLabel);
+
+            if (isGrouped) {
+              if (/^COUNT\(/i.test(rawExpr)) {
+                o[colLabel] = r.__groupRows.length;
+              } else if (/AVG\(([\w.]+)\)/i.test(rawExpr)) {
+                const c = rawExpr.match(/AVG\(([\w.]+)\)/i)[1];
+                const vals = r.__groupRows.map(x => Number(x[c] ?? x[c.split('.').pop()]));
+                const avg = vals.reduce((a, b) => a + b, 0) / (vals.length || 1);
+                o[colLabel] = /ROUND\(/i.test(rawExpr) ? Number(avg.toFixed(2)) : Number(avg.toFixed(3));
+              } else {
+                o[colLabel] = r[rawExpr] !== undefined ? r[rawExpr] : r[rawExpr.split('.').pop()];
+              }
+            } else {
+              o[colLabel] = r[rawExpr] !== undefined ? r[rawExpr] : r[rawExpr.split('.').pop()];
+            }
+          });
+          return o;
+        });
+      }
+
+      const orderMatch = rest.match(/^ORDER\s+BY\s+([\w.]+)(?:\s+(ASC|DESC))?\s*/i);
+      if (orderMatch) {
+        const oCol = orderMatch[1].split('.').pop();
+        const desc = (orderMatch[2] || 'ASC').toUpperCase() === 'DESC';
+        finalRows.sort((a, b) => {
+          const va = a[oCol], vb = b[oCol];
+          if (typeof va === 'number' && typeof vb === 'number') return desc ? vb - va : va - vb;
+          return desc ? String(vb).localeCompare(String(va), 'pl') : String(va).localeCompare(String(vb), 'pl');
+        });
+        rest = rest.slice(orderMatch[0].length).trim();
+      }
+
+      const limitMatch = rest.match(/^LIMIT\s+(\d+)/i);
+      if (limitMatch) {
+        finalRows = finalRows.slice(0, parseInt(limitMatch[1], 10));
+      }
+
+      if (meta) meta.innerHTML = `<span class="text-lime-300 font-bold">✓ Zwrócono wierszy: ${finalRows.length}</span>`;
+      box.innerHTML = finalRows.length === 0
+        ? '<div class="text-slate-400">Brak wierszy spełniających warunek WHERE.</div>'
+        : `
+          <table class="w-full text-left border-collapse text-[11px]">
+            <thead>
+              <tr class="bg-slate-900 border-b border-slate-800 text-lime-300">
+                ${outCols.map(c => `<th class="px-3 py-2">${escapeHtml(c)}</th>`).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              ${finalRows.map(r => `
+                <tr class="border-b border-slate-800/60 hover:bg-slate-900/40">
+                  ${outCols.map(c => `<td class="px-3 py-1.5 text-slate-200">${escapeHtml(r[c] ?? '')}</td>`).join('')}
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `;
+      sound.success();
+      unlockBadge('badge-sql');
     }
 
     let algoConverterTested = false;
@@ -8815,6 +11052,36 @@ Wszystkie zaplanowane zakupy zostały zrealizowane zgodnie z założonym budżet
           "Nie może zawierać liczb parzystych"
         ],
         correct: 2
+      },
+      {
+        q: "Który zapis w Pythonie bezpiecznie zamyka plik po zakończeniu bloku i chroni polskie litery (ą, ć, ę, ź) w UTF-8?",
+        options: [
+          "open('raport.csv', 'w')",
+          "with open('raport.csv', encoding='utf-8') as f:",
+          "file.read('raport.csv', ascii=True)",
+          "import csv without close"
+        ],
+        correct: 1
+      },
+      {
+        q: "Co ukrywa tryb Incognito w przeglądarce, a co nadal widzi odwiedzana strona internetowa?",
+        options: [
+          "Ukrywa lokalną historię po zamknięciu karty, przy czym nadal widoczne pozostają adres IP oraz parametry przeglądarki (Fingerprint)",
+          "Całkowicie zmienia adres IP na inny kraj jak sieć TOR",
+          "Wyłącza serwer DNS i blokuje wszystkie certyfikaty HTTPS",
+          "Automatycznie szyfruje bazę SQLite na dysku użytkownika"
+        ],
+        correct: 0
+      },
+      {
+        q: "Jaką rolę pełni w Pythonie sqlite3 zapis cursor.execute(\"SELECT * FROM uczniowie WHERE nazwisko = ?\", (szukane,))?",
+        options: [
+          "Przyspiesza pobieranie zdjęć JPEG",
+          "Oddziela strukturę zapytania SQL od danych użytkownika i zabezpiecza przed atakiem SQL Injection",
+          "Automatycznie tworzy kopię zapasową do pliku CSV",
+          "Usuwa klucz główny z tabeli uczniowie"
+        ],
+        correct: 1
       }
     ];
 
