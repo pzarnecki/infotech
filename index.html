@@ -415,15 +415,15 @@
         <div class="space-y-2.5 flex-1">
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-[10px] font-mono px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 font-bold uppercase tracking-wider">
-              NOWY PROJEKT PRAKTYCZNY &bull; LICEUM (PRACA W ZESPOLE GOOGLE + AI)
+              NOWY PROJEKT ZESPOŁOWY &bull; LICEUM (CHMURA GOOGLE + AI)
             </span>
-            <span class="text-[11px] font-mono text-slate-400">Darmowe narzędzia &bull; 3 osoby w grupie</span>
+            <span class="text-[11px] font-mono text-slate-400">Darmowe narzędzia &bull; Grupy 3-osobowe</span>
           </div>
           <h2 class="text-xl font-bold font-mono text-white">
-            Sprint Zespołowy: Dysk Google, Arkusze, Research z AI i Prezentacja
+            Projekt praktyczny w grupie: Dysk Google, Arkusze, AI i Prezentacja
           </h2>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl">
-            Więcej praktyki zamiast suchej teorii: zakładacie wspólny folder na Dysku Google, testujecie prompty R.K.F.O. w darmowym AI, weryfikujecie liczby operatorami wyszukiwania, robicie wykres w Arkuszach Google i wspólnie składacie 7-slajdową prezentację z komentarzami oraz historią wersji.
+            Więcej praktyki i wspólnej pracy na zajęciach. W trzyosobowych grupach zakładacie wspólny folder na Dysku Google, testujecie prompty w darmowym AI, sprawdzacie liczby w sieci, liczycie dane w Arkuszach Google z wykresem i razem składacie 7-slajdową prezentację z komentarzami oraz historią wersji. (Krótszy projekt wprowadzający AI Radar 2026 zostaje bez zmian w Module 05.)
           </p>
         </div>
         <div class="flex flex-wrap lg:flex-col items-stretch sm:items-center lg:items-end gap-2 shrink-0">
@@ -431,7 +431,7 @@
             Instrukcja projektu (Moduł 11)
           </button>
           <button onclick="openLesson('mod-proj', 'lab')" class="px-4 py-2.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/50 text-xs font-mono font-bold transition">
-            Generator Zespołu &amp; Kanban &rarr;
+            Podział ról i zadania &rarr;
           </button>
         </div>
       </div>
@@ -2988,8 +2988,8 @@
               "desc": "Przy prośbie o BLIK na komunikatorze lub telefonie rozłącz się i zadzwoń samodzielnie do tej osoby albo zapytaj o szczegół znany tylko wam obojgu."
             },
             {
-              "title": "Uruchom 3 zadania naprawy promptów w zakładce 2",
-              "desc": "Przejdź do sekcji Warsztat Pisania Promptów w Laboratorium i przećwicz poprawianie typowych słabych poleceń."
+              "title": "Uruchom 3 zadania naprawy promptów w zakładce „2. Projekty & Ćwiczenia AI”",
+              "desc": "Przejdź do sekcji Warsztat Pisania Promptów w drugiej zakładce modułu i przećwicz poprawianie słabych poleceń."
             }
           ],
           "troubleshoot": [
@@ -3003,72 +3003,72 @@
       ],
       "slides": [
         {
-          "title": "Dlaczego Sztuczna Inteligencja kłamie? (Mechanizm Halucynacji)",
+          "title": "Dlaczego Sztuczna Inteligencja kłamie? (Mechanizm halucynacji)",
           "points": [
-            "Modele językowe (LLM) nie przeszukują encyklopedii w pamięci – one obliczają prawdopodobieństwo kolejnego słowa (tokenu) w zdaniu.",
-            "Halucynacja to zjawisko generowania przez model całkowicie zmyślonych faktów, dat, wyroków sądowych lub nieistniejących tytułów książek.",
-            "Model zawsze dąży do bycia pomocnym i pewnym siebie: zamiast przyznać 'nie wiem', często płynnie zmyśla brakujące ogniwo.",
-            "Złota zasada pracy z GenAI: Każda liczba, cytat, przepis prawny i data wygenerowana przez AI wymaga weryfikacji przez człowieka."
+            "Modele językowe (LLM) obliczają prawdopodobieństwo kolejnego słowa w zdaniu, zamiast zaglądać do encyklopedii.",
+            "Halucynacja polega na generowaniu zmyślonych faktów, dat, wyroków albo nieistniejących tytułów książek w pewnym, przekonującym tonie.",
+            "Model woli dopowiedzieć zmyślone ogniwo niż przyznać wprost, że nie zna odpowiedzi.",
+            "Każda liczba, cytat, przepis prawny i data wygenerowana przez AI wymaga sprawdzenia przez człowieka."
           ],
-          "notes": "Ciekawostka: Głośna sprawa z USA pokazała, jak groźne są halucynacje AI – doświadczony prawnik złożył w sądzie pismo z 6 precedensami, które w całości zmyślił ChatGPT, i dostał surową karę!"
+          "notes": "Ciekawostka: w głośnej sprawie z USA prawnik złożył w sądzie pismo z 6 wyrokami zmyślonymi przez ChatGPT i dostał karę finansową."
         },
         {
-          "title": "Uziemianie Wiedzy (Grounding / RAG) w Google NotebookLM",
+          "title": "Uziemianie wiedzy (Grounding / RAG) w Google NotebookLM",
           "points": [
-            "Zamiast polegać na ogólnej 'pamięci' internetu modelu, możemy dać mu własną, zamkniętą teczkę zweryfikowanych dokumentów (PDF, artykuły, notatki). [1]",
-            "Technika RAG (Retrieval-Augmented Generation) nakazuje modelowi szukać odpowiedzi WYŁĄCZNIE w podanych przez Ciebie źródłach.",
-            "Każda odpowiedź w Google NotebookLM posiada klikalne przypisy cyfrowe prowadzące dokładnie do akapitu w oryginalnym dokumencie.",
-            "Jeśli w źródłach nie ma odpowiedzi – dobrze uziemiony asystent odpowiada: 'W dostarczonych materiałach brak informacji na ten temat'."
+            "Zamiast polegać na ogólnej wiedzy modelu z internetu, dajemy mu własną teczkę sprawdzonych plików PDF i notatek. [1]",
+            "Technika RAG nakazuje modelowi szukać odpowiedzi wyłącznie w dostarczonych przez Ciebie dokumentach.",
+            "Każda odpowiedź w Google NotebookLM ma klikalne przypisy prowadzące wprost do akapitu w źródle.",
+            "Gdy w plikach brakuje odpowiedzi, poprawnie ustawiony asystent zgłasza brak informacji."
           ],
-          "notes": "Podpowiedź: Kliknij pomarańczowy indeks [1] na tym slajdzie, aby zweryfikować uziemienie źródłowe i odblokować w Pokoju Trofeów odznakę 'Uziemiony Analityk AI'."
+          "notes": "Kliknij pomarańczowy indeks [1] na tym slajdzie, aby zweryfikować źródło i odblokować w Pokoju Trofeów odznakę Uziemiony Analityk AI."
         },
         {
-          "title": "Inżynieria Promptu R.K.F.O.: Jak sterować zachowaniem modelu?",
+          "title": "Inżynieria promptu R.K.F.O.: jak kierować odpowiedzią modelu",
           "points": [
-            "Słaby prompt ('Napisz wypracowanie o ekologii') daje nijaką, ogólnikową odpowiedź pełną lania wody.",
-            "R (Rola): Określ kim ma być AI (np. 'Jesteś doświadczonym dziennikarzem śledczym i fact-checkerem').",
-            "K (Kontekst): Podaj cel, odbiorcę i sytuację (np. 'Przygotowujesz materiał dla licealistów na lekcję informatyki').",
-            "F + O (Format i Ograniczenia): Zdefiniuj strukturę (tabela, 5 punktów) oraz ZAKAZY (np. 'Nie podawaj gotowej odpowiedzi, zadawaj pytania naprowadzające')."
+            "Ogólnikowy prompt („Napisz wypracowanie o ekologii”) daje powierzchowną odpowiedź pełną lania wody.",
+            "R (Rola): określ, w kogo ma wcielić się asystent, na przykład w dziennikarza sprawdzającego fakty.",
+            "K (Kontekst): podaj cel, odbiorcę i sytuację, na przykład lekcję informatyki w liceum.",
+            "F + O (Format i Ograniczenia): określ układ (tabela, 5 punktów) i jasne zakazy, na przykład zakaz zmyślania źródeł."
           ],
-          "notes": "Wskazówka do projektu: W zakładce „2. Laboratorium” czeka Konstruktor R.K.F.O. – przetestuj na żywo różnicę między słabym promptem za 25 pkt a profesjonalnym szablonem na 100 pkt!"
+          "notes": "W zakładce „2. Projekty & Ćwiczenia AI” czeka Konstruktor R.K.F.O., w którym sprawdzisz różnicę między słabym a precyzyjnym poleceniem."
         },
         {
-          "title": "Deepfake, Bańki Informacyjne & Bezpieczeństwo Promptów",
+          "title": "Deepfake, bańki informacyjne i prywatność w rozmowach z AI",
           "points": [
-            "Generatywne AI obniżyło koszt tworzenia fałszywych nagrań głosu (vishing) oraz realistycznych zdjęć i wideo (deepfake).",
-            "Nie wklejaj do publicznych czatów AI swoich danych wrażliwych: numeru PESEL, haseł, prywatnych zdjęć ani poufnych dokumentów szkolnych.",
-            "Każdy system oparty o AI może zostać zmanipulowany przez użytkownika (Prompt Injection – próba obejścia reguł asystenta).",
-            "Zawsze oznaczaj materiały stworzone lub istotnie przetworzone przez AI zgodnie z zasadami etyki szkolnej i regulacjami EU AI Act."
+            "Generatywne AI mocno obniżyło koszt tworzenia fałszywych nagrań głosu (vishing) oraz realistycznych filmów (deepfake).",
+            "Nie wklejaj do publicznych czatów AI danych wrażliwych: numeru PESEL, haseł, prywatnych zdjęć ani dokumentów szkolnych.",
+            "System oparty na AI można zmanipulować sprytnie ułożonym poleceniem (Prompt Injection).",
+            "Oznaczaj materiały przygotowane z pomocą AI zgodnie z zasadami szkoły i wymogami EU AI Act."
           ],
-          "notes": "Ciekawostka: Ataki Prompt Injection potrafią oszukać nawet komercyjne boty bankowe czy salonów samochodowych – w 2023 r. internauci zmusili czatbota dealera Chevy do 'sprzedaży' nowego auta za 1 dolara!"
+          "notes": "Ciekawostka: ataki Prompt Injection potrafią zmylić nawet firmowe boty. W 2023 roku internauci nakłonili czatbota salonu samochodowego do oferty sprzedaży auta za 1 dolara."
         },
         {
-          "title": "Projekt Poszukiwawczy: AI Radar 2026 (ai.zarnecki.org + Prezentacja)",
+          "title": "Projekt badawczy: AI Radar 2026 (ai.zarnecki.org i prezentacja)",
           "points": [
-            "Wasze zadanie w zespołach (2–3 os.): Przeprowadźcie krótkie śledztwo o tym, co naprawdę dzieje się teraz w świecie AI – używając portalu ai.zarnecki.org oraz weryfikacji w realnej sieci!",
-            "Ścieżka 1 – 'Co nowego w AI?': Zbadaj gorący trend z 2025/2026 r. (agenci AI, generowanie wideo/głosu, modele rozumujące, AI w grach lub medycynie).",
-            "Ścieżka 2 – 'Złap AI na kłamstwie': Przeprowadź test wiarygodności na ai.zarnecki.org (słaby vs precyzyjny prompt) i skonfrontuj z twardymi faktami z Google.",
-            "Ścieżka 3 – 'Rachunek za AI (Prąd, Praca, Prawo)': Zrób debatę Za/Przeciw na ai.zarnecki.org i zbierz prawdziwe liczby (zużycie prądu/wody, rynek pracy, EU AI Act)."
+            "Zadanie w parach lub grupach 3-osobowych: przeprowadzacie krótkie śledztwo na portalu ai.zarnecki.org i sprawdzacie odpowiedzi w sieci.",
+            "Ścieżka 1 (Co nowego w AI?): opisujecie świeży trend z 2025/2026 roku, na przykład agenty AI, generowanie wideo, gry lub medycynę.",
+            "Ścieżka 2 (Złap AI na kłamstwie): porównujecie słaby i dokładny prompt na ai.zarnecki.org oraz konfrontujecie wynik z wyszukiwarką Google.",
+            "Ścieżka 3 (Rachunek za AI): zbieracie twarde dane o zużyciu prądu i wody przez centra danych, rynku pracy oraz przepisach EU AI Act."
           ],
-          "notes": "Wskazówka do projektu: W zakładce „2. Laboratorium” znajdziecie bezpośredni link do ai.zarnecki.org, gotową Kartę Projektu do pobrania w PDF oraz szablon wszystkich 5 wymaganych slajdów bez ściany tekstu!"
+          "notes": "W zakładce „2. Projekty & Ćwiczenia AI” znajduje się link do ai.zarnecki.org, Karta Projektu PDF i układ 5 slajdów bez długich ścian tekstu."
         }
       ],
       "classroom": {
-        "title": "Misja LO-05: Projekt „AI Radar 2026” – Śledztwo z ai.zarnecki.org & Prezentacja (5–6 Slajdów)",
-        "goal": "Potrafisz wykorzystać portal ai.zarnecki.org jako asystenta badawczego, zweryfikować jego odpowiedzi w aktualnych źródłach internetowych (2025/2026) i przedstawić wnioski w zwięzłej 5-slajdowej prezentacji bez ściany tekstu.",
+        "title": "Misja LO-05: Projekt AI Radar 2026 (ai.zarnecki.org i prezentacja 5-6 slajdów)",
+        "goal": "Sprawdzisz w praktyce, jak portal ai.zarnecki.org radzi sobie z pytaniami badawczymi, porównasz odpowiedzi z aktualnymi źródłami z internetu i przedstawisz wnioski na 5-6 zwięzłych slajdach.",
         "steps": [
-          "Krok 1 (Zespół i ścieżka): Dobierzcie się w pary lub zespoły 3-osobowe i wybierzcie w Laboratorium jedną z 3 ścieżek (Ścieżka 1: Co nowego w AI? | Ścieżka 2: Złap AI na kłamstwie | Ścieżka 3: Rachunek za AI).",
-          "Krok 2 (Śledztwo na ai.zarnecki.org): Otwórzcie https://ai.zarnecki.org, przeprowadźcie rozmowę badawczą na wybrany temat i zróbcie minimum 1 zrzut ekranu (screenshot) z odpowiedzią AI.",
-          "Krok 3 (Weryfikacja w sieci): Znajdźcie w wyszukiwarce min. 2–3 potwierdzone źródła z 2025/2026 r. i sprawdźcie, co AI wiedziało dobrze, a co się zmieniło lub było halucynacją.",
-          "Krok 4 (Prezentacja i Classroom): Przygotujcie 5–6 slajdów bez ściany tekstu (wg schematu z Laboratorium lub PDF) i prześlijcie link/plik z notatką w Google Classroom."
+          "Krok 1 (Zespół i ścieżka): dobierzcie się w pary lub grupy 3-osobowe i wybierzcie jedną z 3 ścieżek śledztwa (Nowości AI, Złap AI na kłamstwie lub Rachunek za AI).",
+          "Krok 2 (Rozmowa na ai.zarnecki.org): wejdźcie na https://ai.zarnecki.org, zadajcie serię pytań w wybranej ścieżce i zróbcie minimum 1 zrzut ekranu z odpowiedzią AI.",
+          "Krok 3 (Sprawdzenie faktów): znajdźcie w sieci 2-3 pewne źródła z 2025 lub 2026 roku i zaznaczcie, co model podał dobrze, a co zmyślił.",
+          "Krok 4 (Prezentacja i oddanie pracy): ułóżcie 5-6 czytelnych slajdów według schematu z zakładki „2. Projekty & Ćwiczenia AI” (albo z PDF) i wyślijcie link w Classroom."
         ],
         "rubric": {
-          "3": "Zespół przygotował prezentację (min. 4 slajdy), skorzystał z ai.zarnecki.org i przedstawił podstawowe informacje na wybrany temat.",
-          "4": "Kompletna prezentacja (5 slajdów), zamieszczony zrzut ekranu z ai.zarnecki.org oraz podane konkretne źródła internetowe weryfikujące odpowiedź AI.",
-          "5": "Czytelne slajdy BEZ ściany tekstu, wyraźne porównanie wiedzy modelu z aktualnymi faktami z sieci (2025/2026) oraz sprawne 3–4 minutowe wystąpienie zespołu.",
-          "6": "Wyzwanie z gwiazdką: Ocena 5 + pokazanie, jak doprecyzowanie promptu (R.K.F.O.) naprawiło błąd/halucynację modelu LUB znalezienie wyjątkowo trafnego, aktualnego przykładu i obrona tezy w pytaniach od klasy."
+          "3": "Zespół przygotował minimum 4 slajdy, skorzystał z ai.zarnecki.org i przedstawił podstawowe informacje.",
+          "4": "Kompletna prezentacja (5 slajdów), wklejony zrzut ekranu z ai.zarnecki.org oraz podane konkretne linki weryfikujące odpowiedź AI.",
+          "5": "Czytelne slajdy bez ściany tekstu, wyraźne zestawienie odpowiedzi AI z faktami z internetu (2025/2026) i sprawne 3-4 minutowe wystąpienie.",
+          "6": "Ocena 5 oraz pokazanie, jak poprawienie promptu metodą R.K.F.O. naprawiło wcześniejszy błąd modelu, albo obrona ciekawego przykładu w pytaniach klasy."
         },
-        "teacher_copy": "PROJEKT ZESPOŁOWY (LICEUM): AI Radar 2026 – Śledztwo z ai.zarnecki.org & Prezentacja\n\nZespoły (2–3 osoby), przygotowujemy krótki projekt badawczy:\n1. Wejdźcie na stronę zajęć (Moduł 05 -> Laboratorium) lub pobierzcie PDF z instrukcją.\n2. Wybierzcie jedną z 3 ścieżek (Nowości AI / Test wiarygodności / Prąd, Praca, Prawo).\n3. Przeprowadźcie research na https://ai.zarnecki.org, zróbcie zrzut ekranu i sprawdźcie odpowiedzi w realnym internecie.\n4. Stwórzcie prezentację (5–6 slajdów, zero ściany tekstu) i oddajcie w Classroom.",
+        "teacher_copy": "PROJEKT ZESPOŁOWY (LICEUM): AI Radar 2026 (ai.zarnecki.org i prezentacja)\n\nPracujecie w zespołach 2-3 osobowych:\n1. Wejdźcie na stronę zajęć (Moduł 05 -> zakładka 2. Projekty & Ćwiczenia AI) albo pobierzcie PDF z instrukcją.\n2. Wybierzcie jedną z 3 ścieżek (Nowości AI / Złap AI na kłamstwie / Rachunek za AI: prąd, praca, prawo).\n3. Przetestujcie model na https://ai.zarnecki.org, zróbcie zrzut ekranu i sprawdźcie odpowiedzi w realnym internecie.\n4. Przygotujcie 5-6 slajdów bez ściany tekstu i oddajcie pracę w Google Classroom.",
         "student_copy": "--- ZGŁOSZENIE PROJEKTU: AI RADAR 2026 (LO-05) ---\nSkład zespołu (Imiona i Nazwiska): [WPISZ TUTAJ]\nKlasa: [WPISZ KLASĘ]\nWybrana ścieżka (1 / 2 / 3) i temat śledztwa: [WPISZ TEMAT]\n1. Najważniejsze odkrycie (ai.zarnecki.org vs realne źródła z 2025/2026 r.):\n[WPISZ 1-2 ZDANIA CO SIĘ ZGADZAŁO, A CO ZASKOCZYŁO LUB BYŁO HALUCYNACJĄ]\n2. Linki do sprawdzonych źródeł w internecie (min. 2):\n- [LINK 1]\n- [LINK 2]\n3. Link do naszej prezentacji (lub informacja o załączonym pliku PDF/PPTX):\n[WKLEJ LINK DO PREZENTACJI]\n-----------------------------------------------------"
       },
       "checklist": [
@@ -9367,11 +9367,11 @@ print(hashlib.sha256(haslo.encode('utf-8')).hexdigest())</code></pre>
         const projBadge = isTech ? 'PROJEKT INŻYNIERSKI • TECHNIKUM' : 'PROJEKT POSZUKIWACZY • LICEUM';
         const projMeta = isTech ? '2–3 OSOBY • KOD / AUDYT • DEMO DAY' : '2–3 OSOBY • 5–6 SLAJDÓW • DEMO DAY';
         const projTitle = isTech
-          ? 'Projekt „AI Tech Lab 2026” — Audyt, Kod i Benchmark na <span class="text-sky-400">ai.zarnecki.org</span>'
-          : 'Projekt „AI Radar 2026” — Śledztwo z <span class="text-sky-400">ai.zarnecki.org</span> i Prezentacja';
+          ? 'Projekt „AI Tech Lab 2026”: audyt, kod i benchmark na <span class="text-sky-400">ai.zarnecki.org</span>'
+          : 'Projekt „AI Radar 2026”: śledztwo na <span class="text-sky-400">ai.zarnecki.org</span> i prezentacja';
         const projDesc = isTech
           ? 'Wybierz ścieżkę inżynierską (T1 Red/Blue Team, T2 Logi Python + Colab lub T3 Benchmark i Markdown), przetestuj granice modeli na <strong>ai.zarnecki.org</strong> i zbierz dowody techniczne.'
-          : 'Wybierz jedną z 3 ścieżek poniżej, użyj portalu <strong>ai.zarnecki.org</strong> jako asystenta badawczego, sprawdź odpowiedzi w aktualnych źródłach i przygotuj zwięzłą prezentację bez ściany tekstu.';
+          : 'Wybierz jedną z 3 ścieżek poniżej, przetestuj portal <strong>ai.zarnecki.org</strong>, sprawdź odpowiedzi w aktualnych źródłach z sieci i ułóż krótką prezentację bez ściany tekstu. Większy projekt łączący całą chmurę Google znajdziesz osobno w Module 11.';
         const projPdf = isTech ? 'materialy/Projekt_AI_Tech_Lab.pdf' : 'materialy/Projekt_AI_Radar_LO.pdf';
         const projPdfLbl = isTech ? 'Pobierz Kartę Technikum (PDF)' : 'Pobierz Kartę Liceum (PDF)';
         const slidesBlueprint = isTech ? [
@@ -9425,8 +9425,8 @@ print(hashlib.sha256(haslo.encode('utf-8')).hexdigest())</code></pre>
             <!-- 5-Slide Presentation Blueprint -->
             <div class="space-y-2.5">
               <div class="flex items-center justify-between text-xs font-mono">
-                <span class="text-sky-300 font-bold">SCHEMAT PREZENTACJI (5–6 SLAJDÓW, BEZ ŚCIANY TEKSTU):</span>
-                <span class="text-[11px] text-slate-400">${isTech ? 'Czas wystąpienia: 4–5 min + Code/Security Review' : 'Czas wystąpienia: 3–4 min + 1 pytanie od klasy'}</span>
+                <span class="text-sky-300 font-bold">Układ prezentacji (5-6 slajdów, bez ściany tekstu):</span>
+                <span class="text-[11px] text-slate-400">${isTech ? 'Czas wystąpienia: 4-5 min i omówienie kodu' : 'Czas wystąpienia: 3-4 min i 1 pytanie od klasy'}</span>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-xs font-sans">
                 ${slidesBlueprint.map(sb => `
