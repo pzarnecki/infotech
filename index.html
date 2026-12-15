@@ -405,16 +405,42 @@
             <span class="cyber-gradient-text">Teoria, przykłady i zadania w jednym miejscu.</span>
           </h1>
           <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-            Sześć działów dopasowanych osobno do Liceum i Technikum. Każdy rozdział ma część tekstową do czytania, interaktywne ćwiczenia w przeglądarce oraz gotowy formularz oddania pracy do Google Classroom.
+            Dwanaście modułów dopasowanych osobno do Liceum i Technikum. Każdy rozdział ma część tekstową do czytania, interaktywne ćwiczenia w przeglądarce oraz gotowy formularz oddania pracy do Google Classroom.
           </p>
         </div>
       </div>
 
-      <!-- 6 TEXTBOOK MODULES CARDS GRID -->
+      <!-- LICEUM PRACTICAL GROUP PROJECT BANNER -->
+      <div id="hub-lo-sprint-banner" class="rounded-2xl border border-emerald-500/40 bg-[#0b1512] p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="space-y-2.5 flex-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[10px] font-mono px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 font-bold uppercase tracking-wider">
+              NOWY PROJEKT PRAKTYCZNY &bull; LICEUM (PRACA W ZESPOLE GOOGLE + AI)
+            </span>
+            <span class="text-[11px] font-mono text-slate-400">Darmowe narzędzia &bull; 3 osoby w grupie</span>
+          </div>
+          <h2 class="text-xl font-bold font-mono text-white">
+            Sprint Zespołowy: Dysk Google, Arkusze, Research z AI i Prezentacja
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl">
+            Więcej praktyki zamiast suchej teorii: zakładacie wspólny folder na Dysku Google, testujecie prompty R.K.F.O. w darmowym AI, weryfikujecie liczby operatorami wyszukiwania, robicie wykres w Arkuszach Google i wspólnie składacie 7-slajdową prezentację z komentarzami oraz historią wersji.
+          </p>
+        </div>
+        <div class="flex flex-wrap lg:flex-col items-stretch sm:items-center lg:items-end gap-2 shrink-0">
+          <button onclick="openLesson('mod-proj', 'slides')" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-xs font-mono font-bold transition">
+            Instrukcja projektu (Moduł 11)
+          </button>
+          <button onclick="openLesson('mod-proj', 'lab')" class="px-4 py-2.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/50 text-xs font-mono font-bold transition">
+            Generator Zespołu &amp; Kanban &rarr;
+          </button>
+        </div>
+      </div>
+
+      <!-- 12 TEXTBOOK MODULES CARDS GRID -->
       <div class="space-y-4">
         <div class="flex items-center justify-between">
           <h2 class="text-lg font-bold font-mono text-white">
-            Spis rozdziałów (6 modułów)
+            Spis rozdziałów (12 modułów)
           </h2>
           <span class="text-xs font-mono text-slate-400">Kliknij dział, aby otworzyć rozdział podręcznika i ćwiczenia</span>
         </div>
@@ -4366,18 +4392,41 @@
         {
           "id": "proj-lo-4",
           "kicker": "Rozdział 04",
-          "title": "Komunikacja w zespole i bezpieczne dzielenie zadań",
-          "lead": "Najczęstszą przyczyną słabej oceny grupowej jest brak wiedzy o tym, co robi reszta zespołu, aż do wieczora przed oddaniem pracy.",
+          "title": "Projekt praktyczny w Chmurze Google: Dysk, Arkusze, AI i Prezentacja",
+          "lead": "Na lekcjach często prosicie o więcej praktycznych zadań zespołowych. Ten projekt łączy darmowe narzędzia Google Workspace, wyszukiwanie informacji, pisanie promptów R.K.F.O. oraz stworzenie konkretnej prezentacji w trzyosobowej grupie.",
           "body": [
-            "Ustalcie w grupie krótkie 5-minutowe spotkanie raz na kilka dni albo stały wątek z trzema zdaniami: co skończyłem, czym zajmuję się teraz i na czym utknąłem. Kiedy ktoś choruje albo ma kłopot z kodem, grupa wie o tym w środę, a dopiero w piątek rano na lekcji nie ma zaskoczenia.",
-            "Warto też wcześniej sprawdzić na wspólnym koncie lub dysku, czy wszyscy mają uprawnienia edycji do prezentacji, dokumentu i repozytorium."
+            "Zaczynacie od wspólnego folderu na Dysku Google o nazwie Zespol_Temat_Klasa z uprawnieniami Edytor dla całej trójki i podfolderami na źródła, dziennik promptów, arkusz danych oraz prezentację. Nigdy nie wysyłacie sobie plików w załącznikach maila ani nie trzymacie ich na prywatnym pulpicie jednej osoby.",
+            "W Dokumencie Google testujecie prompty na darmowym modelu AI (Google Gemini, NotebookLM albo portalu ai.zarnecki.org), porównujecie ogólnikowe pytanie z wersją R.K.F.O. i weryfikujecie liczby na co najmniej trzech stronach znalezionych przez site: lub filetype:pdf. Następnie wprowadzacie dane do Arkuszy Google, wyliczacie sumę lub średnią i podpinacie wygenerowany wykres do wspólnych Prezentacji Google. Na koniec każdy członek grupy zostawia dwa komentarze z @wzmianką w trybie sugestii, a ja przy sprawdzaniu zaglądam do Historii wersji pliku."
           ],
           "steps": [
             {
-              "title": "Rozbij duże zadanie na małe klocki do 60 minut pracy",
-              "desc": "Zamiast jednej karty „Zrobić stronę projektu” utwórz osobne karty: nagłówek, sekcja z wykresem, formularz kontaktowy i testy."
+              "title": "Krok 1: Wspólny folder na Dysku Google i podział 3 ról",
+              "desc": "Ustalcie w grupie role: Koordynator Chmury i Arkuszy, Inżynier Promptów i Weryfikator Źródeł, Architekt Prezentacji i Recenzent."
+            },
+            {
+              "title": "Krok 2: Dokument Google jako dziennik promptów i źródeł",
+              "desc": "Wklejcie 2 warianty promptu, zrzut ekranu rozmowy z AI, listę 3 sprawdzonych linków (site:gov.pl, site:edu.pl, filetype:pdf) oraz poprawki błędów modelu."
+            },
+            {
+              "title": "Krok 3: Arkusz Google z formułami i jednym wykresem",
+              "desc": "Zbierzcie minimum 6 twardych wartości liczbowych z raportów lub mini-ankiety klasowej, policzcie =SUMA() / =ŚREDNIA() i wstawcie czytelny wykres."
+            },
+            {
+              "title": "Krok 4: Prezentacje Google (7 slajdów, historia wersji, komentarze @)",
+              "desc": "Zadbajcie o zasadę jednej myśli na slajd, minimalny rozmiar tekstu 24 pt oraz legalne zdjęcia z Unsplash, Pexels lub Wikimedia z podpisem źródła."
             }
-          ]
+          ],
+          "table": {
+            "title": "Przykładowe 4 tematy projektu praktycznego dla grup 3-osobowych LO",
+            "headers": ["Kod tematu", "Problem badawczy", "Co ląduje w Arkuszu i Prezentacji"],
+            "rows": [
+              ["Temat A", "Detektyw Statystyk AI", "Porównanie 5 faktów z AI kontra oficjalne dane GUS / MEN + wykres trafności"],
+              ["Temat B", "Koszt i energia cyfrowego dnia", "Bilans zużycia energii i transferu dla smartfona, wideo i zapytań AI"],
+              ["Temat C", "Bezpieczny smartfon licealisty", "Audyt uprawnień i zabezpieczeń 5 darmowych aplikacji + lista ostrzeżeń"],
+              ["Temat D", "Pierwsza praca po LO w epoce AI", "Zestawienie 6 realnych ogłoszeń pracy lub staży z wymaganiami cyfrowymi"]
+            ]
+          },
+          "callout": "Każdy darmowy obraz w prezentacji powinien pochodzić ze źródeł wolnych lub otwartych (Unsplash, Pexels, Wikimedia Commons) z krótkim podpisem autora albo domeny w stopce slajdu."
         },
         {
           "id": "proj-lo-5",
@@ -4454,26 +4503,26 @@
         }
       ],
       "classroom": {
-        "title": "Misja Praktyczna LO-11: Organizacja zespołu w Kanban i Git",
-        "goal": "Zaplanuj mini-projekt zespołowy, przetestuj limity WIP na tablicy Kanban oraz przejdź przez cykl gałęzi i commita w symulatorze Git.",
+        "title": "Misja Praktyczna LO-11: Sprint Zespołowy Google Workspace + AI + Prezentacja",
+        "goal": "Zrealizujcie w 3-osobowej grupie wspólny projekt badawczy w darmowych narzędziach Google (Dysk, Dokumenty, Arkusze, Prezentacje) i darmowym AI, dokumentując prompty oraz weryfikację źródeł.",
         "steps": [
-          "W zakładce 2 dodaj własną kartę zadania do tablicy Kanban i przesuń karty przez kolumny z zachowaniem limitu WIP.",
-          "W symulatorze Git wykonaj utworzenie nowej gałęzi, zapis commita oraz scalenie zmian do gałęzi głównej main.",
-          "Uzupełnij kartę projektu poniżej (cel MVP, podział ról) i prześlij do Google Classroom."
+          "W zakładce 2 użyjcie Generatora Zespołu (wybierzcie temat A-D, wpiszcie 3 osoby i załadujcie zadania na tablicę Kanban).",
+          "Utwórzcie wspólny folder na Dysku Google z uprawnieniami Edytor dla całej trójki: Dokument z dziennikiem promptów R.K.F.O., Arkusz z wykresem oraz Prezentację (7 slajdów).",
+          "Wstawcie co najmniej 2 komentarze przez @wzmiankę dla kolegów z grupy, sprawdźcie Historię wersji i oddajcie w Classroom link do wspólnego folderu oraz poniższą kartę zespołu."
         ],
         "rubric": {
-          "3": "Wykonanie ćwiczenia w tablicy Kanban i podanie trzech głównych kolumn.",
-          "4": "Poprawne wyjaśnienie roli limitu WIP oraz wykonanie przepływu commit/merge w symulatorze Git.",
-          "5": "Określenie jasnego MVP i konkretnego podziału zadań dla zespołu 3-osobowego.",
-          "6": "Kompletny plan projektu wraz z opisem pliku README.md i planu awaryjnego na Demo Day."
+          "3": "Wspólny folder na Dysku Google, wybrany temat i podstawowa prezentacja z udziałem każdego członka zespołu.",
+          "4": "Poprawny dziennik promptów R.K.F.O. w Dokumencie Google, 3 zweryfikowane źródła oraz tabela z formułą w Arkuszach.",
+          "5": "Połączony wykres z Arkuszy w Prezentacji Google, czytelne slajdy (>= 24 pt), komentarze @ i ślad pracy każdego członka w Historii wersji.",
+          "6": "Pełna spójność merytoryczna, wykazane i poprawione błędy modelu AI, legalnie podpisane multimedia i pewne wystąpienie Demo Day."
         },
-        "student_copy": "--- PLAN PROJEKTU LO-11 (KANBAN & GIT) ---\nImię i Nazwisko: [WPISZ TUTAJ]\nKlasa: [WPISZ KLASĘ]\n1. Temat i minimalny działający zakres (MVP) Waszego projektu: [ODPOWIEDŹ]\n2. Po co na tablicy Kanban wprowadzamy limit WIP w kolumnie 'W trakcie'?: [ODPOWIEDŹ]\n3. Dlaczego praca przez commity w Git jest bezpieczniejsza niż wysyłanie plików ZIP?: [ODPOWIEDŹ]\n------------------------------------------"
+        "student_copy": "--- KARTA PROJEKTU ZESPOŁOWEGO LO (GOOGLE + AI) ---\nKlasa i skład zespołu (3 osoby + role):\n1. Koordynator Chmury & Arkuszy: [IMIĘ I NAZWISKO]\n2. Inżynier Promptów & Weryfikator: [IMIĘ I NAZWISKO]\n3. Architekt Prezentacji & Recenzent: [IMIĘ I NAZWISKO]\nWybrany temat (A/B/C/D): [WPISZ TEMAT]\nLink do wspólnego folderu na Dysku Google: [WKLEJ LINK]\nNajważniejszy błąd AI wykryty przy sprawdzaniu źródeł: [OPIS]\n------------------------------------------------------"
       },
       "checklist": [
-        "Przeczytaj wszystkie 5 rozdziałów samouczka (MVP, Kanban WIP, Git/GitHub, komunikacja, Demo Day)",
-        "Dodaj i przesuń kartę na tablicy Kanban w zakładce 2 oraz ukończ cykl Git",
-        "Odblokuj odznakę TEAM.GIT",
-        "Wyślij plan projektu do Google Classroom"
+        "Przeczytaj wszystkie 5 rozdziałów samouczka (szczególnie Rozdział 04 o Chmurze Google i AI)",
+        "Wygeneruj podział ról i zadania w Generatorze Zespołu na zakładce 2 oraz ukończ cykl Git",
+        "Załóż wspólny folder Google, Dokument promptów, Arkusz z wykresem i 7-slajdową Prezentację",
+        "Odblokuj odznakę TEAM.GIT i oddaj link zespołu w Google Classroom"
       ],
       "checkpoint": [
         {
@@ -8104,6 +8153,8 @@
         document.getElementById('hub-track-badge').textContent = 'HIGIENA, AI & PYTHON OD ZERA';
         document.getElementById('hub-track-badge').className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-400';
         document.getElementById('hub-track-desc').textContent = 'Higiena cyfrowa, prawo i licencje, dokumenty (ECDL B3), arkusze (ECDL B4), pisanie promptów AI oraz wstęp do programowania w Pythonie.';
+        const loSprintBanner = document.getElementById('hub-lo-sprint-banner');
+        if (loSprintBanner) loSprintBanner.classList.remove('hidden');
       } else {
         techBtn.className = "px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all flex items-center gap-1.5 bg-sky-500/15 text-sky-300 border border-sky-400/40 shadow";
         loBtn.className = "px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all flex items-center gap-1.5 text-slate-400 hover:text-white";
@@ -8113,6 +8164,8 @@
         document.getElementById('hub-track-badge').textContent = 'INŻYNIERIA IT, AI & PYTHON';
         document.getElementById('hub-track-badge').className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-sky-500/15 border border-sky-400/30 text-sky-300';
         document.getElementById('hub-track-desc').textContent = 'Profil techniczny: SHA-256 i OSINT, compliance SBOM, Docs-as-Code, analiza danych w arkuszach, bezpieczeństwo LLM (OWASP) i Python ze słownikami oraz try/except.';
+        const loSprintBanner = document.getElementById('hub-lo-sprint-banner');
+        if (loSprintBanner) loSprintBanner.classList.add('hidden');
       }
 
       updateHubCards();
@@ -9979,6 +10032,46 @@ print(hashlib.sha256(haslo.encode('utf-8')).hexdigest())</code></pre>
               </div>
             </div>
 
+            ${!isTech ? `
+            <!-- LO Google Workspace + AI Sprint Team Generator -->
+            <div class="p-4 rounded-xl bg-[#0b1512] border border-emerald-500/35 space-y-3 font-mono text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-emerald-300 font-bold uppercase text-[11px]">Projekt Praktyczny LO: Generator Zespołu Google Workspace + AI</span>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">Darmowe narzędzia</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                <div>
+                  <label class="text-[10px] text-slate-400 block mb-1">Temat zespołu</label>
+                  <select id="lo-sprint-topic" class="w-full px-2.5 py-1.5 rounded-lg bg-black/70 border border-slate-700 text-white">
+                    <option value="A">Temat A: Detektyw Statystyk AI</option>
+                    <option value="B">Temat B: Energia cyfrowego dnia</option>
+                    <option value="C">Temat C: Bezpieczny smartfon LO</option>
+                    <option value="D">Temat D: Pierwsza praca po LO i AI</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="text-[10px] text-slate-400 block mb-1">1. Koordynator Chmury &amp; Arkuszy</label>
+                  <input id="lo-role-1" type="text" value="Osoba 1" class="w-full px-2.5 py-1.5 rounded-lg bg-black/70 border border-slate-700 text-white">
+                </div>
+                <div>
+                  <label class="text-[10px] text-slate-400 block mb-1">2. Inżynier Promptów &amp; Źródeł</label>
+                  <input id="lo-role-2" type="text" value="Osoba 2" class="w-full px-2.5 py-1.5 rounded-lg bg-black/70 border border-slate-700 text-white">
+                </div>
+                <div>
+                  <label class="text-[10px] text-slate-400 block mb-1">3. Architekt Prezentacji &amp; Recenzent</label>
+                  <input id="lo-role-3" type="text" value="Osoba 3" class="w-full px-2.5 py-1.5 rounded-lg bg-black/70 border border-slate-700 text-white">
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] text-slate-400">Kliknij, aby wpisać podział ról i załadować 5 zadań projektu do tablicy Kanban poniżej.</span>
+                <button onclick="generateLoSprintPlan()" class="px-4 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition shadow">
+                  Załaduj plan zespołu na Kanban &rarr;
+                </button>
+              </div>
+              <pre id="lo-sprint-output" class="hidden p-3 rounded-lg bg-black/75 border border-emerald-500/30 text-emerald-200 text-[11px] whitespace-pre-wrap leading-relaxed"></pre>
+            </div>
+            ` : ''}
+
             <!-- Part 1: Kanban Board -->
             <div class="space-y-3 font-mono text-xs">
               <div class="flex flex-wrap items-center justify-between gap-2">
@@ -10504,6 +10597,42 @@ Uwaga: panel /admin dostępny wyłącznie z sieci wewnętrznej (VPN).`;
 
     function checkProjBadgeUnlock() {
       if (kanbanMoved && gitMergedDone) unlockBadge('badge-proj');
+    }
+
+    function generateLoSprintPlan() {
+      const topicEl = document.getElementById('lo-sprint-topic');
+      const r1 = (document.getElementById('lo-role-1')?.value || 'Osoba 1').trim();
+      const r2 = (document.getElementById('lo-role-2')?.value || 'Osoba 2').trim();
+      const r3 = (document.getElementById('lo-role-3')?.value || 'Osoba 3').trim();
+      const outEl = document.getElementById('lo-sprint-output');
+      const topicMap = {
+        A: 'Detektyw Statystyk AI (test 5 faktów + wykres trafności)',
+        B: 'Koszt i energia cyfrowego dnia (smartfon + wideo + AI)',
+        C: 'Bezpieczny smartfon licealisty (audyt 5 aplikacji)',
+        D: 'Pierwsza praca po LO w epoce AI (analiza 6 ofert)'
+      };
+      const topicKey = topicEl?.value || 'A';
+      const topicTitle = topicMap[topicKey] || topicMap.A;
+
+      kanbanCards = [
+        { id: 101, title: `[${r1}] Dysk Google: wspólny folder + Edytor`, col: 'doing' },
+        { id: 102, title: `[${r2}] Dokument Google: 2 prompty R.K.F.O. + 3 linki`, col: 'doing' },
+        { id: 103, title: `[${r1}] Arkusz Google: min. 6 danych + =SUMA()/=ŚREDNIA() + wykres`, col: 'todo' },
+        { id: 104, title: `[${r3}] Prezentacje Google: 7 slajdów (>= 24 pt) + wykres`, col: 'todo' },
+        { id: 105, title: `[${r3}] 2 komentarze @wzmianka + kontrola Historii wersji`, col: 'todo' }
+      ];
+      kanbanMoved = true;
+      renderKanbanBoard();
+      checkProjBadgeUnlock();
+      if (outEl) {
+        outEl.classList.remove('hidden');
+        outEl.textContent =
+`PLAN ZESPOŁU GOOGLE WORKSPACE + AI (${topicTitle})
+1. ${r1} -> Wspólny folder na Dysku Google (4 podfoldery, uprawnienia Edytor) + Arkusz Google z formułami i wykresem.
+2. ${r2} -> Dziennik promptów R.K.F.O. w Dokumencie Google (darmowe AI / ai.zarnecki.org) + weryfikacja 3 źródeł (site:, filetype:pdf).
+3. ${r3} -> Prezentacja Google (7 slajdów, wklejony wykres z Arkuszy, darmowe zdjęcia ze źródłem) + koordynacja 2 komentarzy @wzmianka.`;
+      }
+      sound.success();
     }
 
     function addKanbanCard() {
